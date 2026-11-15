@@ -26,9 +26,8 @@ Für den Push muss der GitHub-Account `telany` angemeldet sein.
 
 ## Ersteinrichtung
 
-Noch ausstehend: erster Push und Aktivierung von GitHub Pages. In den
-Repository-Einstellungen unter **Pages** die Quelle **Deploy from a branch**,
-Branch `main` und Ordner `/ (root)` auswählen.
+Der erste Push ist erfolgt und GitHub Pages ist aktiviert. Die Quelle ist
+**Deploy from a branch**, Branch `main`, Ordner `/ (root)`.
 
 ## Technik
 
