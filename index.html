@@ -4,17 +4,78 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Ein neuer Valheim-Run. Voraussichtlich Dezember 2026.">
-  <meta name="theme-color" content="#080d14">
-  <title>Valheim – Voraussichtlich Dezember 2026</title>
+  <meta name="theme-color" content="#07080a">
+  <meta name="description" content="Der Norden ruft. Unsere gemeinsame Valheim-Reise: Termine, Starterinsel, Hauptlager und Serverzugang.">
+  <title>Valheim · Der Norden ruft</title>
+  <link rel="stylesheet" href="assets/norse.css">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/server-guide.js" defer></script>
 </head>
 <body>
-  <main class="announcement" aria-labelledby="announcement-title">
-    <h1 id="announcement-title" class="visually-hidden">Valheim – voraussichtlich Dezember 2026</h1>
-    <img class="poster" src="assets/announcement.png" width="768" height="768"
-      alt="Valheim – voraussichtlich Dezember 2026. Ein Krieger zwischen glühenden Runensteinen unter einer geflügelten Gestalt und einer Sonnenfinsternis."
-      fetchpriority="high">
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="#overview" aria-label="Valheim Weltenchronik Startseite"><span class="brand-rune" aria-hidden="true">ᛟ</span><span>VALHEIM<small>WELTENCHRONIK</small></span></a>
+    <nav aria-label="Hauptnavigation">
+      <a class="nav-link active" href="#overview"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg> Uebersicht</a>
+      <a class="nav-link" href="#dates"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg> Termine</a>
+      <a class="nav-link" href="#world"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#map"/></svg> Die Welt</a>
+      <a class="nav-link" href="#settlements"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#village"/></svg> Unsere Orte</a>
+      <a class="nav-link" href="supplies.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg> Vorraete</a>
+      <a class="nav-link" href="server.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#server"/></svg> Server</a>
+    </nav>
+    <span class="demo-badge"><i></i> UNSER WEG NACH NORDEN</span>
+  </div></header>
+
+  <main id="overview">
+    <div class="page-meta"><span>EINE SAGA IM ZEHNTEN REICH</span><span>DEZEMBER 2026</span></div>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-art" src="assets/deep-north-hero.png" alt="" width="2172" height="724" fetchpriority="high">
+      <div class="hero-content"><div class="eyebrow"><span></span> UNSER ZIEL · DEEP NORTH</div><h1 id="hero-title">Der Norden<br>ruft.</h1><p>Durch Waelder, ueber Meere, bis ins ewige Eis.<br>Gemeinsam erreichen wir den Deep North.</p><a class="primary-link" href="#world">Unseren Weg entdecken <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-caption"><span aria-hidden="true">ᛟ</span> BIS AN DEN RAND DER WELT.</div>
+    </section>
+
+    <div class="snapshot"><div><span class="status-dot"></span><strong>Unsere Reise beginnt</strong><span class="snapshot-date">Auftakt · 28. November 2026, 19 Uhr</span></div><span class="snapshot-note">Neue Entdeckungen halten wir hier fest.</span></div>
+
+    <section class="server-strip" aria-label="Unser Spielserver"><div class="server-strip-label"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#server"/></svg><span>UNSER SERVER<small>Auch zwischen den Spielabenden bespielbar.</small></span></div><code data-server-address tabindex="0">176.57.181.132:28800</code><button class="copy-address" data-copy-address="176.57.181.132:28800">Adresse kopieren</button><a href="server.html">So kommst du auf den Server <span aria-hidden="true">↗</span></a><span id="copy-status" class="copy-status" role="status" aria-live="polite"></span></section>
+
+    <section class="dates-section" id="dates" aria-labelledby="dates-title">
+      <div class="section-heading"><div><div class="eyebrow">ZUSAMMEN AM FEUER</div><h2 id="dates-title">Termine</h2></div><span class="section-aside">Gemeinsam losziehen. Ganz ohne Pflicht.</span></div>
+      <div class="dates-grid">
+        <article class="date-card"><div class="date-top"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg><span>UNSER AUFTAKT</span><span class="date-number">01</span></div><time datetime="2026-11-28T19:00:00+01:00"><strong>28<span>NOVEMBER<br>2026</span></strong></time><h3>Der Norden ruft.</h3><p><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg> Samstag · 19 Uhr <span class="timezone">MEZ</span></p><div class="date-bottom"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#voice"/></svg> Im Discord treffen, gemeinsam spielen.</div></article>
+        <article class="date-card"><div class="date-top"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg><span>DER NAeCHSTE SPIELABEND</span><span class="date-number">02</span></div><time datetime="2026-12-12T19:00:00+01:00"><strong>12<span>DEZEMBER<br>2026</span></strong></time><h3>Die Reise geht weiter.</h3><p><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg> Samstag · 19 Uhr <span class="timezone">MEZ</span></p><div class="date-bottom"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#voice"/></svg> Im Discord treffen, gemeinsam spielen.</div></article>
+        <aside class="gathering-card"><img src="assets/winter-campfire.png" width="1536" height="1024" loading="lazy" alt="Illustration: Eine Gruppe Wikinger sitzt an einem Lagerfeuer im Schnee."><div><svg class="icon gathering-icon" aria-hidden="true"><use href="assets/icons.svg#fire"/></svg><h3>Ein Platz am Feuer.</h3><p>Der Server ist jederzeit bespielbar. Die Termine sind eine unverbindliche Orientierung: Dann finden sich im Discord und auf dem Server vielleicht ein paar mehr von uns zusammen.</p><span>Einfach dazukommen, wenn es passt.</span></div></aside>
+      </div>
+    </section>
+
+    <section class="world-section" id="world" aria-labelledby="world-title">
+      <div class="section-heading"><div><div class="eyebrow">WEGE INS UNBEKANNTE</div><h2 id="world-title">Unsere Welt</h2></div><span class="section-aside">Die Starterinsel ist aufgedeckt. Der Rest bleibt verborgen.</span></div>
+      <div class="world-grid">
+        <div class="map-panel">
+          <div class="map-toolbar seed-toolbar"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#map"/></svg> UNSERE STARTERINSEL</span><code>1ql1dw</code></div>
+          <div class="map seed-map" aria-label="Gezeichnete Vorschau der aufgedeckten Starterinsel">
+            <img class="terrain seed-terrain" src="assets/starter-island-sketch.png" width="1654" height="951" alt="Kartenskizze der Starterinsel von Seed 1ql1dw mit zwei breiten Landarmen, einer tiefen Bucht und einem kleinen Gebirge im Osten. Norden ist oben.">
+            <span class="marker spawn selected" style="--x:66.23%;--y:41.3565%" aria-label="Startpunkt"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg></span><em>Startpunkt</em></span>
+            <div class="compass" aria-hidden="true"><span>N</span><b>✧</b></div>
+          </div>
+          <div class="map-footer"><span><i class="legend village-dot"></i> Startpunkt</span><span>Starterinsel aufgedeckt</span><a href="assets/starter-island-sketch.png" target="_blank" rel="noopener">Karte gross ansehen ↗</a></div>
+          <p class="seed-source">Kartenskizze nach dem <a href="https://www.valheim.tools/seed-map?seed=1ql1dw" target="_blank" rel="noopener">Seed-Generator</a>. Keine aus dem Spielstand gelesene Erkundungsansicht.</p>
+        </div>
+
+        <aside class="place-panel settlement-empty" id="settlements" aria-labelledby="place-name">
+          <div class="place-kicker"><span>UNSERE ORTE</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#village"/></svg></div>
+          <div class="place-body"><div class="empty-place-rune" aria-hidden="true">ᛟ</div><h3 id="place-name">Alles beginnt mit einem Feuer.</h3><p>Noch gibt es kein Dorf und keine benannten Stuetzpunkte. Unsere ersten Orte und ihre Namen entstehen nach dem Auftakt.</p><div class="place-tags"><span>Noch keine Siedlungen</span></div></div>
+          <a class="place-link" href="#dates">Zum ersten gemeinsamen Abend <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="inventory-section" id="inventory" aria-labelledby="inventory-title">
+      <div class="section-heading"><div><div class="eyebrow">GUT GERUeSTET FUeR MORGEN</div><h2 id="inventory-title">Unser Hauptlager</h2></div><a class="section-aside" href="supplies.html">Alle Vorraete ansehen ↗</a></div>
+      <div class="inventory-panel"><div class="inventory-summary"><div><svg class="icon inventory-symbol" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><span><strong>Die Truhen warten auf uns.</strong><small>Noch keine Vorraete erfasst.</small></span></div></div>
+        <div class="inventory-bottom"><span>Unsere Vorraete erscheinen hier, sobald sie im Hauptlager erfasst wurden.</span><a href="supplies.html">Zum Hauptlager →</a></div>
+      </div>
+    </section>
+    <footer><span class="footer-brand">VALHEIM <span> / </span> UNSERE WELTENCHRONIK</span><p>Gemeinsam bis an den Rand der Welt.</p><a href="#overview">Zurueck nach oben ↑</a></footer>
   </main>
 </body>
 </html>

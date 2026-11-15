@@ -1,5 +1,5 @@
-# Valheim · Dezember 2026
+# Valheim · Weltenchronik
 
-Ein neuer Run – voraussichtlich im Dezember 2026.
+Unsere gemeinsame Reise nach Norden.
 
-[Zur Ankündigung](https://telany.github.io/2026-12-valheim/)
+[Zur Website](https://telany.github.io/2026-12-valheim/)

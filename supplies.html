@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07080a">
+  <meta name="description" content="Unser Hauptlager auf dem Weg nach Norden: Vorraete, Sollmengen und fehlender Nachschub.">
+  <title>Valheim · Unser Hauptlager</title>
+  <link rel="stylesheet" href="assets/norse.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/supplies.css">
+  <script src="assets/supplies-data.js" defer></script>
+  <script src="assets/supplies.js" defer></script>
+</head>
+<body class="supplies-page">
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html#overview" aria-label="Valheim Weltenchronik Startseite"><span class="brand-rune" aria-hidden="true">ᛟ</span><span>VALHEIM<small>WELTENCHRONIK</small></span></a>
+    <nav aria-label="Hauptnavigation">
+      <a class="nav-link" href="index.html#overview"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg> Uebersicht</a>
+      <a class="nav-link" href="index.html#dates"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg> Termine</a>
+      <a class="nav-link" href="index.html#world"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#map"/></svg> Die Welt</a>
+      <a class="nav-link" href="index.html#settlements"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#village"/></svg> Unsere Orte</a>
+      <a class="nav-link active" href="supplies.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg> Vorraete</a>
+      <a class="nav-link" href="server.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#server"/></svg> Server</a>
+    </nav>
+    <span class="demo-badge"><i></i> UNSER WEG NACH NORDEN</span>
+  </div></header>
+
+  <main id="supplies">
+    <div class="page-meta"><span>WAS UNS AUF DEM WEG BEGLEITET</span><span>EIN LAGER · UNSER VORRAT</span></div>
+    <section class="stock-hero" aria-labelledby="stock-title">
+      <img src="assets/winter-longhouse.png" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="stock-hero-copy"><div class="eyebrow"><span></span> GUT GERUESTET FUER DEN NORDEN</div><h1 id="stock-title">Unser Hauptlager.</h1><p>Was wir gesammelt haben. Was uns noch fehlt.<br>Alles an einem Ort, fuer den naechsten gemeinsamen Aufbruch.</p></div>
+    </section>
+
+    <section class="stock-overview" aria-label="Lageruebersicht">
+      <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><div><strong id="known-count">0</strong><span>erfasste Gegenstandsarten</span></div></div>
+      <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flag"/></svg><div><strong id="short-count">0</strong><span>brauchen Nachschub</span></div></div>
+      <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg><div><strong id="ready-count">0</strong><span>haben ihr Soll erreicht</span></div></div>
+      <p>Unser Lager waechst mit unserer Reise. Neue Gegenstaende erscheinen, sobald sie zum ersten Mal im Lager erfasst wurden.</p>
+    </section>
+
+    <section class="stock-catalog" aria-labelledby="catalog-title">
+      <div class="section-heading"><div><div class="eyebrow">ORDNUNG IN UNSEREN TRUHEN</div><h2 id="catalog-title">Unsere Vorraete</h2></div></div>
+      <div class="stock-controls" hidden>
+        <label class="stock-search"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg><span class="stock-sr-only">Gegenstaende suchen</span><input id="stock-search" type="search" placeholder="In unseren Vorraeten suchen …" autocomplete="off"><kbd>/</kbd></label>
+        <label class="stock-state"><span>Bestand</span><select id="stock-state"><option value="all">Alle Bestaende</option><option value="short">Unter Soll</option><option value="empty">Leer</option><option value="ready">Soll erreicht</option><option value="unplanned">Ohne Sollmenge</option></select></label>
+        <label class="stock-sort"><span>Sortierung</span><select id="stock-sort"><option value="name">Name A–Z</option><option value="missing">Fehlmenge zuerst</option><option value="amount">Bestand absteigend</option></select></label>
+      </div>
+      <div class="stock-categories" id="stock-categories" role="group" aria-label="Kategorie waehlen" hidden></div>
+      <div class="stock-result-bar" hidden><p id="stock-result" role="status" aria-live="polite"></p><button id="stock-reset" type="button">Filter zuruecksetzen</button></div>
+      <div id="stock-groups"></div>
+      <div class="stock-empty" id="stock-empty"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><h3 id="stock-empty-title">Noch keine Vorraete erfasst.</h3><p id="stock-empty-copy">Hier erscheinen unsere Vorraete, sobald sie im Hauptlager erfasst wurden.</p><button type="button" id="stock-empty-reset" hidden>Alle Vorraete anzeigen</button></div>
+      <noscript><p>Bitte JavaScript aktivieren, um unsere Vorraete zu durchsuchen.</p></noscript>
+    </section>
+    <div class="stock-explainer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#map"/></svg><p><strong>Ein Moment unserer Reise.</strong> Die Zahlen zeigen einen festen Datenstand. Ein bereits entdeckter Gegenstand bleibt sichtbar, auch wenn sein Bestand spaeter auf null faellt. Eine fehlende Sollmenge bedeutet, dass dafuer noch kein Ziel festgelegt ist.</p></div>
+    <footer><span class="footer-brand">VALHEIM <span> / </span> UNSERE WELTENCHRONIK</span><p>Gemeinsam gut geruestet auf dem Weg nach Norden.</p><a href="index.html#overview">Zur Uebersicht ↑</a></footer>
+  </main>
+</body>
+</html>
