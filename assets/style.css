@@ -167,8 +167,7 @@ h3{font:700 36px/1 "Norse",Georgia,serif;letter-spacing:.8px;color:#e3edf6}
 @media(max-width:600px){.hero-art{inset:0;width:100%;height:100%;object-position:66% center}.hero:after{background:linear-gradient(90deg,#070d16c9,#070d1696 65%,#070d165c)}.hero h1{font-size:62px}}
 
 .world-grid-with-settlement {
-  align-items: start;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 .settlement-card { display: flex; }
 .settlement-card .place-body { padding: 10px 20px 14px; }
@@ -183,7 +182,4 @@ h3{font:700 36px/1 "Norse",Georgia,serif;letter-spacing:.8px;color:#e3edf6}
   color: #a9acb8;
   font-size: .75rem;
   line-height: 1.5;
-}
-@media (max-width: 850px) {
-  .world-grid-with-settlement { grid-template-columns: minmax(0, 1fr); }
 }
