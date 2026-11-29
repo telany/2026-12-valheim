@@ -85,15 +85,7 @@
     row.dataset.itemId = item.id;
     const image = element('span', 'stock-item-icon');
     image.setAttribute('aria-hidden', 'true');
-    const itemImage = element('img', 'stock-item-image');
-    itemImage.src = `assets/items/${encodeURIComponent(item.id)}.png`;
-    itemImage.width = 48;
-    itemImage.height = 48;
-    itemImage.alt = '';
-    itemImage.loading = 'lazy';
-    itemImage.decoding = 'async';
-    itemImage.addEventListener('error', () => image.replaceChildren(icon(categoryFor(item.category).icon)), { once: true });
-    image.append(itemImage);
+    image.append(icon(categoryFor(item.category).icon));
     const text = element('div');
     const title = element('div', 'stock-item-title', item.name);
     if (item.englishName && normalize(item.englishName) !== normalize(item.name)) title.append(element('span', 'stock-item-translation', item.englishName));
