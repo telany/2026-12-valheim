@@ -75,6 +75,7 @@
 .stock-item[data-item-id="Ruby"] .stock-item-glyph { color: #f19b9b; }
 .stock-icon-credits { color: var(--muted); font-size: .8rem; line-height: 1.5; }
 .stock-icon-credits a { text-decoration: underline; }
+.stock-settlement-link { text-decoration: underline; text-underline-offset: .2em; }
 .stock-item-title { font-size: 11px; font-weight: 500; color: #d9e5f1; overflow-wrap: anywhere; }
 .stock-item-translation { display: block; font-size: 8px; font-weight: 400; color: #6d849e; margin-top: 4px; }
 .stock-item-status { display: block; font-size: 8px; color: #8193aa; margin-top: 5px; }

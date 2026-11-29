@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#07080a">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
-  <meta name="description" content="Der Norden ruft. Unsere gemeinsame Valheim-Reise: Termine, Starterinsel, Hauptlager und Serverzugang.">
+  <meta name="description" content="Der Norden ruft. Unsere gemeinsame Valheim-Reise: Termine, Starterinsel, der Hauptstützpunkt Zuhause und das Hauptlager.">
   <title>Valheim · Der Norden ruft</title>
   <link rel="stylesheet" href="assets/norse.css">
   <link rel="stylesheet" href="assets/style.css">
@@ -50,7 +50,7 @@
 
     <section class="world-section" id="world" aria-labelledby="world-title">
       <div class="section-heading"><div><div class="eyebrow">WEGE INS UNBEKANNTE</div><h2 id="world-title">Unsere Welt</h2></div><span class="section-aside">Die Starterinsel ist aufgedeckt. Der Rest bleibt verborgen.</span></div>
-      <div class="world-grid">
+      <div class="world-grid world-grid-with-settlement">
         <div class="map-panel">
           <div class="map-toolbar seed-toolbar"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#map"/></svg> UNSERE STARTERINSEL</span><code>1ql1dw</code></div>
           <div class="map seed-map" aria-label="Gezeichnete Vorschau der aufgedeckten Starterinsel">
@@ -62,11 +62,20 @@
           <p class="seed-source">Kartenskizze nach dem <a href="https://www.valheim.tools/seed-map?seed=1ql1dw" target="_blank" rel="noopener">Seed-Generator</a>. Keine aus dem Spielstand gelesene Erkundungsansicht.</p>
         </div>
 
-        <aside class="place-panel settlement-empty" id="settlements" aria-labelledby="place-name">
-          <div class="place-kicker"><span>UNSERE ORTE</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#village"/></svg></div>
-          <div class="place-body"><h3 id="place-name">Unser Hauptstützpunkt</h3><p>Am Hauptstützpunkt stehen jetzt Steinbauten, Schmelzöfen und ein Portalbereich. Sechs benannte Portalpaare verbinden ihn mit Zielen außerhalb der Basis.</p><div class="place-tags"><span>Schmelzöfen</span><span>Portale</span><span>Hauptlager</span></div></div>
-          <a class="place-link" href="#inventory">Zum Hauptlager <span aria-hidden="true">→</span></a>
-        </aside>
+        <article class="place-panel settlement-card" id="settlements" aria-labelledby="place-name">
+          <div class="place-kicker"><span>HAUPTSTÜTZPUNKT</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#village"/></svg></div>
+          <div class="place-body">
+            <h3 id="place-name">Zuhause</h3>
+            <p>Im großen Steinrund liegt unser Hauptlager. Daneben stehen die Schmelzöfen, im Osten die Werkstatt mit Kochstelle und im Süden die Portale.</p>
+          </div>
+          <figure class="settlement-sketch">
+            <a href="assets/zuhause-lagerskizze.webp" target="_blank" rel="noopener" aria-label="Lagerskizze von Zuhause in voller Größe öffnen">
+              <img src="assets/zuhause-lagerskizze.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Gezeichnete Draufsicht auf Zuhause mit rundem Steinlager links, Schmelzöfen in der Mitte, Werkstatt rechts oben und einem Portalring im Süden.">
+            </a>
+            <figcaption>Lagerskizze nach dem Grundriss aus dem Spielstand</figcaption>
+          </figure>
+          <a class="place-link" href="supplies.html">Vorräte in Zuhause ansehen <span aria-hidden="true">→</span></a>
+        </article>
       </div>
     </section>
 
