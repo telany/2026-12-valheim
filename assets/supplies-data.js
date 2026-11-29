@@ -67,630 +67,720 @@ window.VALHEIM_STOCK = {
       "name": "Eicheln",
       "englishName": "Acorns",
       "category": "seeds",
-      "current": 3
+      "current": 3,
+      "icon": "acorn"
     },
     {
       "id": "Amber",
       "name": "Bernstein",
       "englishName": "Amber",
       "category": "special",
-      "current": 124
+      "current": 124,
+      "icon": "fire-gem"
     },
     {
       "id": "AmberPearl",
       "name": "Bernstein Perle",
       "englishName": "Amber Pearl",
       "category": "special",
-      "current": 65
+      "current": 65,
+      "icon": "crystal-earrings"
     },
     {
       "id": "AncientSeed",
       "name": "Uralter Samen",
       "englishName": "Ancient Seed",
       "category": "special",
-      "current": 6
+      "current": 6,
+      "icon": "plant-seed"
     },
     {
       "id": "ArmorLeatherChest",
       "name": "Lederbrustpanzer",
       "englishName": "Leather Tunic",
       "category": "equipment",
-      "current": 2
+      "current": 2,
+      "icon": "leather-armor"
     },
     {
       "id": "ArmorLeatherLegs",
       "name": "Lederhosen",
       "englishName": "Leather Trousers",
       "category": "equipment",
-      "current": 2
+      "current": 2,
+      "icon": "trousers"
     },
     {
       "id": "ArmorRagsChest",
       "name": "Zerlumptes Hemd",
       "englishName": "Rag Tunic",
       "category": "equipment",
-      "current": 2
+      "current": 2,
+      "icon": "shirt"
     },
     {
       "id": "AxeBronze",
       "name": "Bronzeaxt",
       "englishName": "Bronze Axe",
       "category": "equipment",
-      "current": 1
+      "current": 1,
+      "icon": "battle-axe"
     },
     {
       "id": "AxeFlint",
       "name": "Feuersteinaxt",
       "englishName": "Flint Axe",
       "category": "equipment",
-      "current": 2
+      "current": 2,
+      "icon": "battle-axe"
     },
     {
       "id": "AxeStone",
       "name": "Steinaxt",
       "englishName": "Stone Axe",
       "category": "equipment",
-      "current": 2
+      "current": 2,
+      "icon": "axe-in-log"
     },
     {
       "id": "BeechSeeds",
       "name": "Buchensamen",
       "englishName": "Beech Seeds",
       "category": "seeds",
-      "current": 91
+      "current": 91,
+      "icon": "plant-seed"
     },
     {
       "id": "BirchSeeds",
       "name": "Birkensamen",
       "englishName": "Birch Seeds",
       "category": "seeds",
-      "current": 73
+      "current": 73,
+      "icon": "plant-seed"
     },
     {
       "id": "BjornHide",
       "name": "Bärenfell",
       "englishName": "Bear Hide",
       "category": "materials",
-      "current": 39
+      "current": 39,
+      "icon": "animal-hide"
     },
     {
       "id": "BjornMeat",
       "name": "Bärenfleisch",
       "englishName": "Bear Meat",
       "category": "ingredients",
-      "current": 7
+      "current": 7,
+      "icon": "meat"
     },
     {
       "id": "BjornPaw",
       "name": "Bärentatze",
       "englishName": "Bear Paw",
       "category": "materials",
-      "current": 7
+      "current": 7,
+      "icon": "paw-print"
     },
     {
       "id": "BlackMetalScrap",
       "name": "Schwarzmetall-Schrott",
       "englishName": "Black Metal Scrap",
       "category": "metals",
-      "current": 25
+      "current": 25,
+      "icon": "ore"
     },
     {
       "id": "Bloodbag",
       "name": "Blutsack",
       "englishName": "Bloodbag",
       "category": "ingredients",
-      "current": 95
+      "current": 95,
+      "icon": "drop"
     },
     {
       "id": "Blueberries",
       "name": "Blaubeeren",
       "englishName": "Blueberries",
       "category": "ingredients",
-      "current": 80
+      "current": 80,
+      "icon": "berries-bowl"
     },
     {
       "id": "BoneFragments",
       "name": "Knochenfragmente",
       "englishName": "Bone Fragments",
       "category": "special",
-      "current": 320
+      "current": 320,
+      "icon": "broken-bone"
     },
     {
       "id": "Bow",
       "name": "Bogen",
       "englishName": "Crude Bow",
       "category": "equipment",
-      "current": 2
+      "current": 2,
+      "icon": "bow-arrow"
     },
     {
       "id": "Bronze",
       "name": "Bronze",
       "englishName": "Bronze",
       "category": "metals",
-      "current": 14
+      "current": 14,
+      "icon": "metal-bar"
     },
     {
       "id": "BronzeNails",
       "name": "Bronzenägel",
       "englishName": "Bronze Nails",
       "category": "metals",
-      "current": 80
+      "current": 80,
+      "icon": "nails"
     },
     {
       "id": "CarrotSeeds",
       "name": "Karottensamen",
       "englishName": "Carrot Seeds",
       "category": "seeds",
-      "current": 73
+      "current": 73,
+      "icon": "plant-seed"
     },
     {
       "id": "Chain",
       "name": "Kette",
       "englishName": "Chain",
       "category": "materials",
-      "current": 44
+      "current": 44,
+      "icon": "andromeda-chain"
     },
     {
       "id": "Cloudberry",
       "name": "Moltebeeren",
       "englishName": "Cloudberries",
       "category": "ingredients",
-      "current": 1
+      "current": 1,
+      "icon": "berries-bowl"
     },
     {
       "id": "Club",
       "name": "Keule",
       "englishName": "Club",
       "category": "equipment",
-      "current": 3
+      "current": 3,
+      "icon": "wood-club"
     },
     {
       "id": "Coal",
       "name": "Kohle",
       "englishName": "Coal",
       "category": "materials",
-      "current": 508
+      "current": 508,
+      "icon": "coal-pile"
     },
     {
       "id": "Coins",
       "name": "Münzen",
       "englishName": "Coins",
       "category": "special",
-      "current": 1538
+      "current": 1538,
+      "icon": "coins-pile"
     },
     {
       "id": "CookedBjornMeat",
       "name": "Gekochtes Bärenfleisch",
       "englishName": "Cooked Bear Meat",
       "category": "food",
-      "current": 16
+      "current": 16,
+      "icon": "steak"
     },
     {
       "id": "CookedDeerMeat",
       "name": "Gekochtes Hirschfleisch",
       "englishName": "Cooked Deer Meat",
       "category": "food",
-      "current": 51
+      "current": 51,
+      "icon": "steak"
     },
     {
       "id": "CookedMeat",
       "name": "Gekochtes Wildschweinfleisch",
       "englishName": "Cooked Boar Meat",
       "category": "food",
-      "current": 19
+      "current": 19,
+      "icon": "steak"
     },
     {
       "id": "Copper",
       "name": "Kupfer",
       "englishName": "Copper",
       "category": "metals",
-      "current": 180
+      "current": 180,
+      "icon": "metal-bar"
     },
     {
       "id": "Dandelion",
       "name": "Löwenzahn",
       "englishName": "Dandelion",
       "category": "ingredients",
-      "current": 51
+      "current": 51,
+      "icon": "daisy"
     },
     {
       "id": "DeerHide",
       "name": "Hirschfell",
       "englishName": "Deer Hide",
       "category": "materials",
-      "current": 69
+      "current": 69,
+      "icon": "animal-hide"
     },
     {
       "id": "DeerMeat",
       "name": "Hirschfleisch",
       "englishName": "Deer Meat",
       "category": "ingredients",
-      "current": 18
+      "current": 18,
+      "icon": "meat"
     },
     {
       "id": "Ectoplasm",
       "name": "Ektoplasma",
       "englishName": "Ectoplasm",
       "category": "materials",
-      "current": 24
+      "current": 24,
+      "icon": "slime"
     },
     {
       "id": "ElderBark",
       "name": "Uralte Rinde",
       "englishName": "Ancient Bark",
       "category": "materials",
-      "current": 447
+      "current": 447,
+      "icon": "half-log"
     },
     {
       "id": "Entrails",
       "name": "Innereien",
       "englishName": "Entrails",
       "category": "ingredients",
-      "current": 183
+      "current": 183,
+      "icon": "droplets"
     },
     {
       "id": "Feathers",
       "name": "Federn",
       "englishName": "Feathers",
       "category": "materials",
-      "current": 151
+      "current": 151,
+      "icon": "feather"
     },
     {
       "id": "FineWood",
       "name": "Edelholz",
       "englishName": "Finewood",
       "category": "materials",
-      "current": 1008
+      "current": 1008,
+      "icon": "wood-pile"
     },
     {
       "id": "FirCone",
       "name": "Tannenzapfen",
       "englishName": "Fir Cone",
       "category": "seeds",
-      "current": 34
+      "current": 34,
+      "icon": "pine-tree"
     },
     {
       "id": "FistBjornClaw",
       "name": "Tatzen des Bären",
       "englishName": "Paws of the Bear",
       "category": "equipment",
-      "current": 1
+      "current": 1,
+      "icon": "paw-print"
     },
     {
       "id": "Flint",
       "name": "Feuerstein",
       "englishName": "Flint",
       "category": "materials",
-      "current": 57
+      "current": 57,
+      "icon": "ore"
     },
     {
       "id": "GreydwarfEye",
       "name": "Grauzwergen-Auge",
       "englishName": "Greydwarf Eye",
       "category": "materials",
-      "current": 158
+      "current": 158,
+      "icon": "crystal-eye"
     },
     {
       "id": "Guck",
       "name": "Glibber",
       "englishName": "Guck",
       "category": "materials",
-      "current": 6
+      "current": 6,
+      "icon": "slime"
     },
     {
       "id": "HelmetLeather",
       "name": "Lederhelm",
       "englishName": "Leather Helmet",
       "category": "equipment",
-      "current": 1
+      "current": 1,
+      "icon": "viking-helmet"
     },
     {
       "id": "Iron",
       "name": "Eisen",
       "englishName": "Iron",
       "category": "metals",
-      "current": 63
+      "current": 63,
+      "icon": "metal-bar"
     },
     {
       "id": "LeatherScraps",
       "name": "Lederreste",
       "englishName": "Leather Scraps",
       "category": "materials",
-      "current": 96
+      "current": 96,
+      "icon": "animal-hide"
     },
     {
       "id": "Mushroom",
       "name": "Pilz",
       "englishName": "Mushroom",
       "category": "ingredients",
-      "current": 71
+      "current": 71,
+      "icon": "mushroom"
     },
     {
       "id": "MushroomYellow",
       "name": "Gelber Pilz",
       "englishName": "Yellow Mushroom",
       "category": "ingredients",
-      "current": 326
+      "current": 326,
+      "icon": "mushroom"
     },
     {
       "id": "NeckTail",
       "name": "Nixenschwanz",
       "englishName": "Neck Tail",
       "category": "ingredients",
-      "current": 50
+      "current": 50,
+      "icon": "snake-tongue"
     },
     {
       "id": "Needle",
       "name": "Nadel",
       "englishName": "Needle",
       "category": "materials",
-      "current": 33
+      "current": 33,
+      "icon": "sewing-needle"
     },
     {
       "id": "Ooze",
       "name": "Schlamm",
       "englishName": "Ooze",
       "category": "materials",
-      "current": 93
+      "current": 93,
+      "icon": "slime"
     },
     {
       "id": "PineCone",
       "name": "Kieferzapfen",
       "englishName": "Pine Cone",
       "category": "seeds",
-      "current": 17
+      "current": 17,
+      "icon": "pine-tree"
     },
     {
       "id": "Pukeberries",
       "name": "Brechbeeren",
       "englishName": "Bukeperries",
       "category": "food",
-      "current": 44
+      "current": 44,
+      "icon": "berries-bowl"
     },
     {
       "id": "QueenBee",
       "name": "Bienenkönigin",
       "englishName": "Queen Bee",
       "category": "materials",
-      "current": 3
+      "current": 3,
+      "icon": "bee"
     },
     {
       "id": "QueensJam",
       "name": "Beerenmarmelade",
       "englishName": "Queen's Jam",
       "category": "food",
-      "current": 13
+      "current": 13,
+      "icon": "honey-jar"
     },
     {
       "id": "Raspberry",
       "name": "Himbeeren",
       "englishName": "Raspberries",
       "category": "ingredients",
-      "current": 94
+      "current": 94,
+      "icon": "raspberry"
     },
     {
       "id": "RawMeat",
       "name": "Wildschweinfleisch",
       "englishName": "Boar Meat",
       "category": "ingredients",
-      "current": 20
+      "current": 20,
+      "icon": "meat"
     },
     {
       "id": "Resin",
       "name": "Harz",
       "englishName": "Resin",
       "category": "materials",
-      "current": 601
+      "current": 601,
+      "icon": "drop"
     },
     {
       "id": "RoundLog",
       "name": "Kernholz",
       "englishName": "Corewood",
       "category": "metals",
-      "current": 268
+      "current": 268,
+      "icon": "log"
     },
     {
       "id": "Ruby",
       "name": "Rubin",
       "englishName": "Ruby",
       "category": "special",
-      "current": 32
+      "current": 32,
+      "icon": "cut-diamond"
     },
     {
       "id": "ShieldBronzeBuckler",
       "name": "Bronzener Faustschild",
       "englishName": "Bronze Buckler",
       "category": "equipment",
-      "current": 1
+      "current": 1,
+      "icon": "round-shield"
     },
     {
       "id": "ShieldIronTower",
       "name": "Eiserner Turmschild",
       "englishName": "Iron Tower Shield",
       "category": "equipment",
-      "current": 1
+      "current": 1,
+      "icon": "crenulated-shield"
     },
     {
       "id": "ShieldWood",
       "name": "Holzschild",
       "englishName": "Wood Shield",
       "category": "equipment",
-      "current": 1
+      "current": 1,
+      "icon": "viking-shield"
     },
     {
       "id": "SpearFlint",
       "name": "Feuersteinspeer",
       "englishName": "Flint Spear",
       "category": "equipment",
-      "current": 1
+      "current": 1,
+      "icon": "stone-spear"
     },
     {
       "id": "Stone",
       "name": "Stein",
       "englishName": "Stone",
       "category": "materials",
-      "current": 226
+      "current": 226,
+      "icon": "stone-pile"
     },
     {
       "id": "SurtlingCore",
       "name": "Surtling-Kern",
       "englishName": "Surtling Core",
       "category": "metals",
-      "current": 106
+      "current": 106,
+      "icon": "floating-crystal"
     },
     {
       "id": "Thistle",
       "name": "Distel",
       "englishName": "Thistle",
       "category": "materials",
-      "current": 67
+      "current": 67,
+      "icon": "daisy"
     },
     {
       "id": "Tin",
       "name": "Zinn",
       "englishName": "Tin",
       "category": "metals",
-      "current": 72
+      "current": 72,
+      "icon": "metal-bar"
     },
     {
       "id": "Torch",
       "name": "Fackel",
       "englishName": "Torch",
       "category": "equipment",
-      "current": 1
+      "current": 1,
+      "icon": "torch"
     },
     {
       "id": "TrollHide",
       "name": "Trollleder",
       "englishName": "Troll Hide",
       "category": "materials",
-      "current": 90
+      "current": 90,
+      "icon": "animal-hide"
     },
     {
       "id": "TrophyBlob",
       "name": "Schleimling-Trophäe",
       "englishName": "Blob Trophy",
       "category": "trophies",
-      "current": 1
+      "current": 1,
+      "icon": "jelly"
     },
     {
       "id": "TrophyBoar",
       "name": "Wildschwein-Trophäe",
       "englishName": "Boar Trophy",
       "category": "trophies",
-      "current": 2
+      "current": 2,
+      "icon": "boar"
     },
     {
       "id": "TrophyDeer",
       "name": "Hirsch-Trophäe",
       "englishName": "Deer Trophy",
       "category": "trophies",
-      "current": 9
+      "current": 9,
+      "icon": "deer-head"
     },
     {
       "id": "TrophyDraugr",
       "name": "Draugr-Trophäe",
       "englishName": "Draugr Trophy",
       "category": "trophies",
-      "current": 5
+      "current": 5,
+      "icon": "fanged-skull"
     },
     {
       "id": "TrophyDraugrElite",
       "name": "Elite Draugr-Trophäe",
       "englishName": "Draugr Elite Trophy",
       "category": "trophies",
-      "current": 1
+      "current": 1,
+      "icon": "fanged-skull"
     },
     {
       "id": "TrophyFrostTroll",
       "name": "Troll-Trophäe",
       "englishName": "Troll Trophy",
       "category": "trophies",
-      "current": 5
+      "current": 5,
+      "icon": "rock-golem"
     },
     {
       "id": "TrophyGreydwarf",
       "name": "Grauzwergen-Trophäe",
       "englishName": "Greydwarf Trophy",
       "category": "trophies",
-      "current": 2
+      "current": 2,
+      "icon": "imp-laugh"
     },
     {
       "id": "TrophyLeech",
       "name": "Schlundegel-Trophäe",
       "englishName": "Leech Trophy",
       "category": "trophies",
-      "current": 3
+      "current": 3,
+      "icon": "leeching-worm"
     },
     {
       "id": "TrophyNeck",
       "name": "Nixen-Trophäe",
       "englishName": "Neck Trophy",
       "category": "trophies",
-      "current": 2
+      "current": 2,
+      "icon": "lizardman"
     },
     {
       "id": "TrophySkeleton",
       "name": "Skelett-Trophäe",
       "englishName": "Skeleton Trophy",
       "category": "trophies",
-      "current": 9
+      "current": 9,
+      "icon": "skeleton"
     },
     {
       "id": "TrophySurtling",
       "name": "Surtling-Trophäe",
       "englishName": "Surtling Trophy",
       "category": "trophies",
-      "current": 2
+      "current": 2,
+      "icon": "imp"
     },
     {
       "id": "TrophyWraith",
       "name": "Zorngeist-Trophäe",
       "englishName": "Wraith Trophy",
       "category": "trophies",
-      "current": 1
+      "current": 1,
+      "icon": "ghost"
     },
     {
       "id": "TurnipSeeds",
       "name": "Rübensamen",
       "englishName": "Turnip Seeds",
       "category": "seeds",
-      "current": 27
+      "current": 27,
+      "icon": "plant-seed"
     },
     {
       "id": "Upgrader0Weapon",
       "name": "Holz Kampf Götze",
       "englishName": "Wooden Battle Idol",
       "category": "special",
-      "current": 10
+      "current": 10,
+      "icon": "totem"
     },
     {
       "id": "Upgrader1Weapon",
       "name": "Bronze Kampf Götze",
       "englishName": "Bronze Battle Idol",
       "category": "special",
-      "current": 3
+      "current": 3,
+      "icon": "totem"
     },
     {
       "id": "WitheredBone",
       "name": "Verwitterter Knochen",
       "englishName": "Withered Bone",
       "category": "materials",
-      "current": 108
+      "current": 108,
+      "icon": "broken-bone"
     },
     {
       "id": "Wood",
       "name": "Holz",
       "englishName": "Wood",
       "category": "materials",
-      "current": 1201
+      "current": 1201,
+      "icon": "wood-pile"
     },
     {
       "id": "WrithanRoots",
       "name": "Writhan-Wurzeln",
       "englishName": "Writhan Roots",
       "category": "materials",
-      "current": 13
+      "current": 13,
+      "icon": "tree-roots"
     }
   ]
 };

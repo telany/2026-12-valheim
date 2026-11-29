@@ -33,12 +33,12 @@
     if (text !== undefined) node.textContent = text;
     return node;
   }
-  function icon(id) {
+  function icon(id, sprite = 'icons', className = 'icon') {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'icon');
+    svg.setAttribute('class', className);
     svg.setAttribute('aria-hidden', 'true');
     const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', `assets/icons.svg#${id || 'chest'}`);
+    use.setAttribute('href', `assets/${sprite}.svg#${id || 'chest'}`);
     svg.append(use);
     return svg;
   }
@@ -85,7 +85,9 @@
     row.dataset.itemId = item.id;
     const image = element('span', 'stock-item-icon');
     image.setAttribute('aria-hidden', 'true');
-    image.append(icon(categoryFor(item.category).icon));
+    image.append(item.icon
+      ? icon(item.icon, 'supply-icons', 'stock-item-glyph')
+      : icon(categoryFor(item.category).icon));
     const text = element('div');
     const title = element('div', 'stock-item-title', item.name);
     if (item.englishName && normalize(item.englishName) !== normalize(item.name)) title.append(element('span', 'stock-item-translation', item.englishName));

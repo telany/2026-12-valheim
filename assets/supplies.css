@@ -59,8 +59,22 @@
 .stock-item { display: grid; grid-template-columns: 48px minmax(0, 1fr) 105px; gap: 11px; align-items: center; min-height: 76px; border-bottom: 1px solid #8198b214; padding: 14px 0; }
 .stock-item:hover { background: linear-gradient(90deg, transparent, #aacfff04, transparent); }
 .stock-item-icon { width: 48px; height: 48px; display: grid; place-items: center; color: #8ca9c2; background: radial-gradient(ellipse at 50% 35%, #292d33aa, #12161c88); border-radius: 4px; box-shadow: 0 3px 12px #0004; }
-.stock-item-image { display: block; width: 48px; height: 48px; max-width: 100%; max-height: 100%; object-fit: contain; }
 .stock-item-icon .icon { width: 20px; height: 20px; }
+.stock-item-glyph { display: block; width: 31px; height: 31px; fill: currentColor; }
+.stock-item[data-item-id="Wood"] .stock-item-glyph,
+.stock-item[data-item-id="RoundLog"] .stock-item-glyph { color: #c89b70; }
+.stock-item[data-item-id="FineWood"] .stock-item-glyph,
+.stock-item[data-item-id="MushroomYellow"] .stock-item-glyph,
+.stock-item[data-item-id="Coins"] .stock-item-glyph { color: #efd08b; }
+.stock-item[data-item-id="Copper"] .stock-item-glyph { color: #efab7b; }
+.stock-item[data-item-id="Bronze"] .stock-item-glyph { color: #cb9a5f; }
+.stock-item[data-item-id="Coal"] .stock-item-glyph,
+.stock-item[data-item-id="Iron"] .stock-item-glyph,
+.stock-item[data-item-id="Stone"] .stock-item-glyph { color: #b8b8bc; }
+.stock-item[data-item-id="Raspberry"] .stock-item-glyph,
+.stock-item[data-item-id="Ruby"] .stock-item-glyph { color: #f19b9b; }
+.stock-icon-credits { color: var(--muted); font-size: .8rem; line-height: 1.5; }
+.stock-icon-credits a { text-decoration: underline; }
 .stock-item-title { font-size: 11px; font-weight: 500; color: #d9e5f1; overflow-wrap: anywhere; }
 .stock-item-translation { display: block; font-size: 8px; font-weight: 400; color: #6d849e; margin-top: 4px; }
 .stock-item-status { display: block; font-size: 8px; color: #8193aa; margin-top: 5px; }
