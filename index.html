@@ -10,7 +10,9 @@
   <title>Valheim · Der Norden ruft</title>
   <link rel="stylesheet" href="assets/norse.css">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/progress.css">
   <script src="assets/server-guide.js" defer></script>
+  <script src="assets/progress.js" defer></script>
 </head>
 <body>
   <header class="site-header"><div class="header-inner">
@@ -35,7 +37,41 @@
       <div class="hero-caption"><span aria-hidden="true">ᛟ</span> BIS AN DEN RAND DER WELT.</div>
     </section>
 
-    <div class="snapshot"><div><span class="status-dot"></span><strong>Vier Boss-Siege</strong><time class="snapshot-date" datetime="2026-11-30T02:06:00+01:00">30. November 2026, 02:06 Uhr</time></div><span class="snapshot-note">Knochenmasse und Moder sind besiegt.</span></div>
+    <section id="progress" aria-labelledby="vc-title">
+      <div class="vc-card">
+        <header><h2 id="vc-title">Der Steinkreis</h2><p class="vc-date">Weg zum Deep North · Spielstand vom 30. November</p></header>
+        <div class="vc-body">
+          <div class="vc-circle" role="group" aria-label="Boss-Fortschritt. Vier von acht besiegt.">
+            <svg class="vc-track" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="45" pathLength="100"/>
+              <circle class="vc-traced" cx="50" cy="50" r="45" pathLength="100"/>
+            </svg>
+            <div class="vc-centre" aria-hidden="true"><strong>4 <span>/ 8</span></strong><p>Bosse besiegt</p></div>
+            <button type="button" class="vc-stone vc-done" style="--x:50%;--y:12%" data-stage="0" aria-label="Eikthyr, besiegt" aria-pressed="false">ᛉ</button>
+            <button type="button" class="vc-stone vc-done" style="--x:77%;--y:23%" data-stage="1" aria-label="Der Uralte, besiegt" aria-pressed="false">ᛏ</button>
+            <button type="button" class="vc-stone vc-done" style="--x:88%;--y:50%" data-stage="2" aria-label="Knochenmasse, besiegt" aria-pressed="false">ᛟ</button>
+            <button type="button" class="vc-stone vc-done" style="--x:77%;--y:77%" data-stage="3" aria-label="Moder, besiegt" aria-pressed="false">ᛞ</button>
+            <button type="button" class="vc-stone vc-next" style="--x:50%;--y:88%" data-stage="4" aria-label="Ebenen, nächste Etappe" aria-pressed="true">↟</button>
+            <span class="vc-stone vc-later" style="--x:23%;--y:77%" aria-hidden="true">·</span>
+            <span class="vc-stone vc-later" style="--x:12%;--y:50%" aria-hidden="true">·</span>
+            <span class="vc-stone vc-later" style="--x:23%;--y:23%" aria-hidden="true">·</span>
+          </div>
+          <div>
+            <div class="vc-detail" aria-live="polite">
+              <span class="vc-status">Nächste Etappe</span>
+              <h3>Die Ebenen</h3>
+              <p>Den Wegweiser zum nächsten Altar finden.</p>
+            </div>
+            <ol class="vc-list" aria-label="Besiegte Bosse">
+              <li><span class="vc-check" aria-hidden="true">✓</span><span class="vc-boss-name">Eikthyr</span><span class="vc-biome">Grasland</span></li>
+              <li><span class="vc-check" aria-hidden="true">✓</span><span class="vc-boss-name">Der Uralte</span><span class="vc-biome">Dunkelwald</span></li>
+              <li><span class="vc-check" aria-hidden="true">✓</span><span class="vc-boss-name">Knochenmasse</span><span class="vc-biome">Sumpf</span></li>
+              <li><span class="vc-check" aria-hidden="true">✓</span><span class="vc-boss-name">Moder</span><span class="vc-biome">Gebirge</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="server-strip" aria-label="Unser Spielserver"><div class="server-strip-label"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#server"/></svg><span>UNSER SERVER<small>Auch zwischen den Spielabenden bespielbar.</small></span></div><code data-server-address tabindex="0">176.57.181.132:28800</code><button class="copy-address" data-copy-address="176.57.181.132:28800">Adresse kopieren</button><a href="server.html">So kommst du auf den Server <span aria-hidden="true">↗</span></a><span id="copy-status" class="copy-status" role="status" aria-live="polite"></span></section>
 
@@ -43,7 +79,6 @@
       <div class="section-heading"><div><div class="eyebrow">ZUSAMMEN AM FEUER</div><h2 id="dates-title">Termine</h2></div><span class="section-aside">Gemeinsam losziehen. Ganz ohne Pflicht.</span></div>
       <div class="dates-grid">
         <article class="date-card"><div class="date-top"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg><span>NÄCHSTER SPIELABEND</span></div><time datetime="2026-12-12T19:00:00+01:00"><strong>12<span>DEZEMBER<br>2026</span></strong></time><h3>Die Reise geht weiter.</h3><p><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg> Samstag · 19 Uhr <span class="timezone">MEZ</span></p><div class="date-bottom"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#voice"/></svg> Im Discord treffen, gemeinsam spielen.</div></article>
-        <article class="date-card"><div class="date-top"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg><span>FORTSCHRITT</span></div><h3>Knochenmasse und Moder besiegt</h3><p>Nach Eikthyr und dem Uralten haben wir jetzt auch die Bosse im Sumpf und im Gebirge bezwungen.</p></article>
         <aside class="gathering-card"><img src="assets/winter-campfire.png" width="1536" height="1024" loading="lazy" alt="Illustration: Eine Gruppe Wikinger sitzt an einem Lagerfeuer im Schnee."><div><svg class="icon gathering-icon" aria-hidden="true"><use href="assets/icons.svg#fire"/></svg><h3>Ein Platz am Feuer.</h3><p>Der Server ist jederzeit bespielbar. Die Termine sind eine unverbindliche Orientierung: Dann finden sich im Discord und auf dem Server vielleicht ein paar mehr von uns zusammen.</p><span>Einfach dazukommen, wenn es passt.</span></div></aside>
       </div>
     </section>
