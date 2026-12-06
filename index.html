@@ -39,34 +39,35 @@
 
     <section id="progress" aria-labelledby="vc-title">
       <div class="vc-card">
-        <header><h2 id="vc-title">Der Steinkreis</h2><p class="vc-date">Weg zum Deep North · Spielstand vom 5. Dezember</p></header>
+        <header><h2 id="vc-title">Der Steinkreis</h2><p class="vc-date">Weg zum Deep North · Spielstand vom 6. Dezember</p></header>
         <div class="vc-body">
-          <div class="vc-circle" role="group" aria-label="Boss-Fortschritt. Vier von acht besiegt.">
+          <div class="vc-circle" role="group" aria-label="Boss-Fortschritt. Fünf von acht besiegt." style="--vc-completed:62.5">
             <svg class="vc-track" viewBox="0 0 100 100" aria-hidden="true">
               <circle cx="50" cy="50" r="45" pathLength="100"/>
               <circle class="vc-traced" cx="50" cy="50" r="45" pathLength="100"/>
             </svg>
-            <div class="vc-centre" aria-hidden="true"><strong>4 <span>/ 8</span></strong><p>Bosse besiegt</p></div>
+            <div class="vc-centre" aria-hidden="true"><strong>5 <span>/ 8</span></strong><p>Bosse besiegt</p></div>
             <button type="button" class="vc-stone vc-done" style="--x:50%;--y:12%" data-stage="0" aria-label="Eikthyr, besiegt" aria-pressed="false">ᛉ</button>
             <button type="button" class="vc-stone vc-done" style="--x:77%;--y:23%" data-stage="1" aria-label="Der Uralte, besiegt" aria-pressed="false">ᛏ</button>
             <button type="button" class="vc-stone vc-done" style="--x:88%;--y:50%" data-stage="2" aria-label="Knochenmasse, besiegt" aria-pressed="false">ᛟ</button>
             <button type="button" class="vc-stone vc-done" style="--x:77%;--y:77%" data-stage="3" aria-label="Moder, besiegt" aria-pressed="false">ᛞ</button>
-            <button type="button" class="vc-stone vc-next" style="--x:50%;--y:88%" data-stage="4" aria-label="Ebenen, nächste Etappe" aria-pressed="true">↟</button>
-            <span class="vc-stone vc-later" style="--x:23%;--y:77%" aria-hidden="true">·</span>
+            <button type="button" class="vc-stone vc-done" style="--x:50%;--y:88%" data-stage="4" aria-label="Yagluth, besiegt" aria-pressed="false">ᛇ</button>
+            <button type="button" class="vc-stone vc-next" style="--x:23%;--y:77%" data-stage="5" aria-label="Nebellande, nächste Etappe" aria-pressed="true">↟</button>
             <span class="vc-stone vc-later" style="--x:12%;--y:50%" aria-hidden="true">·</span>
             <span class="vc-stone vc-later" style="--x:23%;--y:23%" aria-hidden="true">·</span>
           </div>
           <div>
             <div class="vc-detail" aria-live="polite">
               <span class="vc-status">Nächste Etappe</span>
-              <h3>Die Ebenen</h3>
-              <p>Den Wegweiser zum nächsten Altar finden.</p>
+              <h3>Die Nebellande</h3>
+              <p>Die Königin besiegen.</p>
             </div>
             <ol class="vc-list" aria-label="Besiegte Bosse">
               <li><span class="vc-check" aria-hidden="true">✓</span><span class="vc-boss-name">Eikthyr</span><span class="vc-biome">Grasland</span></li>
               <li><span class="vc-check" aria-hidden="true">✓</span><span class="vc-boss-name">Der Uralte</span><span class="vc-biome">Dunkelwald</span></li>
               <li><span class="vc-check" aria-hidden="true">✓</span><span class="vc-boss-name">Knochenmasse</span><span class="vc-biome">Sumpf</span></li>
               <li><span class="vc-check" aria-hidden="true">✓</span><span class="vc-boss-name">Moder</span><span class="vc-biome">Gebirge</span></li>
+              <li><span class="vc-check" aria-hidden="true">✓</span><span class="vc-boss-name">Yagluth</span><span class="vc-biome">Ebenen</span></li>
             </ol>
           </div>
         </div>
@@ -101,7 +102,7 @@
           <div class="place-kicker"><span>HAUPTSTÜTZPUNKT</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#village"/></svg></div>
           <div class="place-body">
             <h3 id="place-name">Zuhause</h3>
-            <p>Das Hauptlager liegt in einem mehrgeschossigen Rundbau aus Stein und Holz. Von Zuhause führen 22 benannte Portalpaare zu anderen Orten. Der Steinweg Richtung Hafen ist gewachsen und in Zuhause stehen jetzt drei Hochöfen.</p>
+            <p>Das Hauptlager liegt in einem mehrgeschossigen Rundbau aus Stein und Holz. Von Zuhause führen 40 benannte Portalpaare zu anderen Orten. Der Steinweg Richtung Hafen ist gewachsen. Zwei Windmühlen sind hinzugekommen, und zwei Hochöfen stehen bereit.</p>
           </div>
           <figure class="settlement-sketch">
             <a href="assets/zuhause-lagerskizze-3d.webp" target="_blank" rel="noopener" aria-label="Lagerskizze von Zuhause in voller Größe öffnen">
@@ -116,8 +117,8 @@
 
     <section class="inventory-section" id="inventory" aria-labelledby="inventory-title">
       <div class="section-heading"><div><div class="eyebrow">GUT GERUeSTET FUeR MORGEN</div><h2 id="inventory-title">Unser Hauptlager</h2></div><a class="section-aside" href="supplies.html">Alle Vorraete ansehen ↗</a></div>
-      <div class="inventory-panel"><div class="inventory-summary"><div><svg class="icon inventory-symbol" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><span><strong>158 Gegenstandsarten auf Lager</strong><small>Der Bestand umfasst 129 Truhen in Zuhause.</small></span></div></div>
-        <div class="inventory-bottom"><span>Spielstand vom 5. Dezember 2026, 18:32 Uhr</span><a href="supplies.html">Zum Hauptlager →</a></div>
+      <div class="inventory-panel"><div class="inventory-summary"><div><svg class="icon inventory-symbol" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><span><strong>209 Gegenstandsarten auf Lager</strong><small>Der Bestand umfasst 134 Truhen in Zuhause.</small></span></div></div>
+        <div class="inventory-bottom"><span>Spielstand vom 6. Dezember 2026, 02:10 Uhr</span><a href="supplies.html">Zum Hauptlager →</a></div>
       </div>
     </section>
     <footer><span class="footer-brand">VALHEIM <span> / </span> UNSERE WELTENCHRONIK</span><p>Gemeinsam bis an den Rand der Welt.</p><a href="#overview">Zurueck nach oben ↑</a></footer>

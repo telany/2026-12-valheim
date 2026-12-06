@@ -67,7 +67,7 @@ window.VALHEIM_STOCK = {
       "name": "Eicheln",
       "englishName": "Acorns",
       "category": "seeds",
-      "current": 3,
+      "current": 6,
       "icon": "acorn"
     },
     {
@@ -83,7 +83,7 @@ window.VALHEIM_STOCK = {
       "name": "Bernstein Perle",
       "englishName": "Amber Pearl",
       "category": "special",
-      "current": 100,
+      "current": 115,
       "icon": "crystal-earrings"
     },
     {
@@ -91,7 +91,7 @@ window.VALHEIM_STOCK = {
       "name": "Uralter Samen",
       "englishName": "Ancient Seed",
       "category": "special",
-      "current": 24,
+      "current": 19,
       "icon": "plant-seed"
     },
     {
@@ -135,6 +135,38 @@ window.VALHEIM_STOCK = {
       "icon": "shirt"
     },
     {
+      "id": "ArmorRootChest",
+      "name": "Wurzelkürass",
+      "englishName": "Root Harnesk",
+      "category": "equipment",
+      "current": 1,
+      "icon": "shirt"
+    },
+    {
+      "id": "ArmorRootLegs",
+      "name": "Wurzelbeinschutz",
+      "englishName": "Root Leggings",
+      "category": "equipment",
+      "current": 1,
+      "icon": "trousers"
+    },
+    {
+      "id": "ArmorTrollLeatherChest",
+      "name": "Trollledertunika",
+      "englishName": "Troll Leather Tunic",
+      "category": "equipment",
+      "current": 1,
+      "icon": "leather-armor"
+    },
+    {
+      "id": "ArmorTrollLeatherLegs",
+      "name": "Trolllederhosen",
+      "englishName": "Troll Leather Trousers",
+      "category": "equipment",
+      "current": 1,
+      "icon": "trousers"
+    },
+    {
       "id": "ArrowFire",
       "name": "Feuerpfeil",
       "englishName": "Fire Arrow",
@@ -155,7 +187,7 @@ window.VALHEIM_STOCK = {
       "name": "Frostpfeil",
       "englishName": "Frost Arrow",
       "category": "ammo",
-      "current": 22,
+      "current": 0,
       "icon": "bow-arrow"
     },
     {
@@ -163,7 +195,15 @@ window.VALHEIM_STOCK = {
       "name": "Eisenpfeil",
       "englishName": "Ironhead Arrow",
       "category": "ammo",
-      "current": 214,
+      "current": 100,
+      "icon": "bow-arrow"
+    },
+    {
+      "id": "ArrowNeedle",
+      "name": "Nadelpfeil",
+      "englishName": "Needle Arrow",
+      "category": "ammo",
+      "current": 100,
       "icon": "bow-arrow"
     },
     {
@@ -171,7 +211,7 @@ window.VALHEIM_STOCK = {
       "name": "Obsidianpfeil",
       "englishName": "Obsidian Arrow",
       "category": "ammo",
-      "current": 71,
+      "current": 0,
       "icon": "bow-arrow"
     },
     {
@@ -179,7 +219,7 @@ window.VALHEIM_STOCK = {
       "name": "Giftpfeil",
       "englishName": "Poison Arrow",
       "category": "ammo",
-      "current": 308,
+      "current": 0,
       "icon": "bow-arrow"
     },
     {
@@ -234,7 +274,15 @@ window.VALHEIM_STOCK = {
       "name": "Gerste",
       "englishName": "Barley",
       "category": "ingredients",
-      "current": 183,
+      "current": 205,
+      "icon": "wheat"
+    },
+    {
+      "id": "BarleyFlour",
+      "name": "Gerstenmehl",
+      "englishName": "Barley Flour",
+      "category": "ingredients",
+      "current": 154,
       "icon": "wheat"
     },
     {
@@ -242,7 +290,7 @@ window.VALHEIM_STOCK = {
       "name": "Gerstenwein",
       "englishName": "Fire Resistance Barley Wine",
       "category": "potions",
-      "current": 48,
+      "current": 39,
       "icon": "magic-potion"
     },
     {
@@ -258,8 +306,23 @@ window.VALHEIM_STOCK = {
       "name": "Buchensamen",
       "englishName": "Beech Seeds",
       "category": "seeds",
-      "current": 91,
+      "current": 104,
       "icon": "plant-seed"
+    },
+    {
+      "id": "BeltStrength",
+      "name": "Megingiard",
+      "englishName": "Megingjord",
+      "category": "equipment",
+      "current": 1
+    },
+    {
+      "id": "Bilebag",
+      "name": "Gallenbeutel",
+      "englishName": "Bilebag",
+      "category": "materials",
+      "current": 12,
+      "icon": "droplets"
     },
     {
       "id": "BirchSeeds",
@@ -274,7 +337,7 @@ window.VALHEIM_STOCK = {
       "name": "Bärenfell",
       "englishName": "Bear Hide",
       "category": "materials",
-      "current": 79,
+      "current": 109,
       "icon": "animal-hide"
     },
     {
@@ -282,7 +345,7 @@ window.VALHEIM_STOCK = {
       "name": "Bärenfleisch",
       "englishName": "Bear Meat",
       "category": "ingredients",
-      "current": 14,
+      "current": 28,
       "icon": "meat"
     },
     {
@@ -290,15 +353,31 @@ window.VALHEIM_STOCK = {
       "name": "Bärentatze",
       "englishName": "Bear Paw",
       "category": "materials",
-      "current": 16,
+      "current": 22,
       "icon": "paw-print"
+    },
+    {
+      "id": "BlackCore",
+      "name": "Schwarzer Kern",
+      "englishName": "Black Core",
+      "category": "metals",
+      "current": 48,
+      "icon": "floating-crystal"
+    },
+    {
+      "id": "BlackMarble",
+      "name": "Schwarzer Marmor",
+      "englishName": "Black Marble",
+      "category": "materials",
+      "current": 1223,
+      "icon": "stone-pile"
     },
     {
       "id": "BlackMetal",
       "name": "Schwarzmetall",
       "englishName": "Black Metal",
       "category": "materials",
-      "current": 351,
+      "current": 755,
       "icon": "metal-bar"
     },
     {
@@ -306,7 +385,7 @@ window.VALHEIM_STOCK = {
       "name": "Schwarzmetall-Schrott",
       "englishName": "Black Metal Scrap",
       "category": "metals",
-      "current": 221,
+      "current": 0,
       "icon": "ore"
     },
     {
@@ -314,7 +393,7 @@ window.VALHEIM_STOCK = {
       "name": "Schwarzsuppe",
       "englishName": "Black Soup",
       "category": "food",
-      "current": 52,
+      "current": 10,
       "icon": "berries-bowl"
     },
     {
@@ -330,7 +409,7 @@ window.VALHEIM_STOCK = {
       "name": "Blaubeeren",
       "englishName": "Blueberries",
       "category": "ingredients",
-      "current": 99,
+      "current": 429,
       "icon": "berries-bowl"
     },
     {
@@ -338,7 +417,7 @@ window.VALHEIM_STOCK = {
       "name": "Knochenfragmente",
       "englishName": "Bone Fragments",
       "category": "special",
-      "current": 1050,
+      "current": 1115,
       "icon": "broken-bone"
     },
     {
@@ -350,11 +429,25 @@ window.VALHEIM_STOCK = {
       "icon": "bow-arrow"
     },
     {
+      "id": "Bread",
+      "name": "Brot",
+      "englishName": "Bread",
+      "category": "food",
+      "current": 18
+    },
+    {
+      "id": "BreadDough",
+      "name": "Brotteig",
+      "englishName": "Bread Dough",
+      "category": "ingredients",
+      "current": 3
+    },
+    {
       "id": "Bronze",
       "name": "Bronze",
       "englishName": "Bronze",
       "category": "metals",
-      "current": 39,
+      "current": 36,
       "icon": "metal-bar"
     },
     {
@@ -366,11 +459,27 @@ window.VALHEIM_STOCK = {
       "icon": "nails"
     },
     {
+      "id": "BugMeat",
+      "name": "Sucherfleisch",
+      "englishName": "Seeker Meat",
+      "category": "ingredients",
+      "current": 694,
+      "icon": "meat"
+    },
+    {
+      "id": "Carapace",
+      "name": "Chitinpanzer",
+      "englishName": "Carapace",
+      "category": "materials",
+      "current": 773,
+      "icon": "dorsal-scales"
+    },
+    {
       "id": "Carrot",
       "name": "Karotte",
       "englishName": "Carrot",
       "category": "ingredients",
-      "current": 150,
+      "current": 391,
       "icon": "carrot"
     },
     {
@@ -378,7 +487,7 @@ window.VALHEIM_STOCK = {
       "name": "Karottensamen",
       "englishName": "Carrot Seeds",
       "category": "seeds",
-      "current": 209,
+      "current": 130,
       "icon": "plant-seed"
     },
     {
@@ -386,7 +495,7 @@ window.VALHEIM_STOCK = {
       "name": "Karottensuppe",
       "englishName": "Carrot Soup",
       "category": "food",
-      "current": 52,
+      "current": 28,
       "icon": "berries-bowl"
     },
     {
@@ -394,8 +503,16 @@ window.VALHEIM_STOCK = {
       "name": "Kette",
       "englishName": "Chain",
       "category": "materials",
-      "current": 59,
+      "current": 77,
       "icon": "andromeda-chain"
+    },
+    {
+      "id": "ChickenEgg",
+      "name": "Ei",
+      "englishName": "Egg",
+      "category": "ingredients",
+      "current": 10,
+      "icon": "dinosaur-egg"
     },
     {
       "id": "Chitin",
@@ -410,7 +527,7 @@ window.VALHEIM_STOCK = {
       "name": "Moltebeeren",
       "englishName": "Cloudberries",
       "category": "ingredients",
-      "current": 146,
+      "current": 305,
       "icon": "berries-bowl"
     },
     {
@@ -426,7 +543,7 @@ window.VALHEIM_STOCK = {
       "name": "Kohle",
       "englishName": "Coal",
       "category": "materials",
-      "current": 421,
+      "current": 1172,
       "icon": "coal-pile"
     },
     {
@@ -434,7 +551,7 @@ window.VALHEIM_STOCK = {
       "name": "Münzen",
       "englishName": "Coins",
       "category": "special",
-      "current": 2501,
+      "current": 6540,
       "icon": "coins-pile"
     },
     {
@@ -442,7 +559,15 @@ window.VALHEIM_STOCK = {
       "name": "Gekochtes Bärenfleisch",
       "englishName": "Cooked Bear Meat",
       "category": "food",
-      "current": 7,
+      "current": 6,
+      "icon": "steak"
+    },
+    {
+      "id": "CookedBugMeat",
+      "name": "Gekochtes Sucherfleisch",
+      "englishName": "Cooked Seeker Meat",
+      "category": "food",
+      "current": 42,
       "icon": "steak"
     },
     {
@@ -458,7 +583,7 @@ window.VALHEIM_STOCK = {
       "name": "Gekochtes Wildschweinfleisch",
       "englishName": "Cooked Boar Meat",
       "category": "food",
-      "current": 32,
+      "current": 8,
       "icon": "steak"
     },
     {
@@ -466,7 +591,7 @@ window.VALHEIM_STOCK = {
       "name": "Kupfer",
       "englishName": "Copper",
       "category": "metals",
-      "current": 210,
+      "current": 402,
       "icon": "metal-bar"
     },
     {
@@ -497,7 +622,7 @@ window.VALHEIM_STOCK = {
       "name": "Löwenzahn",
       "englishName": "Dandelion",
       "category": "ingredients",
-      "current": 217,
+      "current": 248,
       "icon": "daisy"
     },
     {
@@ -505,7 +630,7 @@ window.VALHEIM_STOCK = {
       "name": "Hirschfell",
       "englishName": "Deer Hide",
       "category": "materials",
-      "current": 307,
+      "current": 423,
       "icon": "animal-hide"
     },
     {
@@ -513,7 +638,7 @@ window.VALHEIM_STOCK = {
       "name": "Hirschfleisch",
       "englishName": "Deer Meat",
       "category": "ingredients",
-      "current": 24,
+      "current": 31,
       "icon": "meat"
     },
     {
@@ -521,7 +646,7 @@ window.VALHEIM_STOCK = {
       "name": "Hirscheintopf",
       "englishName": "Deer Stew",
       "category": "food",
-      "current": 38,
+      "current": 21,
       "icon": "berries-bowl"
     },
     {
@@ -537,8 +662,15 @@ window.VALHEIM_STOCK = {
       "name": "Drachenträne",
       "englishName": "Dragon Tear",
       "category": "special",
-      "current": 8,
+      "current": 10,
       "icon": "drop"
+    },
+    {
+      "id": "DvergrNeedle",
+      "name": "Dvergr-Extraktor",
+      "englishName": "Dvergr Extractor",
+      "category": "materials",
+      "current": 6
     },
     {
       "id": "Ectoplasm",
@@ -547,6 +679,14 @@ window.VALHEIM_STOCK = {
       "category": "materials",
       "current": 24,
       "icon": "slime"
+    },
+    {
+      "id": "Eitr",
+      "name": "Verfeinertes Eitr",
+      "englishName": "Refined Eitr",
+      "category": "materials",
+      "current": 1,
+      "icon": "floating-crystal"
     },
     {
       "id": "ElderBark",
@@ -561,7 +701,7 @@ window.VALHEIM_STOCK = {
       "name": "Innereien",
       "englishName": "Entrails",
       "category": "ingredients",
-      "current": 312,
+      "current": 323,
       "icon": "droplets"
     },
     {
@@ -569,7 +709,7 @@ window.VALHEIM_STOCK = {
       "name": "Federn",
       "englishName": "Feathers",
       "category": "materials",
-      "current": 530,
+      "current": 600,
       "icon": "feather"
     },
     {
@@ -577,7 +717,7 @@ window.VALHEIM_STOCK = {
       "name": "Edelholz",
       "englishName": "Finewood",
       "category": "materials",
-      "current": 667,
+      "current": 529,
       "icon": "wood-pile"
     },
     {
@@ -629,6 +769,14 @@ window.VALHEIM_STOCK = {
       "icon": "paw-print"
     },
     {
+      "id": "Flax",
+      "name": "Flachs",
+      "englishName": "Flax",
+      "category": "materials",
+      "current": 514,
+      "icon": "plant-seed"
+    },
+    {
       "id": "Flint",
       "name": "Feuerstein",
       "englishName": "Flint",
@@ -645,11 +793,27 @@ window.VALHEIM_STOCK = {
       "icon": "ice-cube"
     },
     {
+      "id": "GiantBloodSack",
+      "name": "Blutklumpen",
+      "englishName": "Blood Clot",
+      "category": "materials",
+      "current": 370,
+      "icon": "drop"
+    },
+    {
+      "id": "GoblinTotem",
+      "name": "Fuling-Totem",
+      "englishName": "Fuling Totem",
+      "category": "special",
+      "current": 1,
+      "icon": "totem"
+    },
+    {
       "id": "GreydwarfEye",
       "name": "Grauzwergen-Auge",
       "englishName": "Greydwarf Eye",
       "category": "materials",
-      "current": 275,
+      "current": 250,
       "icon": "crystal-eye"
     },
     {
@@ -665,7 +829,7 @@ window.VALHEIM_STOCK = {
       "name": "Hammer",
       "englishName": "Hammer",
       "category": "equipment",
-      "current": 1
+      "current": 2
     },
     {
       "id": "HardAntler",
@@ -674,6 +838,22 @@ window.VALHEIM_STOCK = {
       "category": "materials",
       "current": 3,
       "icon": "broken-bone"
+    },
+    {
+      "id": "HareMeat",
+      "name": "Hasenfleisch",
+      "englishName": "Hare Meat",
+      "category": "ingredients",
+      "current": 81,
+      "icon": "meat"
+    },
+    {
+      "id": "HelmetDverger",
+      "name": "Dverger-Reif",
+      "englishName": "Dverger Circlet",
+      "category": "equipment",
+      "current": 1,
+      "icon": "viking-helmet"
     },
     {
       "id": "HelmetIron",
@@ -692,6 +872,29 @@ window.VALHEIM_STOCK = {
       "icon": "viking-helmet"
     },
     {
+      "id": "HelmetRoot",
+      "name": "Wurzelmaske",
+      "englishName": "Root Mask",
+      "category": "equipment",
+      "current": 1,
+      "icon": "tree-roots"
+    },
+    {
+      "id": "HelmetTrollLeather",
+      "name": "Trolllederhelm",
+      "englishName": "Troll Leather Hood",
+      "category": "equipment",
+      "current": 1,
+      "icon": "viking-helmet"
+    },
+    {
+      "id": "HelmetYule",
+      "name": "Weihnachtsmütze",
+      "englishName": "Yule Hat",
+      "category": "equipment",
+      "current": 1
+    },
+    {
       "id": "Hoe",
       "name": "Hacke",
       "englishName": "Hoe",
@@ -703,15 +906,23 @@ window.VALHEIM_STOCK = {
       "name": "Honig",
       "englishName": "Honey",
       "category": "ingredients",
-      "current": 299,
+      "current": 214,
       "icon": "honey-jar"
+    },
+    {
+      "id": "Hook",
+      "name": "Haken",
+      "englishName": "Hook",
+      "category": "materials",
+      "current": 43,
+      "icon": "fishing-hook"
     },
     {
       "id": "Iron",
       "name": "Eisen",
       "englishName": "Iron",
       "category": "metals",
-      "current": 351,
+      "current": 352,
       "icon": "metal-bar"
     },
     {
@@ -719,7 +930,7 @@ window.VALHEIM_STOCK = {
       "name": "Eisennägel",
       "englishName": "Iron Nails",
       "category": "metals",
-      "current": 2,
+      "current": 3,
       "icon": "nails"
     },
     {
@@ -738,11 +949,19 @@ window.VALHEIM_STOCK = {
       "current": 1
     },
     {
+      "id": "Lantern",
+      "name": "Dvergr-Laterne",
+      "englishName": "Dvergr Lantern",
+      "category": "equipment",
+      "current": 9,
+      "icon": "torch"
+    },
+    {
       "id": "LeatherScraps",
       "name": "Lederreste",
       "englishName": "Leather Scraps",
       "category": "materials",
-      "current": 507,
+      "current": 520,
       "icon": "animal-hide"
     },
     {
@@ -750,7 +969,7 @@ window.VALHEIM_STOCK = {
       "name": "Leinenzwirn",
       "englishName": "Linen Thread",
       "category": "materials",
-      "current": 102,
+      "current": 604,
       "icon": "sewing-needle"
     },
     {
@@ -758,7 +977,7 @@ window.VALHEIM_STOCK = {
       "name": "Lox-Fleisch",
       "englishName": "Lox Meat",
       "category": "ingredients",
-      "current": 122,
+      "current": 17,
       "icon": "meat"
     },
     {
@@ -766,15 +985,45 @@ window.VALHEIM_STOCK = {
       "name": "Lox-Pelz",
       "englishName": "Lox Pelt",
       "category": "materials",
-      "current": 37,
+      "current": 62,
       "icon": "animal-hide"
+    },
+    {
+      "id": "LoxPie",
+      "name": "Lox-Fleischpastete",
+      "englishName": "Lox Meat Pie",
+      "category": "food",
+      "current": 40
     },
     {
       "id": "MaceIron",
       "name": "Eiserner Streitkolben",
       "englishName": "Iron Mace",
       "category": "equipment",
-      "current": 2
+      "current": 1
+    },
+    {
+      "id": "MagicallyStuffedShroomUncooked",
+      "name": "Ungekochter gefüllter Pilz",
+      "englishName": "Uncooked Stuffed Mushroom",
+      "category": "ingredients",
+      "current": 43
+    },
+    {
+      "id": "Mandible",
+      "name": "Unterkiefer",
+      "englishName": "Mandible",
+      "category": "materials",
+      "current": 23,
+      "icon": "bestial-fangs"
+    },
+    {
+      "id": "MeadBaseHealthMajor",
+      "name": "Metmischung: Starke Heilung",
+      "englishName": "Mead Base: Major Healing",
+      "category": "potions",
+      "current": 17,
+      "icon": "health-potion"
     },
     {
       "id": "MeadBaseHealthMedium",
@@ -797,15 +1046,23 @@ window.VALHEIM_STOCK = {
       "name": "Met des Frostwiderstands",
       "englishName": "Frost Resistance Mead",
       "category": "potions",
-      "current": 50,
+      "current": 44,
       "icon": "magic-potion"
+    },
+    {
+      "id": "MeadHealthMajor",
+      "name": "Sehr gesunder Met",
+      "englishName": "Major Healing Mead",
+      "category": "potions",
+      "current": 45,
+      "icon": "health-potion"
     },
     {
       "id": "MeadHealthMedium",
       "name": "Sehr gesunder Met.",
       "englishName": "Medium Healing Mead",
       "category": "potions",
-      "current": 48,
+      "current": 68,
       "icon": "health-potion"
     },
     {
@@ -813,7 +1070,7 @@ window.VALHEIM_STOCK = {
       "name": "Gesunder Met",
       "englishName": "Minor Healing Mead",
       "category": "potions",
-      "current": 63,
+      "current": 100,
       "icon": "health-potion"
     },
     {
@@ -821,22 +1078,60 @@ window.VALHEIM_STOCK = {
       "name": "Met des Giftwiderstands",
       "englishName": "Poison Resistance Mead",
       "category": "potions",
-      "current": 24,
+      "current": 69,
       "icon": "magic-potion"
+    },
+    {
+      "id": "MeadStaminaMinor",
+      "name": "Geringer Ausdauer-Met",
+      "englishName": "Minor Stamina Mead",
+      "category": "potions",
+      "current": 85,
+      "icon": "magic-potion"
+    },
+    {
+      "id": "MeatPlatter",
+      "name": "Fleischplatte",
+      "englishName": "Meat Platter",
+      "category": "food",
+      "current": 28,
+      "icon": "steak"
+    },
+    {
+      "id": "MechanicalSpring",
+      "name": "Mechanische Feder",
+      "englishName": "Mechanical Spring",
+      "category": "metals",
+      "current": 9
     },
     {
       "id": "MinceMeatSauce",
       "name": "Hackfleischsoße",
       "englishName": "Minced Meat Sauce",
       "category": "food",
-      "current": 42
+      "current": 41
+    },
+    {
+      "id": "MisthareSupreme",
+      "name": "Nebelhase de luxe",
+      "englishName": "Misthare Supreme",
+      "category": "food",
+      "current": 10
     },
     {
       "id": "Mushroom",
       "name": "Pilz",
       "englishName": "Mushroom",
       "category": "ingredients",
-      "current": 10,
+      "current": 37,
+      "icon": "mushroom"
+    },
+    {
+      "id": "MushroomJotunPuffs",
+      "name": "Jotun-Bläschen",
+      "englishName": "Jotun Puffs",
+      "category": "ingredients",
+      "current": 164,
       "icon": "mushroom"
     },
     {
@@ -844,7 +1139,7 @@ window.VALHEIM_STOCK = {
       "name": "Magierhut",
       "englishName": "Magecap",
       "category": "ingredients",
-      "current": 37,
+      "current": 629,
       "icon": "mushroom"
     },
     {
@@ -860,7 +1155,7 @@ window.VALHEIM_STOCK = {
       "name": "Nixenschwanz",
       "englishName": "Neck Tail",
       "category": "ingredients",
-      "current": 107,
+      "current": 133,
       "icon": "snake-tongue"
     },
     {
@@ -868,7 +1163,7 @@ window.VALHEIM_STOCK = {
       "name": "Nadel",
       "englishName": "Needle",
       "category": "materials",
-      "current": 149,
+      "current": 137,
       "icon": "sewing-needle"
     },
     {
@@ -884,7 +1179,7 @@ window.VALHEIM_STOCK = {
       "name": "Zwiebel",
       "englishName": "Onion",
       "category": "ingredients",
-      "current": 355
+      "current": 256
     },
     {
       "id": "OnionSeeds",
@@ -895,6 +1190,14 @@ window.VALHEIM_STOCK = {
       "icon": "plant-seed"
     },
     {
+      "id": "OnionSoup",
+      "name": "Zwiebelsuppe",
+      "englishName": "Onion Soup",
+      "category": "food",
+      "current": 33,
+      "icon": "berries-bowl"
+    },
+    {
       "id": "Ooze",
       "name": "Schlamm",
       "englishName": "Ooze",
@@ -903,11 +1206,25 @@ window.VALHEIM_STOCK = {
       "icon": "slime"
     },
     {
+      "id": "PickaxeAntler",
+      "name": "Geweihspitzhacke",
+      "englishName": "Antler Pickaxe",
+      "category": "equipment",
+      "current": 1
+    },
+    {
+      "id": "PickaxeIron",
+      "name": "Eisenspitzhacke",
+      "englishName": "Iron Pickaxe",
+      "category": "equipment",
+      "current": 1
+    },
+    {
       "id": "PineCone",
       "name": "Kieferzapfen",
       "englishName": "Pine Cone",
       "category": "seeds",
-      "current": 17,
+      "current": 18,
       "icon": "pine-tree"
     },
     {
@@ -915,7 +1232,7 @@ window.VALHEIM_STOCK = {
       "name": "Brechbeeren",
       "englishName": "Bukeperries",
       "category": "food",
-      "current": 142,
+      "current": 173,
       "icon": "berries-bowl"
     },
     {
@@ -939,7 +1256,7 @@ window.VALHEIM_STOCK = {
       "name": "Himbeeren",
       "englishName": "Raspberries",
       "category": "ingredients",
-      "current": 113,
+      "current": 175,
       "icon": "raspberry"
     },
     {
@@ -947,7 +1264,7 @@ window.VALHEIM_STOCK = {
       "name": "Wildschweinfleisch",
       "englishName": "Boar Meat",
       "category": "ingredients",
-      "current": 8,
+      "current": 17,
       "icon": "meat"
     },
     {
@@ -955,7 +1272,7 @@ window.VALHEIM_STOCK = {
       "name": "Harz",
       "englishName": "Resin",
       "category": "materials",
-      "current": 790,
+      "current": 809,
       "icon": "drop"
     },
     {
@@ -971,8 +1288,16 @@ window.VALHEIM_STOCK = {
       "name": "Kernholz",
       "englishName": "Corewood",
       "category": "metals",
-      "current": 608,
+      "current": 681,
       "icon": "log"
+    },
+    {
+      "id": "RoyalJelly",
+      "name": "Königliches Gelee",
+      "englishName": "Royal Jelly",
+      "category": "ingredients",
+      "current": 674,
+      "icon": "jelly"
     },
     {
       "id": "Ruby",
@@ -983,11 +1308,27 @@ window.VALHEIM_STOCK = {
       "icon": "cut-diamond"
     },
     {
+      "id": "Sap",
+      "name": "Harz",
+      "englishName": "Sap",
+      "category": "materials",
+      "current": 207,
+      "icon": "droplets"
+    },
+    {
       "id": "Sausages",
       "name": "Würste",
       "englishName": "Sausages",
       "category": "food",
-      "current": 180
+      "current": 331
+    },
+    {
+      "id": "ScaleHide",
+      "name": "Schuppenhaut",
+      "englishName": "Scale Hide",
+      "category": "materials",
+      "current": 200,
+      "icon": "animal-hide"
     },
     {
       "id": "SerpentMeat",
@@ -1002,7 +1343,7 @@ window.VALHEIM_STOCK = {
       "name": "Gekochtes Schlangenfleisch",
       "englishName": "Cooked Serpent Meat",
       "category": "food",
-      "current": 11,
+      "current": 10,
       "icon": "steak"
     },
     {
@@ -1018,7 +1359,7 @@ window.VALHEIM_STOCK = {
       "name": "Schlangeneintopf",
       "englishName": "Serpent Stew",
       "category": "food",
-      "current": 32,
+      "current": 4,
       "icon": "berries-bowl"
     },
     {
@@ -1050,7 +1391,7 @@ window.VALHEIM_STOCK = {
       "name": "Eiserner Turmschild",
       "englishName": "Iron Tower Shield",
       "category": "equipment",
-      "current": 1,
+      "current": 0,
       "icon": "crenulated-shield"
     },
     {
@@ -1066,7 +1407,7 @@ window.VALHEIM_STOCK = {
       "name": "Silber",
       "englishName": "Silver",
       "category": "metals",
-      "current": 587,
+      "current": 453,
       "icon": "metal-bar"
     },
     {
@@ -1084,6 +1425,13 @@ window.VALHEIM_STOCK = {
       "category": "metals",
       "current": 0,
       "icon": "ore"
+    },
+    {
+      "id": "Softtissue",
+      "name": "Weichgewebe",
+      "englishName": "Soft Tissue",
+      "category": "materials",
+      "current": 171
     },
     {
       "id": "SpearChitin",
@@ -1106,7 +1454,7 @@ window.VALHEIM_STOCK = {
       "name": "Stein",
       "englishName": "Stone",
       "category": "materials",
-      "current": 1343,
+      "current": 1564,
       "icon": "stone-pile"
     },
     {
@@ -1114,7 +1462,7 @@ window.VALHEIM_STOCK = {
       "name": "Surtling-Kern",
       "englishName": "Surtling Core",
       "category": "metals",
-      "current": 206,
+      "current": 261,
       "icon": "floating-crystal"
     },
     {
@@ -1129,7 +1477,7 @@ window.VALHEIM_STOCK = {
       "name": "Teer",
       "englishName": "Tar",
       "category": "materials",
-      "current": 401,
+      "current": 419,
       "icon": "drop"
     },
     {
@@ -1137,7 +1485,7 @@ window.VALHEIM_STOCK = {
       "name": "Distel",
       "englishName": "Thistle",
       "category": "materials",
-      "current": 102,
+      "current": 121,
       "icon": "daisy"
     },
     {
@@ -1165,11 +1513,25 @@ window.VALHEIM_STOCK = {
       "icon": "torch"
     },
     {
+      "id": "TrinketBronzeHealth",
+      "name": "Herz des Waldes",
+      "englishName": "Heart of the Forest",
+      "category": "equipment",
+      "current": 1
+    },
+    {
+      "id": "TrinketIronStamina",
+      "name": "Fußring",
+      "englishName": "Nimble Anklet",
+      "category": "equipment",
+      "current": 2
+    },
+    {
       "id": "TrollHide",
       "name": "Trollleder",
       "englishName": "Troll Hide",
       "category": "materials",
-      "current": 105,
+      "current": 120,
       "icon": "animal-hide"
     },
     {
@@ -1185,7 +1547,7 @@ window.VALHEIM_STOCK = {
       "name": "Wildschwein-Trophäe",
       "englishName": "Boar Trophy",
       "category": "trophies",
-      "current": 7,
+      "current": 8,
       "icon": "boar"
     },
     {
@@ -1193,7 +1555,7 @@ window.VALHEIM_STOCK = {
       "name": "Knochenwanst-Trophäe",
       "englishName": "Bonemass Trophy",
       "category": "trophies",
-      "current": 1,
+      "current": 0,
       "icon": "jelly"
     },
     {
@@ -1201,7 +1563,7 @@ window.VALHEIM_STOCK = {
       "name": "Hirsch-Trophäe",
       "englishName": "Deer Trophy",
       "category": "trophies",
-      "current": 12,
+      "current": 13,
       "icon": "deer-head"
     },
     {
@@ -1209,7 +1571,7 @@ window.VALHEIM_STOCK = {
       "name": "Draugr-Trophäe",
       "englishName": "Draugr Trophy",
       "category": "trophies",
-      "current": 13,
+      "current": 14,
       "icon": "fanged-skull"
     },
     {
@@ -1225,7 +1587,7 @@ window.VALHEIM_STOCK = {
       "name": "Troll-Trophäe",
       "englishName": "Troll Trophy",
       "category": "trophies",
-      "current": 6,
+      "current": 7,
       "icon": "rock-golem"
     },
     {
@@ -1233,7 +1595,15 @@ window.VALHEIM_STOCK = {
       "name": "Fuling-Trophäe",
       "englishName": "Fuling Trophy",
       "category": "trophies",
-      "current": 6,
+      "current": 16,
+      "icon": "goblin-head"
+    },
+    {
+      "id": "TrophyGoblinShaman",
+      "name": "Fuling Schamanen-Trophäe",
+      "englishName": "Fuling Shaman Trophy",
+      "category": "trophies",
+      "current": 2,
       "icon": "goblin-head"
     },
     {
@@ -1241,7 +1611,7 @@ window.VALHEIM_STOCK = {
       "name": "Grauzwergen-Trophäe",
       "englishName": "Greydwarf Trophy",
       "category": "trophies",
-      "current": 4,
+      "current": 6,
       "icon": "imp-laugh"
     },
     {
@@ -1257,7 +1627,7 @@ window.VALHEIM_STOCK = {
       "name": "Grauzwergen Schamanen-Trophäe",
       "englishName": "Greydwarf Shaman Trophy",
       "category": "trophies",
-      "current": 1,
+      "current": 0,
       "icon": "tree-roots"
     },
     {
@@ -1265,8 +1635,15 @@ window.VALHEIM_STOCK = {
       "name": "Plagewuchs-Trophäe",
       "englishName": "Growth Trophy",
       "category": "trophies",
-      "current": 1,
+      "current": 3,
       "icon": "slime"
+    },
+    {
+      "id": "TrophyHare",
+      "name": "Hasen-Trophäe",
+      "englishName": "Hare Trophy",
+      "category": "trophies",
+      "current": 1
     },
     {
       "id": "TrophyLeech",
@@ -1285,6 +1662,13 @@ window.VALHEIM_STOCK = {
       "icon": "lizardman"
     },
     {
+      "id": "TrophySeeker",
+      "name": "Sucher-Trophäe",
+      "englishName": "Seeker Trophy",
+      "category": "trophies",
+      "current": 5
+    },
+    {
       "id": "TrophySkeleton",
       "name": "Skelett-Trophäe",
       "englishName": "Skeleton Trophy",
@@ -1297,8 +1681,15 @@ window.VALHEIM_STOCK = {
       "name": "Surtling-Trophäe",
       "englishName": "Surtling Trophy",
       "category": "trophies",
-      "current": 6,
+      "current": 9,
       "icon": "imp"
+    },
+    {
+      "id": "TrophyTick",
+      "name": "Zecken-Trophäe",
+      "englishName": "Tick Trophy",
+      "category": "trophies",
+      "current": 6
     },
     {
       "id": "TrophyUlv",
@@ -1329,7 +1720,7 @@ window.VALHEIM_STOCK = {
       "name": "Rübe",
       "englishName": "Turnip",
       "category": "ingredients",
-      "current": 224,
+      "current": 124,
       "icon": "plant-seed"
     },
     {
@@ -1337,7 +1728,7 @@ window.VALHEIM_STOCK = {
       "name": "Rübensamen",
       "englishName": "Turnip Seeds",
       "category": "seeds",
-      "current": 135,
+      "current": 577,
       "icon": "plant-seed"
     },
     {
@@ -1377,22 +1768,58 @@ window.VALHEIM_STOCK = {
       "name": "Silber Schutz Götze",
       "englishName": "Silver Protection Idol",
       "category": "special",
-      "current": 18
+      "current": 23
+    },
+    {
+      "id": "Upgrader3Weapon",
+      "name": "Silber Kampf Götze",
+      "englishName": "Silver Battle Idol",
+      "category": "special",
+      "current": 9
+    },
+    {
+      "id": "Upgrader4Armor",
+      "name": "Schwarzmetall Schutz Götze",
+      "englishName": "Black Metal Protection Idol",
+      "category": "special",
+      "current": 20
     },
     {
       "id": "Upgrader4Weapon",
       "name": "Schwarzmetall Kampf Götze",
       "englishName": "Black Metal Battle Idol",
       "category": "special",
-      "current": 6
+      "current": 14
+    },
+    {
+      "id": "Upgrader5Armor",
+      "name": "Schwarzer Marmor Schutz Götze",
+      "englishName": "Black Marble Protection Idol",
+      "category": "special",
+      "current": 4
+    },
+    {
+      "id": "Upgrader5Weapon",
+      "name": "Schwarzer Marmor Kampf Götze",
+      "englishName": "Black Marble Battle Idol",
+      "category": "special",
+      "current": 2
     },
     {
       "id": "Wishbone",
       "name": "Wünschelrute",
       "englishName": "Wishbone",
       "category": "equipment",
-      "current": 1,
+      "current": 2,
       "icon": "broken-bone"
+    },
+    {
+      "id": "Wisp",
+      "name": "Irrlicht",
+      "englishName": "Wisp",
+      "category": "materials",
+      "current": 9,
+      "icon": "floating-crystal"
     },
     {
       "id": "WitheredBone",
@@ -1415,7 +1842,7 @@ window.VALHEIM_STOCK = {
       "name": "Wolfszahn",
       "englishName": "Wolf Fang",
       "category": "materials",
-      "current": 66,
+      "current": 62,
       "icon": "bestial-fangs"
     },
     {
@@ -1431,7 +1858,7 @@ window.VALHEIM_STOCK = {
       "name": "Wolfsdörrfleisch",
       "englishName": "Wolf Jerky",
       "category": "food",
-      "current": 66,
+      "current": 65,
       "icon": "steak"
     },
     {
@@ -1447,7 +1874,7 @@ window.VALHEIM_STOCK = {
       "name": "Wolfspelz",
       "englishName": "Wolf Pelt",
       "category": "materials",
-      "current": 82,
+      "current": 72,
       "icon": "animal-hide"
     },
     {
@@ -1455,7 +1882,7 @@ window.VALHEIM_STOCK = {
       "name": "Holz",
       "englishName": "Wood",
       "category": "materials",
-      "current": 1367,
+      "current": 1083,
       "icon": "wood-pile"
     },
     {
@@ -1465,6 +1892,22 @@ window.VALHEIM_STOCK = {
       "category": "materials",
       "current": 32,
       "icon": "tree-roots"
+    },
+    {
+      "id": "YagluthDrop",
+      "name": "Zwiespältiger Geist",
+      "englishName": "Torn Spirit",
+      "category": "special",
+      "current": 1,
+      "icon": "ghost"
+    },
+    {
+      "id": "YggdrasilWood",
+      "name": "Yggdrasil-Holz",
+      "englishName": "Yggdrasil Wood",
+      "category": "materials",
+      "current": 29,
+      "icon": "wood-pile"
     },
     {
       "id": "YmirRemains",
