@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="assets/norse.css">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/progress.css">
+  <link rel="stylesheet" href="assets/settlement.css">
+  <script src="assets/settlement-data.js" defer></script>
+  <script src="assets/settlement.js" defer></script>
   <script src="assets/server-guide.js" defer></script>
   <script src="assets/progress.js" defer></script>
 </head>
@@ -39,7 +42,7 @@
 
     <section id="progress" aria-labelledby="vc-title">
       <div class="vc-card">
-        <header><h2 id="vc-title">Der Steinkreis</h2><p class="vc-date">Weg zum Deep North · <time datetime="2026-12-06T02:33:00+01:00">Spielstand vom 6. Dezember, 02:33 Uhr</time></p></header>
+        <header><h2 id="vc-title">Der Steinkreis</h2><p class="vc-date">Weg zum Deep North · <time datetime="2026-12-12T16:04:00+01:00">Spielstand vom 12. Dezember, 16:04 Uhr</time></p></header>
         <div class="vc-body">
           <div class="vc-circle" role="group" aria-label="Boss-Fortschritt. Sechs von acht besiegt." style="--vc-completed:75">
             <svg class="vc-track" viewBox="0 0 100 100" aria-hidden="true">
@@ -100,17 +103,47 @@
         </div>
 
         <article class="place-panel settlement-card" id="settlements" aria-labelledby="place-name">
-          <div class="place-kicker"><span>HAUPTSTÜTZPUNKT</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#village"/></svg></div>
+          <div class="place-kicker"><span>UNSERE ORTE</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#village"/></svg></div>
           <div class="place-body">
-            <h3 id="place-name">Zuhause</h3>
-            <p>Das Hauptlager liegt in einem mehrgeschossigen Rundbau aus Stein und Holz. Von Zuhause führen 40 benannte Portalpaare zu anderen Orten. Der Steinweg Richtung Hafen ist gewachsen. Zwei Windmühlen sind hinzugekommen, und zwei Hochöfen stehen bereit.</p>
+            <h3 id="place-name">Zuhause und das Teehaus am See</h3>
+            <p>Östlich von Zuhause steht das neue Teehaus mit steilem Dach, umlaufender Terrasse und einem Steg. Im Rundbau haben wir das Lager neu sortiert und 18 Schwarzmetalltruhen aufgestellt. Von Zuhause führen 42 benannte Portalpaare zu anderen Orten.</p>
           </div>
+          <div id="building-view">
+            <div class="building-toolbar">
+              <div role="group" aria-label="Ansicht">
+                <button data-mode="map" aria-pressed="false">2D-Karte</button>
+                <button data-mode="model" aria-pressed="true">3D-Modell</button>
+              </div>
+              <div role="group" aria-label="Ausschnitt">
+                <button data-p="0" aria-pressed="false">Gesamt</button>
+                <button data-p="1" aria-pressed="false">Zuhause</button>
+                <button data-p="2" aria-pressed="true">Teehaus</button>
+              </div>
+            </div>
+            <canvas tabindex="0" data-control="scene" aria-label="3D-Modell des Teehauses" aria-describedby="building-description">Das Teehaus liegt östlich des Rundbaus von Zuhause.</canvas>
+            <div class="building-toolbar">
+              <div role="group" aria-label="Darstellung">
+                <label><input data-control="roof" type="checkbox" checked>Dächer</label>
+                <label><input data-control="delta" type="checkbox">Neu seit 6.12.</label>
+              </div>
+              <div role="group" aria-label="Kamera">
+                <button data-control="turn">Drehen ↻</button>
+                <button data-control="minus" aria-label="Verkleinern">−</button>
+                <button data-control="plus" aria-label="Vergrößern">+</button>
+              </div>
+            </div>
+            <div class="building-key" data-control="caption"></div>
+            <p id="building-description">Vereinfachte Bauansicht vom 12. Dezember 2026, 16:04 Uhr. Gelände und Wasser sind ausgeblendet. Mit den Pfeiltasten lässt sich die Ansicht bewegen.</p>
+          </div>
+          <details class="building-history">
+            <summary>Frühere Lagerskizze vom 29. November</summary>
           <figure class="settlement-sketch">
             <a href="assets/zuhause-lagerskizze-3d.webp" target="_blank" rel="noopener" aria-label="Lagerskizze von Zuhause in voller Größe öffnen">
               <img src="assets/zuhause-lagerskizze-3d.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Schrägansicht von Zuhause mit mehrgeschossigem Rundbau, gestapelten Truhen, erhöhter Schmelzplattform und einem Portalring mit Treppe.">
             </a>
             <figcaption>Lagerskizze nach der Spielansicht und den Baupositionen vom 29. November 2026</figcaption>
           </figure>
+          </details>
           <a class="place-link" href="supplies.html">Vorräte in Zuhause ansehen <span aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -118,8 +151,8 @@
 
     <section class="inventory-section" id="inventory" aria-labelledby="inventory-title">
       <div class="section-heading"><div><div class="eyebrow">GUT GERUeSTET FUeR MORGEN</div><h2 id="inventory-title">Unser Hauptlager</h2></div><a class="section-aside" href="supplies.html">Alle Vorraete ansehen ↗</a></div>
-      <div class="inventory-panel"><div class="inventory-summary"><div><svg class="icon inventory-symbol" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><span><strong>209 Gegenstandsarten auf Lager</strong><small>Der Bestand umfasst 134 Truhen in Zuhause.</small></span></div></div>
-        <div class="inventory-bottom"><span>Spielstand vom 6. Dezember 2026, 02:10 Uhr</span><a href="supplies.html">Zum Hauptlager →</a></div>
+      <div class="inventory-panel"><div class="inventory-summary"><div><svg class="icon inventory-symbol" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><span><strong>239 Gegenstandsarten auf Lager</strong><small>Der Bestand umfasst 122 Truhen in Zuhause.</small></span></div></div>
+        <div class="inventory-bottom"><span>Spielstand vom 12. Dezember 2026, 16:04 Uhr</span><a href="supplies.html">Zum Hauptlager →</a></div>
       </div>
     </section>
     <footer><span class="footer-brand">VALHEIM <span> / </span> UNSERE WELTENCHRONIK</span><p>Gemeinsam bis an den Rand der Welt.</p><a href="#overview">Zurueck nach oben ↑</a></footer>
