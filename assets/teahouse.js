@@ -1,0 +1,393 @@
+// Coordinates are in metres, relative to the lake surface and the centre of the estate.
+window.createTeahouse = (T, canvas, { names, pieces }) => {
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(36, 1, 0.15, 300);
+  scene.fog = new T.FogExp2(0xc0d9dc, 0.009);
+  const world = new T.Group();
+  world.scale.x = -1;
+  scene.add(world);
+  let seed = 391;
+  function random() {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  }
+  const shapes = {
+    box: new T.BoxGeometry(),
+    round: new T.CylinderGeometry(0.5, 0.5, 1, 12),
+    cone: new T.ConeGeometry(0.5, 1, 8),
+    rock: new T.IcosahedronGeometry(0.5),
+  };
+  const batches = new Map(),
+    tmp = new T.Object3D(),
+    frame = new T.Matrix4(),
+    lights = [];
+  let layer = 'land',
+    fresh = false;
+  const timber = 0x784226,
+    oak = 0xa76031,
+    trim = 0x462421,
+    gold = 0xd79c4f,
+    iron = 0x36404b,
+    slate = 0x344c5b,
+    stone = 0x92918a;
+  function part(color, x, y, z, w, h, d, rx = 0, rz = 0, shape = 'box', material = 'matte') {
+    tmp.position.set(x, y, z);
+    tmp.rotation.set(rx, 0, rz);
+    tmp.scale.set(w, h, d);
+    tmp.updateMatrix();
+    const key = [shape, material, layer, fresh].join('/');
+    if (!batches.has(key)) batches.set(key, { shape, material, layer, fresh, parts: [] });
+    batches
+      .get(key)
+      .parts.push([
+        tmp.matrix.clone().premultiply(frame),
+        new T.Color(color).multiplyScalar(0.72 + random() * 0.46),
+      ]);
+  }
+  function wood(...args) {
+    const [c, x, y, z, w, h, d, rx, rz] = args;
+    part(c, x, y, z, w, h, d, rx, rz, 'box', 'wood');
+  }
+  function barrel(c, x, y, z, d, h) {
+    part(c, x, y, z, d, h, d, 0, 0, 'round');
+  }
+  function pine(x, y, z, h) {
+    barrel(trim, x, y + h * 0.26, z, h * 0.055, h * 0.53);
+    for (let j = 0; j < 4; j++) {
+      const d = h * (0.52 - j * 0.085);
+      part(
+        [0x183f3b, 0x21544a, 0x306653, 0x477960][j],
+        x,
+        y + h * (0.37 + j * 0.16),
+        z,
+        d,
+        h * 0.46,
+        d,
+        0,
+        0,
+        'cone',
+      );
+    }
+  }
+  function glow(x, y, z, size) {
+    const p = new T.Vector3(x, y, z).applyMatrix4(frame);
+    lights.push([p, size, layer]);
+    part(0xffcc66, x, y, z, 0.27 * size, 0.44 * size, 0.27 * size, 0, 0, 'round', 'light');
+  }
+  function roof(k) {
+    const slope = k.endsWith('45') ? 1 : 0.5,
+      tilt = Math.atan(slope),
+      len = Math.hypot(1, slope);
+    const corner = k.includes('corner'),
+      inner = k.includes('icorner');
+    // Clip the shingle rows along the valley or hip diagonal.
+    for (let row = 0; row < 6; row++) {
+      const z = (row + 0.5) / 3 - 1;
+      for (let col = 0; col < 6; col++) {
+        const x = (col + 0.5) / 3 - 1;
+        const across = corner && (inner ? x < z : x > z);
+        const y = -slope * (across ? x : z);
+        part(
+          slate,
+          x,
+          y + 0.185 + random() * 0.023,
+          z,
+          across ? len * 0.39 : 0.331,
+          0.105,
+          across ? 0.331 : len * 0.39,
+          across ? 0 : tilt,
+          across ? -tilt : 0,
+        );
+      }
+    }
+    if (!corner) wood(trim, 0, -0.08, 0, 2, 0.14, 2 * len, tilt);
+    wood(timber, 0, -slope + 0.04, 1, 2.04, 0.18, 0.16);
+  }
+  function furniture(k) {
+    if (k.includes('lantern') || k.includes('torch')) {
+      glow(0, -0.15, 0, 1.3);
+      for (const y of [0.18, -0.46]) barrel(iron, 0, y, 0, 0.49, 0.1);
+      for (const x of [-0.17, 0.17]) part(iron, x, -0.15, 0, 0.04, 0.65, 0.04);
+    } else if (k === 'hearth' || k.includes('forge')) {
+      part(stone, 0, 0.31, 0, 2.6, 0.64, 1.55);
+      part(iron, 0, 0.65, 0, 2, 0.09, 1.2);
+      for (let j = -1; j <= 1; j++) glow(j * 0.46, 0.9, 0, 1.1);
+    } else if (k.includes('bathtub')) {
+      barrel(timber, 0, 0.54, 0, 2.4, 1.08);
+      barrel(0x5ca7a7, 0, 1.08, 0, 2.16, 0.025);
+      for (const y of [0.2, 0.88]) barrel(iron, 0, y, 0, 2.44, 0.095);
+    } else if (k.includes('bed')) {
+      wood(trim, 0, 0.23, 0, 1.7, 0.45, 2.6);
+      part(0xa44232, 0, 0.53, 0, 1.62, 0.24, 2.55);
+      part(0xffe6c6, 0, 0.71, 0.88, 1.43, 0.2, 0.55);
+    } else if (k === 'rug_fur') part(0xbfa07a, 0, 0.045, 0, 2, 0.075, 2.6, 0, 0, 'rock');
+    else if (k.includes('chest')) {
+      wood(oak, 0, 0.46, 0, 1.64, 0.92, 0.93);
+      for (const x of [-0.6, 0.6]) part(iron, x, 0.46, 0, 0.13, 0.98, 1);
+      part(gold, 0, 0.54, 0.48, 0.2, 0.22, 0.07);
+    } else if (k === 'piece_xmastree') pine(0, 0, 0, 3.8);
+    else if (k === 'sign') {
+      wood(oak, 0, 0, 0, 1.5, 0.6, 0.1);
+    } else if (k === 'ArmorStand' || k.includes('shieldgenerator')) {
+      barrel(iron, 0, 0.9, 0, 0.48, 1.8);
+      barrel(gold, 0, 1.55, 0, 0.68, 0.2);
+      part(iron, 0, 1.3, 0, 1.2, 0.26, 0.45);
+    } else {
+      const seat = k.includes('chair') || k.includes('throne'),
+        w = seat ? 0.86 : 1.9,
+        h = seat ? 0.52 : 1;
+      if (k.endsWith('round')) barrel(oak, 0, h, 0, w, 0.14);
+      else wood(oak, 0, h, 0, w, 0.14, 1);
+      for (const x of [-w * 0.32, w * 0.32])
+        for (const z of [-0.32, 0.32]) wood(timber, x, h / 2, z, 0.12, h, 0.12);
+      if (seat) wood(timber, 0, 1, -0.42, w, 1.3, 0.16);
+    }
+  }
+  for (const [id, x, y, z, a, isNew] of pieces) {
+    if (x < 118 || x > 156) continue;
+    const k = names[id];
+    frame.makeRotationY((a * Math.PI) / 180).setPosition(x - 136, y - 29.85, z + 350);
+    fresh = !!isNew;
+    layer =
+      k.startsWith('darkwood_roof') || k.includes('wall_roof') || k.includes('beam_45') ? 'roof' : 'house';
+    if (layer === 'house' && y >= 36.4) layer = 'upper';
+    if (k.startsWith('darkwood_roof')) {
+      roof(k);
+      if (y > 45 && a === 0) {
+        wood(trim, 0, 1.22, -1, 2.05, 0.34, 0.45);
+        part(gold, 0, 1.22, -1, 0.095, 0.37, 0.48);
+      }
+    } else if (k === 'stone_floor_2x2') {
+      part(stone, 0, -0.55, 0, 1.995, 2, 1.995);
+      for (const i of [-0.5, 0.5]) for (const j of [-0.5, 0.5]) part(0xb2aba0, i, 0.44, j, 0.986, 0.1, 0.986);
+    } else if (k === 'stone_fence') {
+      for (const i of [-0.8, 0, 0.8]) part(stone, i, 0.42, 0, 0.26, 0.87, 0.32);
+      part(0xbbb4a5, 0, 0.93, 0, 2, 0.16, 0.42);
+    } else if (k === 'wood_floor') {
+      for (let j = -2; j <= 2; j++) wood(oak, 0, 0, j * 0.4, 2, 0.14, 0.394);
+    } else if (k === 'darkwood_arch') {
+      for (let j = 0; j < 10; j++) {
+        const t = ((j + 0.5) * Math.PI) / 20;
+        wood(timber, 2 - 2 * Math.cos(t), 2 * Math.sin(t), 0, 0.36, 0.19, 0.24, 0, Math.PI / 2 - t);
+      }
+      wood(trim, 1, 1.96, 0, 2, 0.17, 0.28);
+    } else if (k.includes('pole')) {
+      const h = k.endsWith('4') ? 4 : k === 'wood_pole' ? 1 : 2;
+      wood(k.includes('iron') ? trim : timber, 0, 0, 0, 0.31, h, 0.31);
+      for (const side of [-1, 1]) {
+        part(iron, 0, side * (h / 2 - 0.16), 0, 0.37, 0.24, 0.37);
+        part(gold, 0, side * (h / 2 - 0.16), 0, 0.38, 0.045, 0.38);
+      }
+    } else if (k.includes('beam')) {
+      const slope = k.endsWith('45') ? 1 : k.endsWith('26') ? 0.5 : 0;
+      wood(timber, 0, 0, 0, k.endsWith('4') ? 4 : 2 * Math.hypot(1, slope), 0.33, 0.33, 0, Math.atan(slope));
+    } else if (k.includes('stair')) {
+      for (let j = 0; j < 6; j++) wood(oak, 0, j / 6, 1 - j / 3, 2, 0.18, 0.36);
+    } else if (k.includes('decowall')) {
+      for (const side of [-1, 1]) {
+        wood(trim, 0, side * 0.88, 0, 2, 0.18, 0.13);
+        for (let j = -1; j <= 1; j++) wood(oak, j * 0.58, 0, 0, 0.084, 1.84, 0.1, 0, side * 0.35);
+      }
+    } else if (k.includes('wall') || k.includes('gate')) {
+      const gate = k.includes('gate'),
+        w = gate ? 2.9 : 2,
+        h = gate ? 3 : k.endsWith('half') ? 1 : k.endsWith('quarter') ? 0.5 : 2;
+      for (let j = 0; j < 8; j++) {
+        const rise = k.includes('roof') ? (j + 0.5) / 4 : h;
+        wood(
+          gate ? trim : oak,
+          w * ((j + 0.5) / 8 - 0.5),
+          (gate ? h / 2 : 0) + ((k.endsWith('upsidedown') ? -1 : 1) * (rise - h)) / 2,
+          0,
+          w / 8 - 0.005,
+          rise,
+          0.16,
+        );
+      }
+      if (gate) for (const b of [0.35, 2.6]) part(iron, 0, b, 0, w, 0.16, 0.23);
+    } else furniture(k);
+  }
+  frame.identity();
+  layer = 'land';
+  fresh = false;
+  for (let i = 0; i < 100; i++) {
+    const a = i * 2.4,
+      r = 64 + random() * 48,
+      h = 12 + random() * 36;
+    part(0x567485, Math.cos(a) * r, -2, Math.sin(a) * r, 45, h * 2, 45, 0, 0, 'cone');
+  }
+  for (let i = 0; i < 220; i++) {
+    const a = i * 2.4,
+      r = 39 + random() * 22,
+      x = Math.cos(a) * r,
+      z = Math.sin(a) * r;
+    part(0x465b47, x, -1, z, 14, 6, 14, 0, 0, 'rock');
+    pine(x, 0.4, z, 4 + random() * 14);
+  }
+  for (let i = 0; i < 42; i++) {
+    const x = random() * 39 - 20,
+      z = -16 - random() * 9;
+    part(0x627449, x, -0.4, z, 11, 4, 10, 0, 0, 'rock');
+    if (i % 3 === 0) pine(x, 1, z, 5 + random() * 8);
+  }
+  for (let i = 0; i < 48; i++) {
+    const x = random() * 34 - 17,
+      z = -10 + random() * 13;
+    part(0x737679, x, 0.1, z, 3 + random() * 4, 2.4, 4, 0, 0, 'rock');
+  }
+  function texture(size, paint) {
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    paint(c.getContext('2d'));
+    return new T.CanvasTexture(c);
+  }
+  const grain = texture(128, (c) => {
+    c.fillStyle = '#eee';
+    c.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 220; i++) {
+      c.fillStyle = 'rgba(60,30,10,' + random() * 0.32 + ')';
+      c.fillRect(random() * 128, random() * 128, random() * 66, random() * 2);
+    }
+  });
+  const materials = {
+    matte: new T.MeshStandardMaterial({ flatShading: true }),
+    wood: new T.MeshStandardMaterial({ map: grain }),
+    light: new T.MeshBasicMaterial(),
+  };
+  const objects = [];
+  for (const { shape, material, layer, fresh, parts } of batches.values()) {
+    const mesh = new T.InstancedMesh(shapes[shape], materials[material], parts.length);
+    parts.forEach(([matrix, col], i) => {
+      mesh.setMatrixAt(i, matrix);
+      mesh.setColorAt(i, col);
+    });
+    mesh.receiveShadow = true;
+    mesh.castShadow = layer !== 'land' && material !== 'light';
+    world.add(mesh);
+    objects.push({ mesh, layer, fresh, original: mesh.instanceColor });
+  }
+  const halo = texture(64, (c) => {
+    const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, '#fff');
+    g.addColorStop(0.24, '#ffb23a88');
+    g.addColorStop(1, '#ff991100');
+    c.fillStyle = g;
+    c.fillRect(0, 0, 64, 64);
+  });
+  const flare = new T.SpriteMaterial({ map: halo, blending: T.AdditiveBlending, depthWrite: false });
+  const upperLights = [];
+  for (const [p, size, level] of lights) {
+    const sprite = new T.Sprite(flare);
+    sprite.position.copy(p);
+    sprite.scale.setScalar(size * (size === 1.3 ? 2.5 : 1.5));
+    world.add(sprite);
+    if (level === 'upper') upperLights.push(sprite);
+  }
+  const lamps = lights
+    .filter(([, size]) => size === 1.3)
+    .slice(0, 6)
+    .map(([p, , level]) => {
+      const l = new T.PointLight(0xff9f43, 25, 9, 1.5);
+      l.position.copy(p);
+      world.add(l);
+      if (level === 'upper') upperLights.push(l);
+      return l;
+    });
+  const sun = new T.DirectionalLight(),
+    sky = new T.HemisphereLight();
+  sun.position.set(30, 46, 24);
+  sun.castShadow = true;
+  Object.assign(sun.shadow.camera, { left: -33, right: 33, top: 33, bottom: -33, near: 1, far: 105 });
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.mapSize.set(1536, 1536);
+  sun.shadow.normalBias = 0.035;
+  sun.shadow.bias = -0.00015;
+  scene.add(sun, sky);
+  const reflection = new T.WebGLRenderTarget(640, 384);
+  const water = new T.Mesh(
+    new T.PlaneGeometry(400, 400),
+    new T.ShaderMaterial({
+      uniforms: { lake: { value: reflection.texture }, tint: { value: new T.Color() } },
+      vertexShader: `varying vec4 screen;varying vec2 p;
+ void main(){p=position.xy;screen=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=screen;}`,
+      fragmentShader: `uniform sampler2D lake;uniform vec3 tint;varying vec4 screen;varying vec2 p;
+ void main(){
+ vec2 uv=screen.xy/screen.w*.5+.5;
+ float wave=sin(p.y*18.+sin(p.x*3.))+sin(p.y*9.+p.x)+.7*sin(p.y*28.-p.x*2.);
+ vec3 reflected=texture2D(lake,vec2(uv.x,1.-uv.y+wave*.004)).rgb;
+ gl_FragColor=vec4(mix(tint,reflected,.38)+tint*.45*smoothstep(1.7,2.7,wave),1.);
+ #include <colorspace_fragment>
+ }`,
+    }),
+  );
+  water.rotation.x = -Math.PI / 2;
+  scene.add(water);
+  let previous = '';
+  return ({ W, H, angle, pitch, zoom, night, roof, delta, inside }) => {
+    const state = [night, roof, delta, inside].join();
+    if (state !== previous) {
+      previous = state;
+      for (const light of upperLights) light.visible = !inside;
+      for (const entry of objects) {
+        const { mesh, layer, fresh, original } = entry;
+        mesh.visible = (layer !== 'roof' || roof) && (!inside || layer !== 'upper');
+        if (layer === 'land') continue;
+        if (delta) {
+          if (!entry.overlay) {
+            entry.overlay = original.clone();
+            const c = new T.Color(fresh ? 0xedb36f : 0x7295aa);
+            for (let i = 0; i < mesh.count; i++) entry.overlay.setXYZ(i, c.r, c.g, c.b);
+          }
+          mesh.instanceColor = entry.overlay;
+        } else mesh.instanceColor = original;
+      }
+      scene.background = new T.Color(night ? 0x284668 : 0xb6d6e5);
+      scene.fog.color.copy(scene.background);
+      scene.fog.density = night ? 0.009 : 0.005;
+      sky.color.set(night ? 0x87acfa : 0xd9edff);
+      sky.groundColor.set(night ? 0x756377 : 0xf8ccac);
+      sky.intensity = night ? 1.65 : 1.48;
+      sun.color.set(night ? 0x8bc4ff : 0xffdeb0);
+      sun.intensity = night ? 1.6 : 2.45;
+      lamps.forEach((l) => (l.intensity = night ? 47 : 9));
+      flare.opacity = night ? 0.94 : 0.43;
+      water.material.uniforms.tint.value.set(night ? 0x09233b : 0x0b5660);
+      renderer.shadowMap.needsUpdate = true;
+    }
+    renderer.shadowMap.autoUpdate = false;
+    const ratio = Math.min(devicePixelRatio, 1.6);
+    if (canvas.width !== Math.floor(W * ratio) || canvas.height !== Math.floor(H * ratio)) {
+      renderer.setPixelRatio(ratio);
+      renderer.setSize(W, H, false);
+      canvas.style.height = H + 'px';
+    }
+    camera.aspect = W / H;
+    camera.updateProjectionMatrix();
+    const radius = (inside ? Math.max(25, 30 / camera.aspect) : Math.max(56, 76 / camera.aspect)) / zoom;
+    const target = new T.Vector3(inside ? -9 : 0, inside ? 2.75 : 6, inside ? -3.5 : 0);
+    const theta = angle - 1.55;
+    camera.position
+      .set(
+        radius * Math.sin(theta) * Math.cos(pitch),
+        radius * Math.sin(pitch),
+        radius * Math.cos(theta) * Math.cos(pitch),
+      )
+      .add(target);
+    camera.lookAt(target);
+    water.visible = false;
+    // Mirror the camera across the lake before sampling the reflection in screen space.
+    camera.position.y *= -1;
+    camera.lookAt(target.x, -target.y, target.z);
+    renderer.setRenderTarget(reflection);
+    renderer.render(scene, camera);
+    camera.position.y *= -1;
+    camera.up.y = 1;
+    camera.lookAt(target);
+    water.visible = true;
+    renderer.setRenderTarget(null);
+    renderer.render(scene, camera);
+  };
+};

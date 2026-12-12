@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="assets/progress.css">
   <link rel="stylesheet" href="assets/settlement.css">
   <script src="assets/settlement-data.js" defer></script>
+  <script src="assets/teahouse.js" defer></script>
   <script src="assets/settlement.js" defer></script>
   <script src="assets/server-guide.js" defer></script>
   <script src="assets/session.js" defer></script>
@@ -43,7 +44,7 @@
 
     <section id="progress" aria-labelledby="vc-title">
       <div class="vc-card">
-        <header><h2 id="vc-title">Der Steinkreis</h2><p class="vc-date">Weg zum Deep North · <time datetime="2026-12-12T16:47:00+01:00">Spielstand vom 12. Dezember, 16:47 Uhr</time></p></header>
+        <header><h2 id="vc-title">Der Steinkreis</h2><p class="vc-date">Weg zum Deep North · <time datetime="2026-12-12T19:40:00+01:00">Spielstand vom 12. Dezember, 19:40 Uhr</time></p></header>
         <div class="vc-body">
           <div class="vc-circle" role="group" aria-label="Boss-Fortschritt. Sechs von acht besiegt." style="--vc-completed:75">
             <svg class="vc-track" viewBox="0 0 100 100" aria-hidden="true">
@@ -124,6 +125,8 @@
             <canvas tabindex="0" data-control="scene" aria-label="3D-Modell des Teehauses" aria-describedby="building-description">Das Teehaus liegt östlich des Rundbaus von Zuhause.</canvas>
             <div class="building-toolbar">
               <div role="group" aria-label="Darstellung">
+                <button data-control="night" aria-pressed="false" hidden>Nacht</button>
+                <button data-control="inside" aria-pressed="false" hidden>Innenraum</button>
                 <label><input data-control="roof" type="checkbox" checked>Dächer</label>
                 <label><input data-control="delta" type="checkbox">Neu seit 6.12.</label>
               </div>
@@ -134,7 +137,7 @@
               </div>
             </div>
             <div class="building-key" data-control="caption"></div>
-            <p id="building-description">Vereinfachte Bauansicht vom 12. Dezember 2026, 16:47 Uhr. Gelände und Wasser sind ausgeblendet. Mit den Pfeiltasten lässt sich die Ansicht bewegen.</p>
+            <p id="building-description">Bauten nach dem Spielstand vom 12. Dezember 2026, 19:40 Uhr. Bauteile sind nachmodelliert. See, Ufer und Wald sind frei gestaltet. Mit den Pfeiltasten lässt sich die Ansicht bewegen.</p>
           </div>
           <details class="building-history">
             <summary>Frühere Lagerskizze vom 29. November</summary>
@@ -152,8 +155,8 @@
 
     <section class="inventory-section" id="inventory" aria-labelledby="inventory-title">
       <div class="section-heading"><div><div class="eyebrow">GUT GERUeSTET FUeR MORGEN</div><h2 id="inventory-title">Unser Hauptlager</h2></div><a class="section-aside" href="supplies.html">Alle Vorraete ansehen ↗</a></div>
-      <div class="inventory-panel"><div class="inventory-summary"><div><svg class="icon inventory-symbol" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><span><strong>239 Gegenstandsarten auf Lager</strong><small>Der Bestand umfasst 122 Truhen in Zuhause.</small></span></div></div>
-        <div class="inventory-bottom"><span>Spielstand vom 12. Dezember 2026, 16:47 Uhr</span><a href="supplies.html">Zum Hauptlager →</a></div>
+      <div class="inventory-panel"><div class="inventory-summary"><div><svg class="icon inventory-symbol" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><span><strong>254 Gegenstandsarten auf Lager</strong><small>Der Bestand umfasst 125 Truhen in Zuhause.</small></span></div></div>
+        <div class="inventory-bottom"><span>Spielstand vom 12. Dezember 2026, 19:40 Uhr</span><a href="supplies.html">Zum Hauptlager →</a></div>
       </div>
     </section>
     <footer><span class="footer-brand">VALHEIM <span> / </span> UNSERE WELTENCHRONIK</span><p>Gemeinsam bis an den Rand der Welt.</p><a href="#overview">Zurueck nach oben ↑</a></footer>

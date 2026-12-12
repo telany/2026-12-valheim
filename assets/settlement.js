@@ -4,6 +4,36 @@
   const $ = (key) => root.querySelector('[data-control="' + key + '"]');
   const canvas = $('scene'),
     ctx = canvas.getContext('2d');
+  const gl = canvas.cloneNode(false);
+  gl.dataset.control = 'teahouse';
+  gl.style.display = 'none';
+  canvas.after(gl);
+  let model,
+    night = false,
+    inside = false,
+    failed = false;
+  function fallback() {
+    failed = true;
+    gl.style.display = 'none';
+    canvas.style.display = '';
+    redraw();
+  }
+  function loadModel() {
+    const script = document.createElement('script');
+    script.src = 'assets/three-180.min.js';
+    script.onerror = fallback;
+    script.onload = () => {
+      try {
+        model = window.createTeahouse(window.TeaThree, gl, window.VALHEIM_BUILDINGS);
+        redraw();
+      } catch (error) {
+        console.warn(error);
+        fallback();
+      }
+    };
+    document.head.append(script);
+  }
+  gl.addEventListener('webglcontextlost', fallback);
   let map = false;
   let view = 2,
     angle = 2.48,
@@ -28,9 +58,7 @@
   };
   function color(hex, f) {
     let n = parseInt(hex.slice(1), 16);
-    return (
-      'rgb(' + [16, 8, 0].map((s) => Math.min(255, Math.round(((n >> s) & 255) * f))).join(',') + ')'
-    );
+    return 'rgb(' + [16, 8, 0].map((s) => Math.min(255, Math.round(((n >> s) & 255) * f))).join(',') + ')';
   }
   let faces = [];
   // Each piece stores its type, position in metres, rotation and change since December 6.
@@ -46,8 +74,7 @@
       const shade = 0.96 + 0.06 * Math.sin(x * 11 + y * 3 + z * 13);
       function face(p, mat, light = 1) {
         let col = palette[mat] || mat;
-        if ($('delta').checked && mat !== 'portal' && mat !== 'fire')
-          col = fresh ? '#edb36f' : '#7295aa';
+        if ($('delta').checked && mat !== 'portal' && mat !== 'fire') col = fresh ? '#edb36f' : '#7295aa';
         faces.push([p, color(col, light * shade), fresh]);
       }
       function box(w, h, d, m, u = 0, b = 0, v = 0, slope = 0) {
@@ -69,9 +96,7 @@
       }
       function cylinder(r, h, m, base = 0, taper = 1) {
         let ring = (r, b) =>
-          Array.from({ length: 10 }, (_, i) =>
-            pos(r * Math.cos(i * 0.62832), b, r * Math.sin(i * 0.62832)),
-          );
+          Array.from({ length: 10 }, (_, i) => pos(r * Math.cos(i * 0.62832), b, r * Math.sin(i * 0.62832)));
         let lo = ring(r, base),
           hi = ring(r * taper, base + h);
         for (let i = 0; i < 10; i++) {
@@ -191,6 +216,36 @@
   }
   function draw() {
     scheduled = false;
+    const detailed = !!model && !failed && !map && view === 2;
+    gl.style.display = detailed ? 'block' : 'none';
+    canvas.style.display = detailed ? 'none' : '';
+    $('night').hidden = $('inside').hidden = !detailed;
+    $('inside').setAttribute('aria-pressed', String(inside));
+    $('night').setAttribute('aria-pressed', String(night));
+    if (detailed) {
+      W = gl.clientWidth;
+      H = Math.round(Math.min(600, Math.max(310, W * 0.63)));
+      try {
+        model({
+          W,
+          H,
+          angle,
+          pitch,
+          zoom,
+          night,
+          inside,
+          roof: $('roof').checked,
+          delta: $('delta').checked,
+        });
+      } catch (error) {
+        console.warn(error);
+        fallback();
+        return;
+      }
+    } else drawOverview();
+    updateCaption(detailed);
+  }
+  function drawOverview() {
     W = canvas.clientWidth;
     H = Math.round(Math.min(600, Math.max(310, W * 0.63)));
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -328,11 +383,15 @@
       ctx.textAlign = 'left';
       ctx.fillText(m + ' m', 16, H - 30);
     }
+  }
+  function updateCaption(detailed) {
     $('caption').innerHTML =
       ($('delta').checked
         ? '<span><i style="background:#edb36f"></i>Neu oder versetzt</span><span><i style="background:#7295aa"></i>Bestand</span>'
         : '') +
-      '<span><i style="background:#68dfed"></i>Portale</span><span>' +
+      (detailed
+        ? '<span>Teehaus am See · ' + (night ? 'Nacht' : 'Tag') + '</span><span>'
+        : '<span><i style="background:#68dfed"></i>Portale</span><span>') +
       (map ? 'Ziehen zum Verschieben' : 'Ziehen zum Drehen und Neigen') +
       '</span>';
     root
@@ -347,11 +406,13 @@
   }
 
   function selectView(next) {
+    if (inside) $('roof').checked = !map;
+    inside = false;
     view = next;
     panX = panY = 0;
     zoom = 1;
     angle = map ? 0 : view === 0 ? 0.12 : view === 2 ? 2.48 : -0.61;
-    pitch = map ? Math.PI / 2 : 0.48;
+    pitch = map ? Math.PI / 2 : view === 2 ? 0.33 : 0.48;
     canvas.setAttribute(
       'aria-label',
       (map ? 'Lageplan' : '3D-Modell') + ' · ' + ['Gesamte Siedlung', 'Zuhause', 'Teehaus am See'][view],
@@ -375,6 +436,19 @@
   root
     .querySelectorAll('[data-p]')
     .forEach((button) => (button.onclick = () => selectView(Number(button.dataset.p))));
+  $('night').onclick = () => {
+    night = !night;
+    redraw();
+  };
+  $('inside').onclick = () => {
+    inside = !inside;
+    $('roof').checked = !inside;
+    pitch = inside ? 1.17 : 0.33;
+    angle = inside ? 1.55 : 2.48;
+    zoom = 1;
+    build();
+    redraw();
+  };
   $('minus').onclick = () => {
     zoom = Math.max(0.55, zoom / 1.26);
     redraw();
@@ -389,6 +463,7 @@
   };
   for (const id of ['roof', 'delta'])
     $(id).onchange = () => {
+      if (inside && $('roof').checked) return selectView(2);
       build();
       redraw();
     };
@@ -405,7 +480,7 @@
   let drag;
   canvas.onpointerdown = (e) => {
     drag = [e.clientX, e.clientY];
-    canvas.setPointerCapture(e.pointerId);
+    e.currentTarget.setPointerCapture(e.pointerId);
   };
   canvas.onpointermove = (e) => {
     if (!drag) return;
@@ -425,10 +500,13 @@
       move(...directions[e.key]);
     }
   };
+  for (const key of ['onpointerdown', 'onpointermove', 'onlostpointercapture', 'onkeydown'])
+    gl[key] = canvas[key];
   const observer = new IntersectionObserver(
     (entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.disconnect();
+      loadModel();
       selectView(view);
       window.addEventListener('resize', redraw);
     },
