@@ -75,7 +75,7 @@ window.VALHEIM_STOCK = {
       "name": "Bernstein",
       "englishName": "Amber",
       "category": "special",
-      "current": 329,
+      "current": 362,
       "icon": "fire-gem"
     },
     {
@@ -83,7 +83,7 @@ window.VALHEIM_STOCK = {
       "name": "Bernstein Perle",
       "englishName": "Amber Pearl",
       "category": "special",
-      "current": 202,
+      "current": 241,
       "icon": "crystal-earrings"
     },
     {
@@ -91,7 +91,7 @@ window.VALHEIM_STOCK = {
       "name": "Uralter Samen",
       "englishName": "Ancient Seed",
       "category": "special",
-      "current": 42,
+      "current": 45,
       "icon": "plant-seed"
     },
     {
@@ -472,7 +472,7 @@ window.VALHEIM_STOCK = {
       "name": "Knochenfragmente",
       "englishName": "Bone Fragments",
       "category": "special",
-      "current": 1222,
+      "current": 1239,
       "icon": "broken-bone"
     },
     {
@@ -589,7 +589,7 @@ window.VALHEIM_STOCK = {
       "name": "Kette",
       "englishName": "Chain",
       "category": "materials",
-      "current": 12,
+      "current": 23,
       "icon": "andromeda-chain"
     },
     {
@@ -629,7 +629,7 @@ window.VALHEIM_STOCK = {
       "name": "Kohle",
       "englishName": "Coal",
       "category": "materials",
-      "current": 540,
+      "current": 759,
       "icon": "coal-pile"
     },
     {
@@ -637,7 +637,7 @@ window.VALHEIM_STOCK = {
       "name": "Münzen",
       "englishName": "Coins",
       "category": "special",
-      "current": 2723,
+      "current": 2975,
       "icon": "coins-pile"
     },
     {
@@ -732,7 +732,7 @@ window.VALHEIM_STOCK = {
       "name": "Löwenzahn",
       "englishName": "Dandelion",
       "category": "ingredients",
-      "current": 331,
+      "current": 337,
       "icon": "daisy"
     },
     {
@@ -803,7 +803,7 @@ window.VALHEIM_STOCK = {
       "name": "Uralte Rinde",
       "englishName": "Ancient Bark",
       "category": "materials",
-      "current": 693,
+      "current": 743,
       "icon": "half-log"
     },
     {
@@ -811,7 +811,7 @@ window.VALHEIM_STOCK = {
       "name": "Innereien",
       "englishName": "Entrails",
       "category": "ingredients",
-      "current": 531,
+      "current": 534,
       "icon": "droplets"
     },
     {
@@ -891,7 +891,7 @@ window.VALHEIM_STOCK = {
       "name": "Feuerstein",
       "englishName": "Flint",
       "category": "materials",
-      "current": 362,
+      "current": 368,
       "icon": "ore"
     },
     {
@@ -1032,7 +1032,7 @@ window.VALHEIM_STOCK = {
       "name": "Honig",
       "englishName": "Honey",
       "category": "ingredients",
-      "current": 265,
+      "current": 280,
       "icon": "honey-jar"
     },
     {
@@ -1064,7 +1064,7 @@ window.VALHEIM_STOCK = {
       "name": "Eisenschrott",
       "englishName": "Scrap Iron",
       "category": "metals",
-      "current": 3,
+      "current": 45,
       "icon": "ore"
     },
     {
@@ -1102,7 +1102,7 @@ window.VALHEIM_STOCK = {
       "name": "Lederreste",
       "englishName": "Leather Scraps",
       "category": "materials",
-      "current": 608,
+      "current": 619,
       "icon": "animal-hide"
     },
     {
@@ -1367,7 +1367,7 @@ window.VALHEIM_STOCK = {
       "name": "Schlamm",
       "englishName": "Ooze",
       "category": "materials",
-      "current": 326,
+      "current": 336,
       "icon": "slime"
     },
     {
@@ -1444,7 +1444,7 @@ window.VALHEIM_STOCK = {
       "name": "Harz",
       "englishName": "Resin",
       "category": "materials",
-      "current": 1433,
+      "current": 1437,
       "icon": "drop"
     },
     {
@@ -1476,7 +1476,7 @@ window.VALHEIM_STOCK = {
       "name": "Rubin",
       "englishName": "Ruby",
       "category": "special",
-      "current": 142,
+      "current": 156,
       "icon": "cut-diamond"
     },
     {
@@ -1571,8 +1571,15 @@ window.VALHEIM_STOCK = {
       "name": "Schwarzmetall-Schild",
       "englishName": "Black Metal Shield",
       "category": "equipment",
-      "current": 1,
+      "current": 0,
       "icon": "viking-shield"
+    },
+    {
+      "id": "ShieldBlackmetalTower",
+      "name": "Schwarzmetall-Turmschild",
+      "englishName": "Black Metal Tower Shield",
+      "category": "equipment",
+      "current": 1
     },
     {
       "id": "ShieldBronzeBuckler",
@@ -1679,7 +1686,7 @@ window.VALHEIM_STOCK = {
       "name": "Stein",
       "englishName": "Stone",
       "category": "materials",
-      "current": 3454,
+      "current": 3466,
       "icon": "stone-pile"
     },
     {
@@ -1687,7 +1694,7 @@ window.VALHEIM_STOCK = {
       "name": "Surtling-Kern",
       "englishName": "Surtling Core",
       "category": "metals",
-      "current": 255,
+      "current": 257,
       "icon": "floating-crystal"
     },
     {
@@ -1695,12 +1702,19 @@ window.VALHEIM_STOCK = {
       "name": "Schwarzmetall-Schwert",
       "englishName": "Black Metal Sword",
       "category": "equipment",
-      "current": 1
+      "current": 0
     },
     {
       "id": "SwordIron",
       "name": "Eisenschwert",
       "englishName": "Iron Sword",
+      "category": "equipment",
+      "current": 1
+    },
+    {
+      "id": "SwordMistwalker",
+      "name": "Nebelbrecher",
+      "englishName": "Mistwalker",
       "category": "equipment",
       "current": 1
     },
@@ -1807,7 +1821,7 @@ window.VALHEIM_STOCK = {
       "name": "Schleimling-Trophäe",
       "englishName": "Blob Trophy",
       "category": "trophies",
-      "current": 6,
+      "current": 8,
       "icon": "jelly"
     },
     {
@@ -2131,7 +2145,7 @@ window.VALHEIM_STOCK = {
       "name": "Verwitterter Knochen",
       "englishName": "Withered Bone",
       "category": "materials",
-      "current": 311,
+      "current": 324,
       "icon": "broken-bone"
     },
     {
@@ -2187,7 +2201,7 @@ window.VALHEIM_STOCK = {
       "name": "Holz",
       "englishName": "Wood",
       "category": "materials",
-      "current": 3267,
+      "current": 3294,
       "icon": "wood-pile"
     },
     {
@@ -2195,7 +2209,7 @@ window.VALHEIM_STOCK = {
       "name": "Writhan-Wurzeln",
       "englishName": "Writhan Roots",
       "category": "materials",
-      "current": 39,
+      "current": 43,
       "icon": "tree-roots"
     },
     {
