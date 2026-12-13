@@ -24,7 +24,7 @@
     script.onerror = fallback;
     script.onload = () => {
       try {
-        model = window.createTeahouse(window.TeaThree, gl, window.VALHEIM_BUILDINGS);
+        model = window.createVillage(window.TeaThree, gl, window.VALHEIM_BUILDINGS);
         redraw();
       } catch (error) {
         console.warn(error);
@@ -35,7 +35,7 @@
   }
   gl.addEventListener('webglcontextlost', fallback);
   let map = false;
-  let view = 2,
+  let view = 0,
     angle = 2.48,
     pitch = 0.48,
     zoom = 1,
@@ -105,7 +105,12 @@
         }
         face(hi, m, 1.08);
       }
-      if (k.startsWith('darkwood_roof') || k.startsWith('wood_roof')) {
+      if (k === 'blackmarble_floor') box(2, 0.97, 2, 'stone');
+      else if (k.includes('grausten_wall')) box(4, 2, 1, 'stone');
+      else if (k.includes('spiralstair')) cylinder(1, 1, 'metal');
+      else if (k === 'stone_pile') box(2, 1.3, 1, 'stone');
+      else if (k.startsWith('piece_table') || k.startsWith('piece_bench')) box(2, 0.25, 1, 'wood', 0, 0.6);
+      else if (k.startsWith('darkwood_roof') || k.startsWith('wood_roof')) {
         if (!$('roof').checked) continue;
         let slope = k.endsWith('67') ? 2 : k.endsWith('45') ? 1 : 0.5;
         let depth = slope === 2 ? 1 : 2;
@@ -216,10 +221,11 @@
   }
   function draw() {
     scheduled = false;
-    const detailed = !!model && !failed && !map && view === 2;
+    const detailed = !!model && !failed && !map;
     gl.style.display = detailed ? 'block' : 'none';
     canvas.style.display = detailed ? 'none' : '';
-    $('night').hidden = $('inside').hidden = !detailed;
+    $('night').hidden = !detailed;
+    $('inside').hidden = !detailed || view === 0;
     $('inside').setAttribute('aria-pressed', String(inside));
     $('night').setAttribute('aria-pressed', String(night));
     if (detailed) {
@@ -234,6 +240,8 @@
           zoom,
           night,
           inside,
+          view,
+          dragging: !!drag,
           roof: $('roof').checked,
           delta: $('delta').checked,
         });
@@ -254,7 +262,7 @@
     canvas.style.height = H + 'px';
     ctx.scale(dpr, dpr);
     const [cx, cz, cy, span] =
-      view === 0 ? [84, -349, 34, 175] : view === 1 ? [45, -373, 37, 93] : [136, -348, 36, 55];
+      view === 0 ? [69, -349, 34, 188] : view === 1 ? [32, -373, 37, 109] : [136, -348, 36, 55];
     const scale =
       zoom *
       Math.min(
@@ -343,13 +351,14 @@
     }
     if (map) {
       if (view === 0) {
-        label('Zuhause', 33, -377, -29, 36);
+        label('Hauptlager', 33, -377, -29, 36);
         label('Teehaus am See', 140, -353, 0, -Math.max(52, scale * 26));
         label('Windmühlen', 70, -356, 12, -Math.max(39, scale * 19));
         label('Portalring', 63, -395, 48, 42);
       }
       if (view === 1) {
-        label('Rundbau', 32, -377, -40, 35);
+        label('Schwarzmarmor', -4, -377, 0, -48);
+        label('Hauptlager', 32, -377, -40, 35);
         label('Schmelzen', 64, -378, 29, -32);
         label('Portale', 63, -396, 36, 39);
         label('Windmühlen', 70, -356, 0, -35);
@@ -390,7 +399,11 @@
         ? '<span><i style="background:#edb36f"></i>Neu oder versetzt</span><span><i style="background:#7295aa"></i>Bestand</span>'
         : '') +
       (detailed
-        ? '<span>Teehaus am See · ' + (night ? 'Nacht' : 'Tag') + '</span><span>'
+        ? '<span>' +
+          ['Ganzes Dorf', 'Hauptlager', 'Teehaus am See'][view] +
+          ' · ' +
+          (night ? 'Nacht' : 'Tag') +
+          '</span><span>'
         : '<span><i style="background:#68dfed"></i>Portale</span><span>') +
       (map ? 'Ziehen zum Verschieben' : 'Ziehen zum Drehen und Neigen') +
       '</span>';
@@ -409,6 +422,7 @@
     if (inside) $('roof').checked = !map;
     inside = false;
     view = next;
+    gl.setAttribute('aria-label', '3D-Modell · ' + ['Ganzes Dorf', 'Hauptlager', 'Teehaus am See'][view]);
     panX = panY = 0;
     zoom = 1;
     angle = map ? 0 : view === 0 ? 0.12 : view === 2 ? 2.48 : -0.61;
@@ -430,7 +444,7 @@
         $('turn').hidden = map;
         $('delta').checked = map;
         $('roof').checked = !map;
-        selectView(map ? 0 : 2);
+        selectView(view);
       }),
   );
   root
@@ -443,8 +457,8 @@
   $('inside').onclick = () => {
     inside = !inside;
     $('roof').checked = !inside;
-    pitch = inside ? 1.17 : 0.33;
-    angle = inside ? 1.55 : 2.48;
+    pitch = inside ? 1.27 : view === 1 ? 0.48 : 0.33;
+    angle = view === 1 ? -0.61 : inside ? 1.55 : 2.48;
     zoom = 1;
     build();
     redraw();
@@ -463,7 +477,7 @@
   };
   for (const id of ['roof', 'delta'])
     $(id).onchange = () => {
-      if (inside && $('roof').checked) return selectView(2);
+      if (inside && $('roof').checked) return selectView(view);
       build();
       redraw();
     };
@@ -487,7 +501,10 @@
     move(e.clientX - drag[0], e.clientY - drag[1]);
     drag = [e.clientX, e.clientY];
   };
-  canvas.onlostpointercapture = () => (drag = null);
+  canvas.onlostpointercapture = () => {
+    drag = null;
+    redraw();
+  };
   canvas.onkeydown = (e) => {
     const directions = {
       ArrowLeft: [-24, 0],

@@ -1,10 +1,10 @@
-// Coordinates are in metres, relative to the lake surface and the centre of the estate.
-window.createTeahouse = (T, canvas, { names, pieces }) => {
+// Coordinates are in metres, relative to the lake surface and the tee house.
+window.createVillage = (T, canvas, { names, pieces }) => {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene(),
-    camera = new T.PerspectiveCamera(36, 1, 0.15, 300);
+    camera = new T.PerspectiveCamera(36, 1, 0.25, 850);
   scene.fog = new T.FogExp2(0xc0d9dc, 0.009);
   const world = new T.Group();
   world.scale.x = -1;
@@ -24,7 +24,8 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
     tmp = new T.Object3D(),
     frame = new T.Matrix4(),
     lights = [];
-  let layer = 'land',
+  let area = 0,
+    layer = 'land',
     fresh = false;
   const timber = 0x784226,
     oak = 0xa76031,
@@ -33,13 +34,13 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
     iron = 0x36404b,
     slate = 0x344c5b,
     stone = 0x92918a;
-  function part(color, x, y, z, w, h, d, rx = 0, rz = 0, shape = 'box', material = 'matte') {
+  function part(color, x, y, z, w, h, d, rx = 0, rz = 0, shape = 'box', material = 'matte', ry = 0) {
     tmp.position.set(x, y, z);
-    tmp.rotation.set(rx, 0, rz);
+    tmp.rotation.set(rx, ry, rz);
     tmp.scale.set(w, h, d);
     tmp.updateMatrix();
-    const key = [shape, material, layer, fresh].join('/');
-    if (!batches.has(key)) batches.set(key, { shape, material, layer, fresh, parts: [] });
+    const key = [shape, material, layer, fresh, area].join('/');
+    if (!batches.has(key)) batches.set(key, { shape, material, layer, fresh, area, parts: [] });
     batches
       .get(key)
       .parts.push([
@@ -77,7 +78,118 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
     lights.push([p, size, layer]);
     part(0xffcc66, x, y, z, 0.27 * size, 0.44 * size, 0.27 * size, 0, 0, 'round', 'light');
   }
+  function villagePiece(k) {
+    if (k === 'piece_Lavalantern') {
+      barrel(iron, 0, 0.08, 0, 0.48, 0.16);
+      part(0xff6026, 0, 0.42, 0, 0.35, 0.58, 0.35, 0, 0, 'round', 'light');
+      barrel(trim, 0, 0.75, 0, 0.42, 0.11);
+      lights.push([new T.Vector3(0, 0.42, 0).applyMatrix4(frame), 1.3, layer]);
+    } else if (k === 'blackforge_ext3_metalcutter') {
+      part(iron, 0, 0.48, 0, 1.4, 0.95, 0.76);
+      part(0x899195, 0, 1, 0, 0.87, 0.12, 0.87, Math.PI / 2, 0, 'round');
+    } else if (k.startsWith('stone_wall') || k.includes('grausten_wall')) {
+      const large = k.endsWith('4x2'),
+        width = large ? 4 : k.endsWith('2x1') ? 2 : 1;
+      const color = k.startsWith('stone') ? stone : 0x847673;
+      for (let j = 0; j < (large ? 2 : 1); j++) {
+        const count = width === 4 ? 2 + j : width;
+        for (let i = 0; i < count; i++)
+          part(
+            color,
+            width * ((i + 0.5) / count - 0.5),
+            j - (large ? 0.5 : 0),
+            0,
+            width / count - 0.016,
+            0.99,
+            0.99,
+          );
+      }
+    } else if (k === 'blackmarble_floor') {
+      part(0x282837, 0, 0, 0, 2, 0.96, 2);
+      part(0x474250, 0, 0.49, 0, 1.975, 0.05, 1.975);
+    } else if (k === 'stone_pillar' || k.includes('pillarbase')) {
+      part(stone, 0, 0, 0, 1, 2, 1);
+      for (const y of [-0.88, 0.88]) part(0xbab4ac, 0, y, 0, 1.16, 0.22, 1.16);
+    } else if (k === 'stone_arch' || k.includes('pillar_arch')) {
+      for (let j = 0; j < 6; j++) {
+        const t = ((j + 0.5) * Math.PI) / 12;
+        part(stone, 1 - 1.6 * Math.cos(t), 1.6 * Math.sin(t) - 1, 0, 0.44, 0.74, 1, 0, Math.PI / 2 - t);
+      }
+    } else if (k === 'stone_pile') {
+      for (let j = 0; j < 3; j++)
+        for (let i = 0; i < 3 - j; i++)
+          part(stone, (i - 1 + j / 2) * 0.62, j * 0.46 + 0.23, 0, 0.88, 0.68, 1.36, 0, 0, 'rock');
+    } else if (k.startsWith('portal_')) {
+      for (let j = 0; j < 20; j++) {
+        const t = (j * Math.PI) / 10;
+        const arc = (r, c, w, d, m) =>
+          part(c, r * Math.cos(t), 1.65 + r * Math.sin(t), 0, w, 0.49, d, 0, t, 'box', m);
+        arc(1.47, timber, 0.34, 0.43);
+        arc(1.24, 0x52e6f4, 0.12, 0.17, 'light');
+        if (!(j % 2)) arc(1.47, 0xffbb60, 0.095, 0.47, 'light');
+      }
+    } else if (k === 'windmill') {
+      barrel(stone, 0, 0.6, 0, 3.8, 1.2);
+      barrel(timber, 0, 3.4, 0, 2.9, 5.4);
+      part(slate, 0, 6.8, 0, 3.9, 2, 3.9, 0, 0, 'cone');
+      for (let j = 0; j < 4; j++) {
+        const t = (j * Math.PI) / 2 + 0.5;
+        for (const [r, w, h, z, c] of [
+          [2.3, 4.6, 0.18, 1.98, trim],
+          [2.85, 3.37, 0.78, 1.86, 0xf6d8a2],
+        ])
+          part(c, r * Math.cos(t), 5 + r * Math.sin(t), z, w, h, 0.16, 0, t);
+      }
+      part(gold, 0, 5, 2.14, 0.6, 0.6, 0.36);
+    } else if (['smelter', 'blastfurnace', 'charcoal_kiln', 'eitrrefinery', 'piece_oven'].includes(k)) {
+      const kiln = k === 'charcoal_kiln',
+        h = k === 'blastfurnace' ? 5 : 3.3;
+      if (kiln) part(0x514848, 0, 1, 0, 4.6, 4.2, 4.6, 0, 0, 'rock');
+      else {
+        barrel(stone, 0, h * 0.4, 0, 2.55, h * 0.8);
+        barrel(iron, 0, h * 0.9, 0, 1.38, h * 0.35);
+        for (const y of [0.24, h * 0.72]) barrel(iron, 0, y, 0, 2.66, 0.23);
+      }
+      part(0xff8234, 0, 0.76, kiln ? 1.98 : 1.26, 0.88, 0.58, 0.13, 0, 0, 'box', 'light');
+    } else if (k.includes('spiralstair')) {
+      barrel(iron, 0, 0.5, 0, 0.17, 1);
+      for (let j = 0; j < 5; j++) {
+        const t = (j * Math.PI) / 10;
+        part(iron, 0.54 * Math.cos(t), j / 5, 0.54 * Math.sin(t), 1.14, 0.14, 0.38, 0, 0, 'box', 'matte', -t);
+      }
+    } else if (k === 'wood_floor_1x1' || k === 'iron_floor_2x2') {
+      const d = k.startsWith('iron') ? 2 : 1;
+      for (let i = 0; i < 6; i++)
+        part(d === 2 ? iron : oak, 0, 0, d * ((i + 0.5) / 6 - 0.5), d, 0.13, d / 6 - 0.02);
+    } else if (k.includes('metal_wall') || k.startsWith('iron_wall') || k === 'iron_grate') {
+      const d = k.endsWith('1x1') ? 1 : 2;
+      for (let j = 0; j <= 4; j++) part(iron, d * (j / 4 - 0.5), 0, 0, 0.065, d, 0.1);
+      for (const y of [-0.47, 0.47]) part(iron, 0, y * d, 0, d, 0.12, 0.1);
+    } else if (k === 'fermenter' || k === 'piece_beehive') {
+      barrel(oak, 0, 0.79, 0, 1.4, 1.58);
+      for (const y of [0.2, 1.32]) barrel(iron, 0, y, 0, 1.46, 0.13);
+    } else if (k === 'piece_bench01') {
+      wood(oak, 0, 0.52, 0, 2, 0.13, 0.48);
+      for (const x of [-0.76, 0.76]) wood(trim, x, 0.25, 0, 0.17, 0.5, 0.44);
+    } else if (
+      k.startsWith('itemstand') ||
+      k.includes('_ext') ||
+      k.includes('arland') ||
+      k.includes('mistletoe') ||
+      k.includes('crown')
+    ) {
+      part(gold, 0, 0.1, 0, 0.41, 0.19, 0.41);
+    } else return false;
+    return true;
+  }
+
   function roof(k) {
+    if (k.endsWith('67')) {
+      wood(slate, 0, 0.03, 0, 2.06, 0.22, 2.29, Math.atan(2));
+      for (let j = 0; j < 4; j++)
+        part(slate, 0, 0.92 - j * 0.5, (j - 1.5) / 4, 2.04, 0.13, 0.62, Math.atan(2));
+      return;
+    }
     const slope = k.endsWith('45') ? 1 : 0.5,
       tilt = Math.atan(slope),
       len = Math.hypot(1, slope);
@@ -125,7 +237,10 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
       part(0xffe6c6, 0, 0.71, 0.88, 1.43, 0.2, 0.55);
     } else if (k === 'rug_fur') part(0xbfa07a, 0, 0.045, 0, 2, 0.075, 2.6, 0, 0, 'rock');
     else if (k.includes('chest')) {
-      wood(oak, 0, 0.46, 0, 1.64, 0.92, 0.93);
+      if (k === 'piece_chest_blackmetal') {
+        part(0x26373e, 0, 0.5, 0, 2.1, 1, 1);
+        for (const y of [0.12, 0.78]) part(0x81a99b, 0, y, 0, 2.16, 0.09, 1.04);
+      } else wood(oak, 0, 0.46, 0, 1.64, 0.92, 0.93);
       for (const x of [-0.6, 0.6]) part(iron, x, 0.46, 0, 0.13, 0.98, 1);
       part(gold, 0, 0.54, 0.48, 0.2, 0.22, 0.07);
     } else if (k === 'piece_xmastree') pine(0, 0, 0, 3.8);
@@ -147,16 +262,16 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
     }
   }
   for (const [id, x, y, z, a, isNew] of pieces) {
-    if (x < 118 || x > 156) continue;
+    area = x >= 118 ? 2 : 1;
     const k = names[id];
-    frame.makeRotationY((a * Math.PI) / 180).setPosition(x - 136, y - 29.85, z + 350);
+    frame.makeRotationY((a * Math.PI) / 180).setPosition(x - 136, y - 28.5, z + 350);
     fresh = !!isNew;
-    layer =
-      k.startsWith('darkwood_roof') || k.includes('wall_roof') || k.includes('beam_45') ? 'roof' : 'house';
+    layer = k.includes('wood_roof') || k.includes('wall_roof') || k.includes('beam_45') ? 'roof' : 'house';
     if (layer === 'house' && y >= 36.4) layer = 'upper';
-    if (k.startsWith('darkwood_roof')) {
+    if (villagePiece(k)) continue;
+    if (k.includes('wood_roof')) {
       roof(k);
-      if (y > 45 && a === 0) {
+      if (x > 118 && y > 45 && a === 0) {
         wood(trim, 0, 1.22, -1, 2.05, 0.34, 0.45);
         part(gold, 0, 1.22, -1, 0.095, 0.37, 0.48);
       }
@@ -182,10 +297,20 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
         part(gold, 0, side * (h / 2 - 0.16), 0, 0.38, 0.045, 0.38);
       }
     } else if (k.includes('beam')) {
-      const slope = k.endsWith('45') ? 1 : k.endsWith('26') ? 0.5 : 0;
-      wood(timber, 0, 0, 0, k.endsWith('4') ? 4 : 2 * Math.hypot(1, slope), 0.33, 0.33, 0, Math.atan(slope));
+      const slope = k.endsWith('67') ? 2 : k.endsWith('45') ? 1 : k.endsWith('26') ? 0.5 : 0;
+      wood(
+        timber,
+        0,
+        0,
+        0,
+        k.endsWith('4') ? 4 : k.endsWith('_1') ? 1 : (slope === 2 ? 1 : 2) * Math.hypot(1, slope),
+        0.33,
+        0.33,
+        0,
+        Math.atan(slope),
+      );
     } else if (k.includes('stair')) {
-      for (let j = 0; j < 6; j++) wood(oak, 0, j / 6, 1 - j / 3, 2, 0.18, 0.36);
+      for (let j = 0; j < 6; j++) part(k === 'stone_stair' ? stone : oak, 0, j / 6, 1 - j / 3, 2, 0.2, 0.36);
     } else if (k.includes('decowall')) {
       for (const side of [-1, 1]) {
         wood(trim, 0, side * 0.88, 0, 2, 0.18, 0.13);
@@ -210,19 +335,20 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
       if (gate) for (const b of [0.35, 2.6]) part(iron, 0, b, 0, w, 0.16, 0.23);
     } else furniture(k);
   }
+  area = 0;
   frame.identity();
   layer = 'land';
   fresh = false;
   for (let i = 0; i < 100; i++) {
     const a = i * 2.4,
-      r = 64 + random() * 48,
+      r = 148 + random() * 62,
       h = 12 + random() * 36;
-    part(0x567485, Math.cos(a) * r, -2, Math.sin(a) * r, 45, h * 2, 45, 0, 0, 'cone');
+    part(0x567485, Math.cos(a) * r - 65, -2, Math.sin(a) * r, 45, h * 2, 45, 0, 0, 'cone');
   }
-  for (let i = 0; i < 220; i++) {
+  for (let i = 0; i < 390; i++) {
     const a = i * 2.4,
-      r = 39 + random() * 22,
-      x = Math.cos(a) * r,
+      r = 98 + random() * 25,
+      x = Math.cos(a) * r * 1.25 - 65,
       z = Math.sin(a) * r;
     part(0x465b47, x, -1, z, 14, 6, 14, 0, 0, 'rock');
     pine(x, 0.4, z, 4 + random() * 14);
@@ -231,12 +357,33 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
     const x = random() * 39 - 20,
       z = -16 - random() * 9;
     part(0x627449, x, -0.4, z, 11, 4, 10, 0, 0, 'rock');
-    if (i % 3 === 0) pine(x, 1, z, 5 + random() * 8);
+    if (i % 3 === 0) pine(x, 1, z, 3 + random() * 4);
   }
   for (let i = 0; i < 48; i++) {
     const x = random() * 34 - 17,
       z = -10 + random() * 13;
     part(0x737679, x, 0.1, z, 3 + random() * 4, 2.4, 4, 0, 0, 'rock');
+  }
+  // The shoreline is illustrative. Keep the wharf and the long northern jetty clear.
+  for (const [x, z, r] of [
+    [-98, -28, 45],
+    [-140, -27, 14],
+    [-67, -34, 24],
+    [-40, -19, 23],
+    [-22, -11, 15],
+    [-25, 12, 6],
+    [24, 8, 5],
+    [0, -6, 17],
+  ]) {
+    barrel(0x536846, x, -1.2, z, 2 * r, 5.25);
+    for (let i = 0; i < 42; i++) {
+      const a = i * 2.4,
+        dx = x + r * Math.cos(a),
+        dz = z + r * Math.sin(a);
+      part(0x55624a, dx, 0.1, dz, 6 + random() * 5, 4.7, 7, 0, 0, 'rock');
+      if ((dz < -53 && (dx < -113 || dx > -65)) || (dx > -50 && dx < -35 && dz < -5))
+        pine(dx, 1.5, dz, 3 + random() * 6);
+    }
   }
   function texture(size, paint) {
     const c = document.createElement('canvas');
@@ -247,7 +394,7 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
   const grain = texture(128, (c) => {
     c.fillStyle = '#eee';
     c.fillRect(0, 0, 128, 128);
-    for (let i = 0; i < 220; i++) {
+    for (let i = 0; i < 390; i++) {
       c.fillStyle = 'rgba(60,30,10,' + random() * 0.32 + ')';
       c.fillRect(random() * 128, random() * 128, random() * 66, random() * 2);
     }
@@ -258,7 +405,7 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
     light: new T.MeshBasicMaterial(),
   };
   const objects = [];
-  for (const { shape, material, layer, fresh, parts } of batches.values()) {
+  for (const { shape, material, layer, fresh, area, parts } of batches.values()) {
     const mesh = new T.InstancedMesh(shapes[shape], materials[material], parts.length);
     parts.forEach(([matrix, col], i) => {
       mesh.setMatrixAt(i, matrix);
@@ -267,7 +414,7 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
     mesh.receiveShadow = true;
     mesh.castShadow = layer !== 'land' && material !== 'light';
     world.add(mesh);
-    objects.push({ mesh, layer, fresh, original: mesh.instanceColor });
+    objects.push({ mesh, layer, fresh, area, original: mesh.instanceColor });
   }
   const halo = texture(64, (c) => {
     const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -288,7 +435,7 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
   }
   const lamps = lights
     .filter(([, size]) => size === 1.3)
-    .slice(0, 6)
+
     .map(([p, , level]) => {
       const l = new T.PointLight(0xff9f43, 25, 9, 1.5);
       l.position.copy(p);
@@ -305,10 +452,10 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
   sun.shadow.mapSize.set(1536, 1536);
   sun.shadow.normalBias = 0.035;
   sun.shadow.bias = -0.00015;
-  scene.add(sun, sky);
+  scene.add(sun, sun.target, sky);
   const reflection = new T.WebGLRenderTarget(640, 384);
   const water = new T.Mesh(
-    new T.PlaneGeometry(400, 400),
+    new T.PlaneGeometry(850, 850),
     new T.ShaderMaterial({
       uniforms: { lake: { value: reflection.texture }, tint: { value: new T.Color() } },
       vertexShader: `varying vec4 screen;varying vec2 p;
@@ -326,14 +473,30 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
   water.rotation.x = -Math.PI / 2;
   scene.add(water);
   let previous = '';
-  return ({ W, H, angle, pitch, zoom, night, roof, delta, inside }) => {
-    const state = [night, roof, delta, inside].join();
+  return ({ W, H, angle, pitch, zoom, night, roof, delta, inside, view, dragging }) => {
+    const state = [view, night, roof, delta, inside].join();
     if (state !== previous) {
       previous = state;
+      const extent = [108, 56, 33][view],
+        cx = [68, 101, 0][view],
+        cz = [-6, -27, 0][view];
+      sun.target.position.set(cx, 0, cz);
+      sun.position.set(cx + extent, extent * 1.6, cz + extent * 0.8);
+      Object.assign(sun.shadow.camera, {
+        left: -extent,
+        right: extent,
+        top: extent,
+        bottom: -extent,
+        far: extent * 4,
+      });
+      sun.shadow.camera.updateProjectionMatrix();
       for (const light of upperLights) light.visible = !inside;
       for (const entry of objects) {
         const { mesh, layer, fresh, original } = entry;
-        mesh.visible = (layer !== 'roof' || roof) && (!inside || layer !== 'upper');
+        mesh.visible =
+          (!view || !entry.area || view === entry.area) &&
+          (layer !== 'roof' || roof) &&
+          (!inside || layer !== 'upper');
         if (layer === 'land') continue;
         if (delta) {
           if (!entry.overlay) {
@@ -346,19 +509,26 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
       }
       scene.background = new T.Color(night ? 0x284668 : 0xb6d6e5);
       scene.fog.color.copy(scene.background);
-      scene.fog.density = night ? 0.009 : 0.005;
+      scene.fog.density = (night ? 0.007 : 0.005) * [0.26, 0.53, 1][view];
       sky.color.set(night ? 0x87acfa : 0xd9edff);
       sky.groundColor.set(night ? 0x756377 : 0xf8ccac);
-      sky.intensity = night ? 1.65 : 1.48;
+      sky.intensity = night ? 1.95 : 1.48;
       sun.color.set(night ? 0x8bc4ff : 0xffdeb0);
-      sun.intensity = night ? 1.6 : 2.45;
-      lamps.forEach((l) => (l.intensity = night ? 47 : 9));
+      sun.intensity = night ? 2.05 : 2.45;
+      const nearest = lamps
+        .filter((l) => !inside || !upperLights.includes(l))
+        .sort((a, b) => Math.abs(a.position.x + cx) - Math.abs(b.position.x + cx))
+        .slice(0, 6);
+      lamps.forEach((l) => {
+        l.visible = nearest.includes(l);
+        l.intensity = night ? 47 : 9;
+      });
       flare.opacity = night ? 0.94 : 0.43;
       water.material.uniforms.tint.value.set(night ? 0x09233b : 0x0b5660);
       renderer.shadowMap.needsUpdate = true;
     }
     renderer.shadowMap.autoUpdate = false;
-    const ratio = Math.min(devicePixelRatio, 1.6);
+    const ratio = dragging ? 0.8 : Math.min(devicePixelRatio, 1.6);
     if (canvas.width !== Math.floor(W * ratio) || canvas.height !== Math.floor(H * ratio)) {
       renderer.setPixelRatio(ratio);
       renderer.setSize(W, H, false);
@@ -366,9 +536,24 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
     }
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
-    const radius = (inside ? Math.max(25, 30 / camera.aspect) : Math.max(56, 76 / camera.aspect)) / zoom;
-    const target = new T.Vector3(inside ? -9 : 0, inside ? 2.75 : 6, inside ? -3.5 : 0);
-    const theta = angle - 1.55;
+    const fit = (vertical, horizontal) => Math.max(vertical, horizontal / camera.aspect);
+    const radius =
+      (view === 0
+        ? fit(184, 310)
+        : view === 1
+          ? inside
+            ? fit(76, 91)
+            : fit(112, 183)
+          : inside
+            ? fit(31, 51)
+            : fit(56, 76)) / zoom;
+    const target =
+      view === 0
+        ? new T.Vector3(68, 4, -3)
+        : view === 1
+          ? new T.Vector3(101, inside ? 4 : 8, -30)
+          : new T.Vector3(inside ? -2 : 0, inside ? 4.1 : 7, inside ? -3.5 : 0);
+    const theta = angle + [3.02, 3.8, -1.55][view];
     camera.position
       .set(
         radius * Math.sin(theta) * Math.cos(pitch),
@@ -377,17 +562,19 @@ window.createTeahouse = (T, canvas, { names, pieces }) => {
       )
       .add(target);
     camera.lookAt(target);
-    water.visible = false;
-    // Mirror the camera across the lake before sampling the reflection in screen space.
-    camera.position.y *= -1;
-    camera.lookAt(target.x, -target.y, target.z);
-    renderer.setRenderTarget(reflection);
-    renderer.render(scene, camera);
-    camera.position.y *= -1;
-    camera.up.y = 1;
-    camera.lookAt(target);
-    water.visible = true;
-    renderer.setRenderTarget(null);
+    if (!dragging) {
+      water.visible = false;
+      // Mirror the camera across the lake before sampling the reflection in screen space.
+      camera.position.y *= -1;
+      camera.lookAt(target.x, -target.y, target.z);
+      renderer.setRenderTarget(reflection);
+      renderer.render(scene, camera);
+      camera.position.y *= -1;
+      camera.up.y = 1;
+      camera.lookAt(target);
+      water.visible = true;
+      renderer.setRenderTarget(null);
+    }
     renderer.render(scene, camera);
   };
 };
