@@ -1,0 +1,69 @@
+.atlas h3 {
+  font: 700 24px "Norse", Georgia, serif;
+  letter-spacing: 1px;
+  color: #d3e6ee;
+  margin: 0;
+}
+.atlas a { color: #abd8f4; }
+.atlas .map-toolbar { font-size: 13px; }
+.atlas-window {
+  position: relative;
+  overflow: hidden;
+  background: #0d1e2c;
+}
+.atlas-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.atlas-window[data-zoomed] { touch-action: none; cursor: grab; }
+.atlas-window[data-zoomed]:active { cursor: grabbing; }
+.atlas-window:focus-visible { outline: 2px solid #e8c788; outline-offset: -3px; }
+.atlas-bar, .atlas-key, .atlas-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.atlas-bar {
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 1px solid #758a9c44;
+  color: #c2d1da;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.atlas-bar p { margin: 0; }
+.atlas-key span::before {
+  content: "";
+  display: inline-block;
+  margin-right: 7px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #ffffff44;
+  background: linear-gradient(120deg, #a9b470, #e0b364);
+}
+.atlas-key span:nth-child(2)::before { background: #489abb; }
+.atlas-key span:nth-child(3)::before { background: #435960; }
+.atlas-key span:nth-child(4)::before { background: #102636; }
+.atlas-controls { gap: 5px; }
+.atlas-controls button {
+  color: #d4e5ef;
+  background: #182534;
+  border: 1px solid #455e72;
+  border-radius: 4px;
+  min-width: 40px;
+  min-height: 38px;
+  font-size: 17px;
+}
+.atlas-controls button:nth-child(2) { min-width: 70px; font-size: 13px; }
+.atlas-controls button:disabled { opacity: .46; cursor: default; }
+.atlas-source { color: #a7b9c9; margin: 0 14px 14px; font-size: 12px; line-height: 1.55; }
+@media (max-width: 660px) {
+  .atlas h3 { font-size: 19px; }
+  .atlas .map-toolbar { font-size: 12px; }
+  .atlas-key { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; font-size: 12px; }
+  .atlas-controls button { min-height: 44px; min-width: 44px; }
+}

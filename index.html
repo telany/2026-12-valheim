@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/progress.css">
   <link rel="stylesheet" href="assets/settlement.css">
+  <link rel="stylesheet" href="assets/atlas.css">
+  <script src="assets/atlas.js" defer></script>
   <script src="assets/settlement-data.js" defer></script>
   <script src="assets/village.js" defer></script>
   <script src="assets/settlement.js" defer></script>
@@ -91,18 +93,35 @@
     </section>
 
     <section class="world-section" id="world" aria-labelledby="world-title">
-      <div class="section-heading"><div><div class="eyebrow">WEGE INS UNBEKANNTE</div><h2 id="world-title">Unsere Welt</h2></div><span class="section-aside">Die Starterinsel ist aufgedeckt. Der Rest bleibt verborgen.</span></div>
+      <div class="section-heading"><div><div class="eyebrow">WEGE INS UNBEKANNTE</div><h2 id="world-title">Unsere Welt</h2></div><span class="section-aside">Startinsel und Weltkarte · Seed 1ql1dw</span></div>
       <div class="world-grid world-grid-with-settlement">
-        <div class="map-panel">
-          <div class="map-toolbar seed-toolbar"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#map"/></svg> UNSERE STARTERINSEL</span><code>1ql1dw</code></div>
-          <div class="map seed-map" aria-label="Gezeichnete Vorschau der aufgedeckten Starterinsel">
-            <img class="terrain seed-terrain" src="assets/starter-island-sketch.png" width="1654" height="951" alt="Kartenskizze der Starterinsel von Seed 1ql1dw mit zwei breiten Landarmen, einer tiefen Bucht und einem kleinen Gebirge im Osten. Norden ist oben.">
-            <span class="marker spawn selected" style="--x:66.23%;--y:41.3565%" aria-label="Startpunkt"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg></span><em>Startpunkt</em></span>
-            <div class="compass" aria-hidden="true"><span>N</span><b>✧</b></div>
+        <article class="map-panel atlas" aria-labelledby="island-title">
+          <div class="map-toolbar seed-toolbar">
+            <h3 id="island-title">Die Startinsel</h3>
+            <a href="assets/startinsel.webp" target="_blank" rel="noopener">Groß ansehen ↗</a>
           </div>
-          <div class="map-footer"><span><i class="legend village-dot"></i> Startpunkt</span><span>Starterinsel aufgedeckt</span><a href="assets/starter-island-sketch.png" target="_blank" rel="noopener">Karte gross ansehen ↗</a></div>
-          <p class="seed-source">Kartenskizze nach dem <a href="https://www.valheim.tools/seed-map?seed=1ql1dw" target="_blank" rel="noopener">Seed-Generator</a>. Keine aus dem Spielstand gelesene Erkundungsansicht.</p>
-        </div>
+          <div class="atlas-window">
+            <img src="assets/startinsel.webp" width="2016" height="1164" draggable="false" alt="Startinsel mit Norden oben. Das goldene Haus markiert unser Dorf Zuhause auf der Landenge zwischen der nördlichen Bucht und dem See. Der Startpunkt liegt weiter östlich.">
+          </div>
+          <div class="atlas-bar">
+            <p><a href="#settlements">Zuhause</a> liegt zwischen Bucht und See, rund 300 Meter westlich vom Startpunkt.</p>
+          </div>
+        </article>
+        <article class="map-panel atlas" aria-labelledby="chart-title">
+          <div class="map-toolbar seed-toolbar">
+            <h3 id="chart-title">Die Weltkarte</h3>
+            <a href="assets/weltkarte.webp" target="_blank" rel="noopener">Groß ansehen ↗</a>
+          </div>
+          <div class="atlas-window">
+            <img src="assets/weltkarte.webp" width="2048" height="2048" loading="lazy" draggable="false" alt="Weltkarte mit Norden oben. Vom Dorf nahe der Mitte führen erkundete Routen nach Nordwesten, Osten und bis ins Aschland im Süden. Unbekannte Inseln erscheinen als graue Silhouetten.">
+          </div>
+          <div class="atlas-bar">
+            <div class="atlas-key">
+              <span>Erkundetes Land</span><span>Erkundetes Wasser</span><span>Unbekanntes Land</span><span>Offene See</span>
+            </div>
+          </div>
+          <p class="atlas-source">Stand vom 13. Dezember 2026 · Kartografietisch und persönliche Erkundung. Nur erkundete Gebiete zeigen Geländedetails. Die Küsten im Nebel sind vereinfacht.</p>
+        </article>
 
         <article class="place-panel settlement-card" id="settlements" aria-labelledby="place-name">
           <div class="place-kicker"><span>UNSERE ORTE</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#village"/></svg></div>
