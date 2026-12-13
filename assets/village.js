@@ -79,7 +79,43 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     part(0xffcc66, x, y, z, 0.27 * size, 0.44 * size, 0.27 * size, 0, 0, 'round', 'light');
   }
   function villagePiece(k) {
-    if (k === 'piece_Lavalantern') {
+    const grey = 0x938577,
+      ash = 0x69352a;
+    if (k.startsWith('Piece_grausten_floor')) {
+      const w = k.endsWith('4x4') ? 4 : 2;
+      part(grey, 0, 0, 0, w - 0.01, 0.48, w - 0.01);
+      for (let x = 0.5 - w / 2; x < w / 2; x++)
+        for (let z = 0.5 - w / 2; z < w / 2; z++) part(0xb9ac9f, x, 0.24, z, 0.977, 0.04, 0.977);
+    } else if (k === 'Piece_grausten_wall_arch') {
+      // Opposite rotations form the two halves of each vaulted opening.
+      for (let j = 0; j < 10; j++) {
+        const f = (j + 0.5) / 10;
+        const height = 2 - 1.66 * Math.sqrt(1 - f ** 2);
+        part(grey, 2 * f - 1, 1 - height / 2, 0, 0.202, height, 0.5);
+      }
+    } else if (k === 'Piece_grausten_wall_1x2') {
+      part(grey, 0, 0, 0, 0.99, 1.98, 0.5);
+    } else if (k === 'Piece_grausten_pillarbeam_medium') {
+      part(grey, 0, 0, 0, 0.995, 0.58, 0.68);
+      part(0xb4a799, 0, 0.28, 0, 1, 0.12, 0.83);
+    } else if (k.startsWith('Piece_grausten_pillarbase')) {
+      const width = k.endsWith('tapered') ? 0.64 : 0.84;
+      part(grey, 0, 0, 0, width, 1, width);
+      part(0xbab0a6, 0, 0.44, 0, width + 0.1, 0.12, width + 0.1);
+    } else if (k === 'ashwood_stair') {
+      for (let j = 0; j < 6; j++) wood(ash, 0, j / 6 - 0.4, 0.83 - j / 3, 1, 0.18, 0.36);
+    } else if (k === 'ashwood_floor_2x2') {
+      for (let j = -2; j <= 2; j++) wood(ash, 0, 0, j * 0.4, 2, 0.14, 0.394);
+    } else if (k === 'ashwood_arch_big') {
+      for (let j = 0; j < 12; j++) {
+        const t = ((j + 0.5) * Math.PI) / 12;
+        wood(ash, 1.85 * Math.cos(t), 1.85 * Math.sin(t), 0, 0.51, 0.23, 0.26, 0, Math.PI / 2 + t);
+      }
+    } else if (k === 'piece_chest_grausten') {
+      part(grey, 0, 0.47, 0, 1.85, 0.94, 1);
+      part(0xc3b7a5, 0, 0.93, 0, 1.95, 0.19, 1.09);
+      part(gold, 0, 0.74, 0.54, 0.22, 0.38, 0.09);
+    } else if (k === 'piece_Lavalantern') {
       barrel(iron, 0, 0.08, 0, 0.48, 0.16);
       part(0xff6026, 0, 0.42, 0, 0.35, 0.58, 0.35, 0, 0, 'round', 'light');
       barrel(trim, 0, 0.75, 0, 0.42, 0.11);
@@ -110,7 +146,12 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     } else if (k === 'stone_pillar' || k.includes('pillarbase')) {
       part(stone, 0, 0, 0, 1, 2, 1);
       for (const y of [-0.88, 0.88]) part(0xbab4ac, 0, y, 0, 1.16, 0.22, 1.16);
-    } else if (k === 'stone_arch' || k.includes('pillar_arch')) {
+    } else if (k === 'Piece_grausten_pillar_arch') {
+      for (let j = 0; j < 8; j++) {
+        const t = ((j + 0.5) * Math.PI) / 16;
+        part(grey, 1.8 * Math.cos(t) - 2, 1.8 * Math.sin(t) - 1, 0, 0.36, 0.46, 0.82, 0, t - Math.PI / 2);
+      }
+    } else if (k === 'stone_arch') {
       for (let j = 0; j < 6; j++) {
         const t = ((j + 0.5) * Math.PI) / 12;
         part(stone, 1 - 1.6 * Math.cos(t), 1.6 * Math.sin(t) - 1, 0, 0.44, 0.74, 1, 0, Math.PI / 2 - t);
@@ -262,7 +303,7 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     }
   }
   for (const [id, x, y, z, a, isNew] of pieces) {
-    area = x >= 118 ? 2 : 1;
+    area = x >= 118 ? 2 : x > 23 && x < 43 && z < -406 && z > -426 ? 3 : 1;
     const k = names[id];
     frame.makeRotationY((a * Math.PI) / 180).setPosition(x - 136, y - 28.5, z + 350);
     fresh = !!isNew;
@@ -477,9 +518,9 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     const state = [view, night, roof, delta, inside].join();
     if (state !== previous) {
       previous = state;
-      const extent = [108, 56, 33][view],
-        cx = [68, 101, 0][view],
-        cz = [-6, -27, 0][view];
+      const extent = [108, 56, 33, 25][view],
+        cx = [68, 101, 0, 103][view],
+        cz = [-6, -27, 0, -67][view];
       sun.target.position.set(cx, 0, cz);
       sun.position.set(cx + extent, extent * 1.6, cz + extent * 0.8);
       Object.assign(sun.shadow.camera, {
@@ -494,7 +535,7 @@ window.createVillage = (T, canvas, { names, pieces }) => {
       for (const entry of objects) {
         const { mesh, layer, fresh, original } = entry;
         mesh.visible =
-          (!view || !entry.area || view === entry.area) &&
+          (!view || !entry.area || view === entry.area || (view === 1 && entry.area === 3)) &&
           (layer !== 'roof' || roof) &&
           (!inside || layer !== 'upper');
         if (layer === 'land') continue;
@@ -509,7 +550,7 @@ window.createVillage = (T, canvas, { names, pieces }) => {
       }
       scene.background = new T.Color(night ? 0x284668 : 0xb6d6e5);
       scene.fog.color.copy(scene.background);
-      scene.fog.density = (night ? 0.007 : 0.005) * [0.26, 0.53, 1][view];
+      scene.fog.density = (night ? 0.007 : 0.005) * [0.26, 0.53, 1, 1][view];
       sky.color.set(night ? 0x87acfa : 0xd9edff);
       sky.groundColor.set(night ? 0x756377 : 0xf8ccac);
       sky.intensity = night ? 1.95 : 1.48;
@@ -538,22 +579,28 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     camera.updateProjectionMatrix();
     const fit = (vertical, horizontal) => Math.max(vertical, horizontal / camera.aspect);
     const radius =
-      (view === 0
-        ? fit(184, 310)
-        : view === 1
-          ? inside
-            ? fit(76, 91)
-            : fit(112, 183)
-          : inside
-            ? fit(31, 51)
-            : fit(56, 76)) / zoom;
+      (view === 3
+        ? inside
+          ? fit(28, 32)
+          : fit(34, 40)
+        : view === 0
+          ? fit(184, 310)
+          : view === 1
+            ? inside
+              ? fit(76, 91)
+              : fit(112, 183)
+            : inside
+              ? fit(31, 51)
+              : fit(56, 76)) / zoom;
     const target =
-      view === 0
-        ? new T.Vector3(68, 4, -3)
-        : view === 1
-          ? new T.Vector3(101, inside ? 4 : 8, -30)
-          : new T.Vector3(inside ? -2 : 0, inside ? 4.1 : 7, inside ? -3.5 : 0);
-    const theta = angle + [3.02, 3.8, -1.55][view];
+      view === 3
+        ? new T.Vector3(102.83, inside ? 5 : 8, -66.63)
+        : view === 0
+          ? new T.Vector3(68, 4, -3)
+          : view === 1
+            ? new T.Vector3(101, inside ? 4 : 8, -30)
+            : new T.Vector3(inside ? -2 : 0, inside ? 4.1 : 7, inside ? -3.5 : 0);
+    const theta = angle + [3.02, 3.8, -1.55, 1.25][view];
     camera.position
       .set(
         radius * Math.sin(theta) * Math.cos(pitch),

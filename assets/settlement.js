@@ -65,7 +65,12 @@
   function build() {
     faces = [];
     for (const [id, x, y, z, rot, fresh] of data) {
-      if ((view === 2 && (x < 118 || x > 156)) || (view === 1 && x > 100)) continue;
+      if (
+        (view === 3 && (x < 23 || x > 43 || z > -406 || z < -426)) ||
+        (view === 2 && (x < 118 || x > 156)) ||
+        (view === 1 && x > 100)
+      )
+        continue;
       const k = names[id],
         a = (rot * Math.PI) / 180,
         c = Math.cos(a),
@@ -106,7 +111,13 @@
         face(hi, m, 1.08);
       }
       if (k === 'blackmarble_floor') box(2, 0.97, 2, 'stone');
-      else if (k.includes('grausten_wall')) box(4, 2, 1, 'stone');
+      else if (k.includes('grausten_wall'))
+        box(k.endsWith('1x2') ? 1 : k.endsWith('arch') ? 2 : 4, 2, 0.55, 'stone');
+      else if (k.startsWith('Piece_grausten_pillar')) box(0.92, 1, 0.92, 'stone');
+      else if (k.startsWith('Piece_grausten_floor')) {
+        const w = k.endsWith('4x4') ? 4 : 2;
+        box(w, 0.5, w, 'stone');
+      } else if (k === 'ashwood_stair') box(1, 0.16, 2, 'wood');
       else if (k.includes('spiralstair')) cylinder(1, 1, 'metal');
       else if (k === 'stone_pile') box(2, 1.3, 1, 'stone');
       else if (k.startsWith('piece_table') || k.startsWith('piece_bench')) box(2, 0.25, 1, 'wood', 0, 0.6);
@@ -262,12 +273,19 @@
     canvas.style.height = H + 'px';
     ctx.scale(dpr, dpr);
     const [cx, cz, cy, span] =
-      view === 0 ? [69, -349, 34, 188] : view === 1 ? [32, -373, 37, 109] : [136, -348, 36, 55];
+      view === 3
+        ? [33, -416, 36, 22]
+        : view === 0
+          ? [69, -349, 34, 188]
+          : view === 1
+            ? [32, -373, 37, 109]
+            : [136, -348, 36, 55];
     const scale =
       zoom *
       Math.min(
         W / span,
-        H / (view === 0 ? (map ? 168 : 113) : view === 1 ? (map ? 113 : 72) : map ? 46 : 37),
+        H /
+          (view === 3 ? 23 : view === 0 ? (map ? 168 : 113) : view === 1 ? (map ? 113 : 72) : map ? 46 : 37),
       );
     const ca = Math.cos(angle),
       sa = Math.sin(angle),
@@ -357,6 +375,7 @@
         label('Portalring', 63, -395, 48, 42);
       }
       if (view === 1) {
+        label('Graustenbau', 33, -416, -48, -18);
         label('Schwarzmarmor', -4, -377, 0, -48);
         label('Hauptlager', 32, -377, -40, 35);
         label('Schmelzen', 64, -378, 29, -32);
@@ -400,7 +419,7 @@
         : '') +
       (detailed
         ? '<span>' +
-          ['Ganzes Dorf', 'Hauptlager', 'Teehaus am See'][view] +
+          ['Ganzes Dorf', 'Hauptlager', 'Teehaus am See', 'Graustenbau'][view] +
           ' · ' +
           (night ? 'Nacht' : 'Tag') +
           '</span><span>'
@@ -422,14 +441,19 @@
     if (inside) $('roof').checked = !map;
     inside = false;
     view = next;
-    gl.setAttribute('aria-label', '3D-Modell · ' + ['Ganzes Dorf', 'Hauptlager', 'Teehaus am See'][view]);
+    gl.setAttribute(
+      'aria-label',
+      '3D-Modell · ' + ['Ganzes Dorf', 'Hauptlager', 'Teehaus am See', 'Graustenbau'][view],
+    );
     panX = panY = 0;
     zoom = 1;
     angle = map ? 0 : view === 0 ? 0.12 : view === 2 ? 2.48 : -0.61;
     pitch = map ? Math.PI / 2 : view === 2 ? 0.33 : 0.48;
     canvas.setAttribute(
       'aria-label',
-      (map ? 'Lageplan' : '3D-Modell') + ' · ' + ['Gesamte Siedlung', 'Zuhause', 'Teehaus am See'][view],
+      (map ? 'Lageplan' : '3D-Modell') +
+        ' · ' +
+        ['Gesamte Siedlung', 'Zuhause', 'Teehaus am See', 'Graustenbau'][view],
     );
     build();
     redraw();
@@ -457,8 +481,8 @@
   $('inside').onclick = () => {
     inside = !inside;
     $('roof').checked = !inside;
-    pitch = inside ? 1.27 : view === 1 ? 0.48 : 0.33;
-    angle = view === 1 ? -0.61 : inside ? 1.55 : 2.48;
+    pitch = inside ? 1.27 : view === 1 || view === 3 ? 0.48 : 0.33;
+    angle = view === 1 || view === 3 ? -0.61 : inside ? 1.55 : 2.48;
     zoom = 1;
     build();
     redraw();
