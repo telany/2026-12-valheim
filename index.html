@@ -11,14 +11,15 @@
   <link rel="stylesheet" href="assets/norse.css">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/progress.css">
-  <link rel="stylesheet" href="assets/settlement.css">
+  <link rel="stylesheet" href="assets/settlement.css?v=20261214">
   <link rel="stylesheet" href="assets/atlas.css">
   <script src="assets/atlas.js" defer></script>
-  <script src="assets/settlement-data.js" defer></script>
+  <script src="assets/settlement-data.js?v=20261214" defer></script>
   <script src="assets/terrain-data.js" defer></script>
   <script src="assets/terrain.js" defer></script>
-  <script src="assets/village.js" defer></script>
-  <script src="assets/settlement.js" defer></script>
+  <script src="assets/atmosphere.js?v=20261214" defer></script>
+  <script src="assets/village.js?v=20261214" defer></script>
+  <script src="assets/settlement.js?v=20261214" defer></script>
   <script src="assets/server-guide.js" defer></script>
   <script src="assets/session.js" defer></script>
   <script src="assets/progress.js" defer></script>
@@ -129,7 +130,7 @@
           <div class="place-kicker"><span>UNSERE ORTE</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#village"/></svg></div>
           <div class="place-body">
             <h3 id="place-name">Zuhause, Graustenbau und Teehaus am See</h3>
-            <p>Südlich des Hauptlagers steht ein mehrstöckiger Graustenbau mit Bogenfenstern und Treppen aus Eschenholz. Im Lager sind vier Graustentruhen und zwei Holztruhen dazugekommen. Von Zuhause führen 43 benannte Portalpaare zu anderen Orten.</p>
+            <p>Südlich des Hauptlagers steht ein mehrstöckiger Graustenbau mit Bogenfenstern und Treppen aus Eschenholz. Im Hauptlager stehen 134 Truhen, darunter vier Graustentruhen. Von Zuhause führen 43 benannte Portalpaare zu anderen Orten.</p>
           </div>
           <div id="building-view">
             <div class="building-toolbar">
@@ -144,13 +145,23 @@
                 <button data-p="2" aria-pressed="false">Teehaus</button>
               </div>
             </div>
+            <div class="building-toolbar daylight" data-control="daylight" hidden>
+              <div role="group" aria-label="Tageszeit">
+                <button data-light="dawn" aria-pressed="false">Morgen</button>
+                <button data-light="day" aria-pressed="true">Nachmittag</button>
+                <button data-light="dusk" aria-pressed="false">Abend</button>
+                <button data-light="night" aria-pressed="false">Nacht</button>
+              </div>
+              <div role="group" aria-label="Animation">
+                <label><input data-control="motion" type="checkbox">Bewegung</label>
+                <button data-control="tour" aria-pressed="false">▶ Kamerafahrt</button>
+              </div>
+            </div>
             <canvas tabindex="0" data-control="scene" aria-label="3D-Modell des Dorfes" aria-describedby="building-description">Das Teehaus liegt östlich des Rundbaus von Zuhause.</canvas>
             <div class="building-toolbar">
               <div role="group" aria-label="Darstellung">
-                <button data-control="night" aria-pressed="false" hidden>Nacht</button>
                 <button data-control="inside" aria-pressed="false" hidden>Innenraum</button>
                 <label><input data-control="roof" type="checkbox" checked>Dächer</label>
-                <label><input data-control="delta" type="checkbox">Neu seit 6.12.</label>
               </div>
               <div role="group" aria-label="Kamera">
                 <button data-control="turn">Drehen ↻</button>
@@ -159,17 +170,8 @@
               </div>
             </div>
             <div class="building-key" data-control="caption"></div>
-            <p id="building-description">Bauten nach dem Spielstand vom 13. Dezember 2026, 21:48 Uhr. Das Gelände folgt dem Weltseed und euren Bodenänderungen. Baumstandorte stammen aus dem Spielstand. Baumformen, Felsen und Gebäude sind vereinfacht dargestellt. Mit den Pfeiltasten lässt sich die Ansicht bewegen.</p>
+            <p id="building-description">Bauten nach dem Spielstand vom 13. Dezember 2026, 21:48 Uhr. Das Gelände folgt dem Weltseed und euren Bodenänderungen. Baumstandorte stammen aus dem Spielstand. Baumformen, Felsen und Gebäude sind vereinfacht dargestellt. Die Kamerafahrt führt vom Steg über das Dorf zum Teehaus. Mit den Pfeiltasten lässt sich die Ansicht bewegen. Licht, Feuer und Rauch sind inszeniert.</p>
           </div>
-          <details class="building-history">
-            <summary>Frühere Lagerskizze vom 29. November</summary>
-          <figure class="settlement-sketch">
-            <a href="assets/zuhause-lagerskizze-3d.webp" target="_blank" rel="noopener" aria-label="Lagerskizze von Zuhause in voller Größe öffnen">
-              <img src="assets/zuhause-lagerskizze-3d.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Schrägansicht von Zuhause mit mehrgeschossigem Rundbau, gestapelten Truhen, erhöhter Schmelzplattform und einem Portalring mit Treppe.">
-            </a>
-            <figcaption>Lagerskizze nach der Spielansicht und den Baupositionen vom 29. November 2026</figcaption>
-          </figure>
-          </details>
           <a class="place-link" href="supplies.html">Vorräte in Zuhause ansehen <span aria-hidden="true">→</span></a>
         </article>
       </div>

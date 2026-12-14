@@ -9,10 +9,11 @@
   gl.style.display = 'none';
   canvas.after(gl);
   let model,
-    night = false,
+    light = 'day',
     inside = false,
     failed = false;
   function fallback() {
+    stopTour();
     failed = true;
     gl.style.display = 'none';
     canvas.style.display = '';
@@ -64,7 +65,7 @@
   // Each piece stores its type, position in metres, rotation and change since December 6.
   function build() {
     faces = [];
-    for (const [id, x, y, z, rot, fresh] of data) {
+    for (const [id, x, y, z, rot] of data) {
       if (
         (view === 3 && (x < 23 || x > 43 || z > -406 || z < -426)) ||
         (view === 2 && (x < 118 || x > 156)) ||
@@ -79,8 +80,7 @@
       const shade = 0.96 + 0.06 * Math.sin(x * 11 + y * 3 + z * 13);
       function face(p, mat, light = 1) {
         let col = palette[mat] || mat;
-        if ($('delta').checked && mat !== 'portal' && mat !== 'fire') col = fresh ? '#edb36f' : '#7295aa';
-        faces.push([p, color(col, light * shade), fresh]);
+        faces.push([p, color(col, light * shade)]);
       }
       function box(w, h, d, m, u = 0, b = 0, v = 0, slope = 0) {
         let ring = (height) =>
@@ -230,31 +230,104 @@
         box(1.85, 1.3, 1.2, 'wood', 0, 0.65);
     }
   }
-  function draw() {
+  const motion = $('motion'),
+    tourButton = $('tour');
+  const presets = Array.from(root.querySelectorAll('[data-light]'));
+  motion.checked = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tour = null,
+    elapsed = 0,
+    previousTime = 0,
+    timer,
+    visible = false;
+  function stopTour() {
+    if (tour === null) return;
+    tour = null;
+    tourButton.textContent = '▶ Kamerafahrt';
+    tourButton.setAttribute('aria-pressed', 'false');
+  }
+  function resume() {
+    previousTime = 0;
+    clearTimeout(timer);
+    if (visible && !document.hidden) redraw();
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    resume();
+  }).observe(gl);
+  document.addEventListener('visibilitychange', resume);
+  presets.forEach(
+    (button) =>
+      (button.onclick = () => {
+        light = button.dataset.light;
+        presets.forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
+        redraw();
+      }),
+  );
+  tourButton.onclick = () => {
+    if (tour !== null) {
+      stopTour();
+      redraw();
+      return;
+    }
+    $('roof').checked = true;
+    selectView(0);
+    tour = 0;
+    previousTime = 0;
+    tourButton.textContent = '■ Fahrt beenden';
+    tourButton.setAttribute('aria-pressed', 'true');
+  };
+  motion.onchange = () => {
+    if (!motion.checked) stopTour();
+    resume();
+  };
+  root.addEventListener(
+    'click',
+    (e) => {
+      if (
+        e.target.closest(
+          '[data-control="turn"],[data-control="plus"],[data-control="minus"],[data-control="inside"],[data-control="roof"]',
+        )
+      )
+        stopTour();
+    },
+    true,
+  );
+  function draw(now) {
+    clearTimeout(timer);
+    const dt = previousTime ? Math.max(0, (now - previousTime) / 1000) : 0;
+    previousTime = now;
     scheduled = false;
     const detailed = !!model && !failed && !map;
     gl.style.display = detailed ? 'block' : 'none';
     canvas.style.display = detailed ? 'none' : '';
-    $('night').hidden = !detailed;
+    $('daylight').hidden = !detailed;
     $('inside').hidden = !detailed || view === 0;
     $('inside').setAttribute('aria-pressed', String(inside));
-    $('night').setAttribute('aria-pressed', String(night));
+
     if (detailed) {
       W = gl.clientWidth;
       H = Math.round(Math.min(600, Math.max(310, W * 0.63)));
       try {
+        if (visible && !document.hidden) {
+          if (motion.checked) elapsed += dt;
+          if (tour !== null) {
+            tour += dt;
+            if (tour >= 48) stopTour();
+          }
+        }
         model({
           W,
           H,
           angle,
           pitch,
           zoom,
-          night,
+          light,
+          time: elapsed,
+          tour,
           inside,
           view,
           dragging: !!drag,
           roof: $('roof').checked,
-          delta: $('delta').checked,
         });
       } catch (error) {
         console.warn(error);
@@ -262,6 +335,8 @@
         return;
       }
     } else drawOverview();
+    if (detailed && visible && !document.hidden && (motion.checked || tour !== null))
+      timer = setTimeout(redraw, tour !== null ? 20 : 70);
     updateCaption(detailed);
   }
   function drawOverview() {
@@ -413,20 +488,22 @@
       ctx.fillText(m + ' m', 16, H - 30);
     }
   }
+  let lastCaption;
   function updateCaption(detailed) {
-    $('caption').innerHTML =
-      ($('delta').checked
-        ? '<span><i style="background:#edb36f"></i>Neu oder versetzt</span><span><i style="background:#7295aa"></i>Bestand</span>'
-        : '') +
+    const key = [detailed, view, light, map].join();
+    if (lastCaption === key) return;
+    lastCaption = key;
+    const caption =
       (detailed
         ? '<span>' +
           ['Ganzes Dorf', 'Hauptlager', 'Teehaus am See', 'Graustenbau'][view] +
           ' · ' +
-          (night ? 'Nacht' : 'Tag') +
+          presets.find((button) => button.dataset.light === light).textContent +
           '</span><span>'
         : '<span><i style="background:#68dfed"></i>Portale</span><span>') +
       (map ? 'Ziehen zum Verschieben' : 'Ziehen zum Drehen und Neigen') +
       '</span>';
+    if ($('caption').innerHTML !== caption) $('caption').innerHTML = caption;
     root
       .querySelectorAll('[data-p]')
       .forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.p === view)));
@@ -439,6 +516,7 @@
   }
 
   function selectView(next) {
+    stopTour();
     if (inside) $('roof').checked = !map;
     inside = false;
     view = next;
@@ -467,7 +545,6 @@
           .querySelectorAll('[data-mode]')
           .forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
         $('turn').hidden = map;
-        $('delta').checked = map;
         $('roof').checked = !map;
         selectView(view);
       }),
@@ -475,10 +552,6 @@
   root
     .querySelectorAll('[data-p]')
     .forEach((button) => (button.onclick = () => selectView(Number(button.dataset.p))));
-  $('night').onclick = () => {
-    night = !night;
-    redraw();
-  };
   $('inside').onclick = () => {
     inside = !inside;
     $('roof').checked = !inside;
@@ -500,13 +573,13 @@
     angle += Math.PI / 4;
     redraw();
   };
-  for (const id of ['roof', 'delta'])
-    $(id).onchange = () => {
-      if (inside && $('roof').checked) return selectView(view);
-      build();
-      redraw();
-    };
+  $('roof').onchange = () => {
+    if (inside && $('roof').checked) return selectView(view);
+    build();
+    redraw();
+  };
   function move(dx, dy) {
+    stopTour();
     if (map) {
       panX += dx;
       panY += dy;
@@ -531,6 +604,11 @@
     redraw();
   };
   canvas.onkeydown = (e) => {
+    if (e.key === 'Escape') {
+      stopTour();
+      redraw();
+      return;
+    }
     const directions = {
       ArrowLeft: [-24, 0],
       ArrowRight: [24, 0],

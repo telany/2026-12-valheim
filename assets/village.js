@@ -7,6 +7,9 @@ window.createVillage = (T, canvas, { names, pieces }) => {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(36, 1, 0.25, 850);
   scene.fog = new T.FogExp2(0xc0d9dc, 0.009);
+  const weather = window.createVillageWeather(T, scene);
+  const chimneys = [],
+    rotors = [];
   const world = new T.Group();
   world.scale.x = -1;
   scene.add(world);
@@ -26,8 +29,7 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     frame = new T.Matrix4(),
     lights = [];
   let area = 0,
-    layer = 'land',
-    fresh = false;
+    layer = 'land';
   const timber = 0x784226,
     oak = 0xa76031,
     trim = 0x462421,
@@ -36,12 +38,18 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     slate = 0x344c5b,
     stone = 0x92918a;
   function part(color, x, y, z, w, h, d, rx = 0, rz = 0, shape = 'box', material = 'matte', ry = 0) {
+    if (
+      material === 'matte' &&
+      (color === stone || color === 0x938577 || color === slate || color === 0xb2aba0)
+    )
+      material = 'masonry';
+    if (material === 'matte' && (color === iron || color === gold)) material = 'metal';
     tmp.position.set(x, y, z);
     tmp.rotation.set(rx, ry, rz);
     tmp.scale.set(w, h, d);
     tmp.updateMatrix();
-    const key = [shape, material, layer, fresh, area].join('/');
-    if (!batches.has(key)) batches.set(key, { shape, material, layer, fresh, area, parts: [] });
+    const key = [shape, material, layer, area].join('/');
+    if (!batches.has(key)) batches.set(key, { shape, material, layer, area, parts: [] });
     batches
       .get(key)
       .parts.push([
@@ -167,20 +175,32 @@ window.createVillage = (T, canvas, { names, pieces }) => {
         const arc = (r, c, w, d, m) =>
           part(c, r * Math.cos(t), 1.65 + r * Math.sin(t), 0, w, 0.49, d, 0, t, 'box', m);
         arc(1.47, timber, 0.34, 0.43);
-        arc(1.24, 0x52e6f4, 0.12, 0.17, 'light');
+        arc(1.24, 0x52e6f4, 0.12, 0.17, 'portal');
         if (!(j % 2)) arc(1.47, 0xffbb60, 0.095, 0.47, 'light');
       }
     } else if (k === 'windmill') {
       barrel(stone, 0, 0.6, 0, 3.8, 1.2);
       barrel(timber, 0, 3.4, 0, 2.9, 5.4);
       part(slate, 0, 6.8, 0, 3.9, 2, 3.9, 0, 0, 'cone');
+      const mount = new T.Group();
+      mount.applyMatrix4(frame);
+      const rotor = new T.Group();
+      rotor.position.set(0, 5, 1.98);
+      mount.add(rotor);
+      world.add(mount);
+      rotors.push(rotor);
       for (let j = 0; j < 4; j++) {
-        const t = (j * Math.PI) / 2 + 0.5;
+        const a = (j * Math.PI) / 2;
         for (const [r, w, h, z, c] of [
-          [2.3, 4.6, 0.18, 1.98, trim],
-          [2.85, 3.37, 0.78, 1.86, 0xf6d8a2],
-        ])
-          part(c, r * Math.cos(t), 5 + r * Math.sin(t), z, w, h, 0.16, 0, t);
+          [2.3, 4.6, 0.18, 0, trim],
+          [2.85, 3.37, 0.78, -0.12, 0xf6d8a2],
+        ]) {
+          const blade = new T.Mesh(shapes.box, new T.MeshStandardMaterial({ color: c }));
+          blade.position.set(r * Math.cos(a), r * Math.sin(a), z);
+          blade.scale.set(w, h, 0.16);
+          blade.rotation.z = a;
+          rotor.add(blade);
+        }
       }
       part(gold, 0, 5, 2.14, 0.6, 0.6, 0.36);
     } else if (['smelter', 'blastfurnace', 'charcoal_kiln', 'eitrrefinery', 'piece_oven'].includes(k)) {
@@ -192,6 +212,8 @@ window.createVillage = (T, canvas, { names, pieces }) => {
         barrel(iron, 0, h * 0.9, 0, 1.38, h * 0.35);
         for (const y of [0.24, h * 0.72]) barrel(iron, 0, y, 0, 2.66, 0.23);
       }
+      if (k === 'smelter' || k === 'blastfurnace' || kiln)
+        chimneys.push(new T.Vector3(0, h, 0).applyMatrix4(frame));
       part(0xff8234, 0, 0.76, kiln ? 1.98 : 1.26, 0.88, 0.58, 0.13, 0, 0, 'box', 'light');
     } else if (k.includes('spiralstair')) {
       barrel(iron, 0, 0.5, 0, 0.17, 1);
@@ -303,11 +325,10 @@ window.createVillage = (T, canvas, { names, pieces }) => {
       if (seat) wood(timber, 0, 1, -0.42, w, 1.3, 0.16);
     }
   }
-  for (const [id, x, y, z, a, isNew] of pieces) {
+  for (const [id, x, y, z, a] of pieces) {
     area = x >= 118 ? 2 : x > 23 && x < 43 && z < -406 && z > -426 ? 3 : 1;
     const k = names[id];
     frame.makeRotationY((a * Math.PI) / 180).setPosition(x - 136, y - waterLevel, z + 350);
-    fresh = !!isNew;
     layer = k.includes('wood_roof') || k.includes('wall_roof') || k.includes('beam_45') ? 'roof' : 'house';
     if (layer === 'house' && y >= 36.4) layer = 'upper';
     if (villagePiece(k)) continue;
@@ -380,11 +401,27 @@ window.createVillage = (T, canvas, { names, pieces }) => {
   area = 0;
   frame.identity();
   layer = 'land';
-  fresh = false;
   // Orient the terrain exactly like the construction pieces, including their mirrored X axis.
   const { xs, zs, heights, paint, kinds, objects: plants } = window.villageTerrain;
   const cols = xs.length,
     rows = zs.length;
+  // Local contact shading under foliage, stone foundations and walls.
+  const cover = new Float32Array(cols * rows);
+  const xIndex = new Map(xs.map((x, i) => [x, i])),
+    zIndex = new Map(zs.map((z, i) => [z, i]));
+  function shadeAt(x, z, r, opacity) {
+    const u = xIndex.get(Math.round(x)),
+      v = zIndex.get(Math.round(z));
+    if (u === undefined || v === undefined) return;
+    for (let j = Math.max(0, v - r); j <= Math.min(v + r, rows - 1); j++)
+      for (let i = Math.max(0, u - r); i <= Math.min(u + r, cols - 1); i++) {
+        const n = j * cols + i;
+        cover[n] = Math.max(cover[n], opacity * Math.max(0, 1 - Math.hypot(xs[i] - x, zs[j] - z) / r));
+      }
+  }
+  for (const [id, x, y, z] of plants) if (id < 9) shadeAt(x, z, kinds[id].includes('small') ? 2 : 5, 0.43);
+  for (const [id, x, y, z] of pieces)
+    if (y < 33 && /floor|wall|pillar|pole|forge|stair/.test(names[id])) shadeAt(x, z, 3, 0.56);
   const ground = new T.PlaneGeometry(1, 1, cols - 1, rows - 1);
   const position = ground.attributes.position,
     colors = position.clone();
@@ -407,7 +444,7 @@ window.createVillage = (T, canvas, { names, pieces }) => {
         else if (y > 9) col = 0x536e3d;
       }
       const shade = 0.91 + 0.105 * Math.sin(x * 0.31) * Math.cos(z * 0.27) + 0.14 * random();
-      const c = new T.Color(col).multiplyScalar(shade);
+      const c = new T.Color(col).multiplyScalar(shade * (1 - cover[n]));
       colors.setXYZ(n, c.r, c.g, c.b);
       if (i < cols - 1 && j < rows - 1) {
         const value = Math.round(255 * Math.exp(-Math.abs(y) * 0.6));
@@ -421,6 +458,29 @@ window.createVillage = (T, canvas, { names, pieces }) => {
   land.receiveShadow = true;
   world.add(land);
   // Positions and species are saved. Crown shapes, trunk widths and rock outlines are illustrative.
+  // Sparse meadow tufts, omitted from paths, shore and constructed ground.
+  for (let j = 1; j < rows - 1; j++)
+    for (let i = 1; i < cols - 1; i++) {
+      const n = j * cols + i,
+        x = xs[i],
+        z = zs[j],
+        y = heights[n] - waterLevel;
+      if (
+        paint[n] ||
+        cover[n] > 0.1 ||
+        y < 0.45 ||
+        y > 8 ||
+        Math.abs(x - 65) > 115 ||
+        Math.abs(z + 360) > 90 ||
+        random() > 0.105
+      )
+        continue;
+      const h = 0.14 + random() * 0.23;
+      for (let k = -1; k <= 1; k++)
+        part(0x8caa4e, x - 136 + k * 0.1, y + h * 0.32, z + 350, 0.14, h, 0.11, 0.14, k * -0.48, 'cone');
+      if (random() < 0.19)
+        part(random() < 0.5 ? 0xffcc45 : 0xfff0cf, x - 136, y + h, z + 350, 0.14, 0.12, 0.14, 0, 0, 'rock');
+    }
   for (const [id, x, y, z] of plants) {
     const kind = kinds[id];
     frame.makeTranslation(x - 136, y - waterLevel, z + 350);
@@ -452,7 +512,35 @@ window.createVillage = (T, canvas, { names, pieces }) => {
       for (let j = 0; j < (small ? 1 : 4); j++) {
         const a = j * 2.094 + x,
           higher = j === 3 || small;
-        const r = higher ? 0 : w * 0.26;
+        const r = higher ? 0 : w * (0.2 + random() * 0.13);
+        if (!small && !higher) {
+          part(
+            0x604028,
+            r * 0.5 * Math.cos(a),
+            h * 0.49,
+            r * 0.5 * Math.sin(a),
+            0.24,
+            h * 0.35,
+            0.24,
+            0,
+            -0.52,
+            'round',
+            'matte',
+            -a,
+          );
+          part(
+            leaf,
+            r * 1.52 * Math.cos(a),
+            h * 0.64,
+            r * 1.52 * Math.sin(a),
+            w * 0.48,
+            h * 0.27,
+            w * 0.49,
+            a,
+            0.37,
+            'rock',
+          );
+        }
         part(
           leaf,
           r * Math.cos(a),
@@ -483,13 +571,29 @@ window.createVillage = (T, canvas, { names, pieces }) => {
       c.fillRect(random() * 128, random() * 128, random() * 66, random() * 2);
     }
   });
+  const grit = texture(128, (c) => {
+    c.fillStyle = '#eee';
+    c.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 3600; i++) {
+      c.fillStyle = 'rgba(65,47,37,' + random() * 0.36 + ')';
+      c.fillRect(random() * 128, random() * 128, 1 + random() * 3, 1 + random() * 2);
+    }
+    c.strokeStyle = '#57473666';
+    c.lineWidth = 3;
+    c.strokeRect(0, 0, 128, 128);
+  });
   const materials = {
+    masonry: new T.MeshStandardMaterial({ map: grit, bumpMap: grit, bumpScale: 0.035, roughness: 0.93 }),
+    metal: new T.MeshStandardMaterial({ metalness: 0.34, roughness: 0.38 }),
+    portal: new T.MeshBasicMaterial(),
     matte: new T.MeshStandardMaterial({ flatShading: true }),
-    wood: new T.MeshStandardMaterial({ map: grain }),
+    wood: new T.MeshStandardMaterial({ map: grain, bumpMap: grain, bumpScale: 0.025 }),
     light: new T.MeshBasicMaterial(),
   };
+  for (const mat of [land.material, materials.matte, materials.wood, materials.masonry, materials.metal])
+    weather.mist(mat);
   const objects = [];
-  for (const { shape, material, layer, fresh, area, parts } of batches.values()) {
+  for (const { shape, material, layer, area, parts } of batches.values()) {
     const mesh = new T.InstancedMesh(shapes[shape], materials[material], parts.length);
     parts.forEach(([matrix, col], i) => {
       mesh.setMatrixAt(i, matrix);
@@ -498,7 +602,7 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     mesh.receiveShadow = true;
     mesh.castShadow = material !== 'light';
     world.add(mesh);
-    objects.push({ mesh, layer, fresh, area, original: mesh.instanceColor });
+    objects.push({ mesh, layer, area });
   }
   const halo = texture(64, (c) => {
     const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -517,6 +621,22 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     world.add(sprite);
     if (level === 'upper') upperLights.push(sprite);
   }
+  const smokeTex = texture(64, (c) => {
+    const g = c.createRadialGradient(32, 32, 1, 32, 32, 32);
+    g.addColorStop(0, '#ffffffaa');
+    g.addColorStop(1, '#ffffff00');
+    c.fillStyle = g;
+    c.fillRect(0, 0, 64, 64);
+  });
+  const plumes = [];
+  for (const base of chimneys)
+    for (let i = 0; i < 5; i++) {
+      const puff = new T.Sprite(
+        new T.SpriteMaterial({ map: smokeTex, color: 0xbbc5c6, depthWrite: false, transparent: true }),
+      );
+      world.add(puff);
+      plumes.push({ base, puff, phase: i / 5 + base.x * 0.14 });
+    }
   const lamps = lights
     .filter(([, size]) => size === 1.3)
 
@@ -542,6 +662,10 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     new T.PlaneGeometry(850, 850),
     new T.ShaderMaterial({
       uniforms: {
+        clockTime: weather.uniforms.clockTime,
+        mist: weather.uniforms.haze,
+        sunDir: weather.uniforms.azimuth,
+        sunTint: weather.uniforms.disc,
         skyTint: { value: scene.fog.color },
         shoreMap: { value: new T.CanvasTexture(shore) },
         lake: { value: reflection.texture },
@@ -549,10 +673,11 @@ window.createVillage = (T, canvas, { names, pieces }) => {
       },
       vertexShader: `varying vec4 screen;varying vec2 p;
  void main(){p=position.xy;screen=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=screen;}`,
-      fragmentShader: `uniform vec3 skyTint; uniform sampler2D shoreMap; uniform sampler2D lake;uniform vec3 tint;varying vec4 screen;varying vec2 p;
+      fragmentShader: `uniform float clockTime,mist;uniform vec3 sunDir,sunTint;uniform vec3 skyTint; uniform sampler2D shoreMap; uniform sampler2D lake;uniform vec3 tint;varying vec4 screen;varying vec2 p;
  void main(){
  vec2 uv=screen.xy/screen.w*.5+.5;
- float wave=sin(p.y*18.+sin(p.x*3.))+sin(p.y*9.+p.x)+.7*sin(p.y*28.-p.x*2.);
+ float t=clockTime;
+ float wave=sin(p.y*12.+sin(p.x*2.+t)-t*1.8)+sin(p.y*6.+p.x+t)+.7*sin(p.y*21.-p.x*2.-t*2.1);
  vec3 reflected=texture2D(lake,vec2(uv.x,1.-uv.y+wave*.004)).rgb;
  vec2 coord=vec2(296.-p.x,226.-p.y)/448.;
  float shallow=texture2D(shoreMap,coord).r;
@@ -560,6 +685,12 @@ window.createVillage = (T, canvas, { names, pieces }) => {
  float reflectionStrength=mix(.37,.105,smoothstep(55.,185.,screen.w));
  float horizon=smoothstep(180.,220.,max(abs(p.x-72.),abs(p.y-2.)));
  vec3 surface=mix(lakeColor,reflected,reflectionStrength)+tint*.25*smoothstep(1.7,2.7,wave);
+ vec3 eye=normalize(cameraPosition-vec3(p.x,0.,-p.y));
+ vec3 normal=normalize(vec3(.045*sin(p.x*5.+t),1.,wave*.065));
+ float glint=pow(max(0.,dot(reflect(-eye,normal),sunDir)),76.)*(1.-smoothstep(28.,95.,screen.w));
+ float foam=smoothstep(.73,.995,shallow)*smoothstep(.15,.83,sin(p.x*.8+p.y*1.2-t*1.8+wave*.35));
+ surface+=sunTint*glint*.48+vec3(.17,.21,.21)*foam;
+ surface=mix(surface,skyTint,mist*smoothstep(12.,140.,screen.w)*.8);
  gl_FragColor=vec4(mix(surface,skyTint,horizon),1.);
  #include <colorspace_fragment>
  }`,
@@ -567,16 +698,25 @@ window.createVillage = (T, canvas, { names, pieces }) => {
   );
   water.rotation.x = -Math.PI / 2;
   scene.add(water);
-  let previous = '';
-  return ({ W, H, angle, pitch, zoom, night, roof, delta, inside, view, dragging }) => {
-    const state = [view, night, roof, delta, inside].join();
+  let previous = '',
+    lastCamera = '',
+    mood;
+  return ({ W, H, angle, pitch, zoom, light, time, tour, roof, inside, view, dragging }) => {
+    const moving = tour !== null;
+    const state = [view, light, roof, inside, moving].join();
+    const cameraKey = [Math.floor(time / 2), state, W, H, angle, pitch, zoom, dragging, tour].join();
+    weather.uniforms.clockTime.value = time;
     if (state !== previous) {
       previous = state;
+      mood = weather.apply(light);
       const extent = [108, 56, 33, 25][view],
         cx = [68, 101, 0, 103][view],
         cz = [-6, -27, 0, -67][view];
       sun.target.position.set(cx, 0, cz);
-      sun.position.set(cx + extent, extent * 1.6, cz + extent * 0.8);
+      sun.position
+        .copy(weather.uniforms.azimuth.value)
+        .multiplyScalar(extent * 2)
+        .add(sun.target.position);
       Object.assign(sun.shadow.camera, {
         left: -extent,
         right: extent,
@@ -587,43 +727,54 @@ window.createVillage = (T, canvas, { names, pieces }) => {
       sun.shadow.camera.updateProjectionMatrix();
       for (const light of upperLights) light.visible = !inside;
       for (const entry of objects) {
-        const { mesh, layer, fresh, original } = entry;
+        const { mesh, layer } = entry;
         mesh.visible =
           (!view || !entry.area || view === entry.area || (view === 1 && entry.area === 3)) &&
           (layer !== 'roof' || roof) &&
           (!inside || layer !== 'upper');
-        if (layer === 'land') continue;
-        if (delta) {
-          if (!entry.overlay) {
-            entry.overlay = original.clone();
-            const c = new T.Color(fresh ? 0xedb36f : 0x7295aa);
-            for (let i = 0; i < mesh.count; i++) entry.overlay.setXYZ(i, c.r, c.g, c.b);
-          }
-          mesh.instanceColor = entry.overlay;
-        } else mesh.instanceColor = original;
       }
-      scene.background = new T.Color(night ? 0x284668 : 0xb6d6e5);
-      scene.fog.color.copy(scene.background);
-      scene.fog.density = (night ? 0.007 : 0.005) * [0.26, 0.53, 1, 1][view];
-      sky.color.set(night ? 0x87acfa : 0xd9edff);
-      sky.groundColor.set(night ? 0x756377 : 0xf8ccac);
-      sky.intensity = night ? 1.95 : 1.48;
-      sun.color.set(night ? 0x8bc4ff : 0xffdeb0);
-      sun.intensity = night ? 2.05 : 2.45;
+      scene.fog.density = mood.fog * (moving ? 0.52 : [0.26, 0.53, 1, 1][view]);
+      sky.color.set(mood.ambient);
+      sky.groundColor.set(mood.bounce);
+      sky.intensity = mood.sky;
+      sun.color.set(mood.sun);
+      sun.intensity = mood.power;
       const nearest = lamps
         .filter((l) => !inside || !upperLights.includes(l))
         .sort((a, b) => Math.abs(a.position.x + cx) - Math.abs(b.position.x + cx))
         .slice(0, 6);
       lamps.forEach((l) => {
         l.visible = nearest.includes(l);
-        l.intensity = night ? 47 : 9;
+        l.intensity = mood.light;
       });
-      flare.opacity = night ? 0.94 : 0.43;
-      water.material.uniforms.tint.value.set(night ? 0x09233b : 0x0b5660);
+
+      water.material.uniforms.tint.value.set(mood.water);
       renderer.shadowMap.needsUpdate = true;
     }
+    for (const rotor of rotors) {
+      rotor.visible = view < 2 && !inside;
+      rotor.rotation.z = 0.5 - time * 0.42;
+    }
+    const flicker = 0.94 + 0.055 * Math.sin(time * 8) + 0.035 * Math.sin(time * 17);
+    flare.opacity = (0.36 + mood.light * 0.009) * flicker;
+    for (const l of lamps)
+      if (l.visible) l.intensity = mood.light * (flicker + 0.055 * Math.sin(l.position.z + time * 11));
+    materials.light.color.setRGB(1, flicker, 0.86 * flicker);
+    materials.portal.color.setRGB(0.82, 1 + 0.28 * Math.sin(time * 2.4), 1.35);
+    for (const { base, puff, phase } of plumes) {
+      puff.visible = view < 2 && !inside;
+      if (!puff.visible) continue;
+      const age = ((time * 0.19 + phase) % 1) + 1,
+        f = age % 1;
+      puff.position.copy(base);
+      puff.position.y += f * 6;
+      puff.position.x += f * f * 3;
+      puff.position.z += f * 0.45 * Math.sin(time + phase);
+      puff.scale.setScalar(1.3 + f * 3.8);
+      puff.material.opacity = 0.31 * Math.sin(Math.PI * f);
+    }
     renderer.shadowMap.autoUpdate = false;
-    const ratio = dragging ? 0.8 : Math.min(devicePixelRatio, 1.6);
+    const ratio = dragging ? 0.8 : moving ? Math.min(1, 850 / W) : Math.min(devicePixelRatio, 1.45, 1300 / W);
     if (canvas.width !== Math.floor(W * ratio) || canvas.height !== Math.floor(H * ratio)) {
       renderer.setPixelRatio(ratio);
       renderer.setSize(W, H, false);
@@ -662,8 +813,10 @@ window.createVillage = (T, canvas, { names, pieces }) => {
         radius * Math.cos(theta) * Math.cos(pitch),
       )
       .add(target);
+    if (moving) weather.tour(tour, camera.position, target, camera.aspect);
     camera.lookAt(target);
-    if (!dragging) {
+    if (!dragging && cameraKey !== lastCamera) {
+      lastCamera = cameraKey;
       water.visible = false;
       // Mirror the camera across the lake before sampling the reflection in screen space.
       camera.position.y *= -1;

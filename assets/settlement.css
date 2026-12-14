@@ -68,3 +68,20 @@
   .building-toolbar button { flex: 1; }
   #settlements .place-body { padding-inline: 12px; }
 }
+
+.daylight[hidden] { display: none; }
+.daylight { border-top: 1px solid #7998b338; }
+.daylight [data-light]::before {
+  content: ""; display: inline-block; width: .68em; height: .68em;
+  margin-right: .48em; border-radius: 50%; background: var(--swatch);
+  box-shadow: 0 0 9px color-mix(in srgb,var(--swatch) 44%,transparent);
+}
+[data-light="dawn"] { --swatch: #f7af9b; }
+[data-light="day"] { --swatch: #ffe3a2; }
+[data-light="dusk"] { --swatch: #ff9048; }
+[data-light="night"] { --swatch: #98aeff; }
+.daylight [data-control="tour"] { color: #ffdfaa; border-color: #9c7951; min-width: 154px; }
+@media(max-width: 570px) {
+  .daylight [data-light] { font-size: 12px; padding: 5px 3px; }
+  .daylight [data-light]::before { display:block; margin: 0 auto 5px; }
+}
