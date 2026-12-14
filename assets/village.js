@@ -203,6 +203,11 @@ window.createVillage = (T, canvas, { names, pieces }) => {
         }
       }
       part(gold, 0, 5, 2.14, 0.6, 0.6, 0.36);
+    } else if (k === 'incinerator') {
+      part(iron, 0, 0.75, 0, 1.6, 1.5, 1.35);
+      part(gold, 0, 1.5, 0, 1.7, 0.12, 1.45);
+      barrel(iron, 0, 2.8, 0, 0.12, 2.6);
+      barrel(gold, 0, 4.1, 0, 0.22, 0.25);
     } else if (['smelter', 'blastfurnace', 'charcoal_kiln', 'eitrrefinery', 'piece_oven'].includes(k)) {
       const kiln = k === 'charcoal_kiln',
         h = k === 'blastfurnace' ? 5 : 3.3;

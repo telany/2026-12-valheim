@@ -178,6 +178,9 @@
             '#eed3a5',
           );
         }
+      } else if (k === 'incinerator') {
+        cylinder(0.9, 1.5, 'metal');
+        cylinder(0.08, 2.7, 'metal', 1.5);
       } else if (['smelter', 'blastfurnace', 'charcoal_kiln', 'eitrrefinery'].includes(k)) {
         cylinder(1.35, 3.8, 'stone', 0, 0.58);
         cylinder(0.53, 0.12, 'fire', 3.8);
