@@ -1,5 +1,6 @@
 // Coordinates are in metres, relative to the lake surface and the tee house.
 window.createVillage = (T, canvas, { names, pieces }) => {
+  const { waterLevel } = window.villageTerrain;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -305,7 +306,7 @@ window.createVillage = (T, canvas, { names, pieces }) => {
   for (const [id, x, y, z, a, isNew] of pieces) {
     area = x >= 118 ? 2 : x > 23 && x < 43 && z < -406 && z > -426 ? 3 : 1;
     const k = names[id];
-    frame.makeRotationY((a * Math.PI) / 180).setPosition(x - 136, y - 28.5, z + 350);
+    frame.makeRotationY((a * Math.PI) / 180).setPosition(x - 136, y - waterLevel, z + 350);
     fresh = !!isNew;
     layer = k.includes('wood_roof') || k.includes('wall_roof') || k.includes('beam_45') ? 'roof' : 'house';
     if (layer === 'house' && y >= 36.4) layer = 'upper';
@@ -380,52 +381,94 @@ window.createVillage = (T, canvas, { names, pieces }) => {
   frame.identity();
   layer = 'land';
   fresh = false;
-  for (let i = 0; i < 100; i++) {
-    const a = i * 2.4,
-      r = 148 + random() * 62,
-      h = 12 + random() * 36;
-    part(0x567485, Math.cos(a) * r - 65, -2, Math.sin(a) * r, 45, h * 2, 45, 0, 0, 'cone');
-  }
-  for (let i = 0; i < 390; i++) {
-    const a = i * 2.4,
-      r = 98 + random() * 25,
-      x = Math.cos(a) * r * 1.25 - 65,
-      z = Math.sin(a) * r;
-    part(0x465b47, x, -1, z, 14, 6, 14, 0, 0, 'rock');
-    pine(x, 0.4, z, 4 + random() * 14);
-  }
-  for (let i = 0; i < 42; i++) {
-    const x = random() * 39 - 20,
-      z = -16 - random() * 9;
-    part(0x627449, x, -0.4, z, 11, 4, 10, 0, 0, 'rock');
-    if (i % 3 === 0) pine(x, 1, z, 3 + random() * 4);
-  }
-  for (let i = 0; i < 48; i++) {
-    const x = random() * 34 - 17,
-      z = -10 + random() * 13;
-    part(0x737679, x, 0.1, z, 3 + random() * 4, 2.4, 4, 0, 0, 'rock');
-  }
-  // The shoreline is illustrative. Keep the wharf and the long northern jetty clear.
-  for (const [x, z, r] of [
-    [-98, -28, 45],
-    [-140, -27, 14],
-    [-67, -34, 24],
-    [-40, -19, 23],
-    [-22, -11, 15],
-    [-25, 12, 6],
-    [24, 8, 5],
-    [0, -6, 17],
-  ]) {
-    barrel(0x536846, x, -1.2, z, 2 * r, 5.25);
-    for (let i = 0; i < 42; i++) {
-      const a = i * 2.4,
-        dx = x + r * Math.cos(a),
-        dz = z + r * Math.sin(a);
-      part(0x55624a, dx, 0.1, dz, 6 + random() * 5, 4.7, 7, 0, 0, 'rock');
-      if ((dz < -53 && (dx < -113 || dx > -65)) || (dx > -50 && dx < -35 && dz < -5))
-        pine(dx, 1.5, dz, 3 + random() * 6);
+  // Orient the terrain exactly like the construction pieces, including their mirrored X axis.
+  const { xs, zs, heights, paint, kinds, objects: plants } = window.villageTerrain;
+  const cols = xs.length,
+    rows = zs.length;
+  const ground = new T.PlaneGeometry(1, 1, cols - 1, rows - 1);
+  const position = ground.attributes.position,
+    colors = position.clone();
+  const palette = [0x799049, 0x92704e, 0x654934, 0x9a9289];
+  const shore = document.createElement('canvas');
+  shore.width = shore.height = 448;
+  const shoreCtx = shore.getContext('2d');
+  for (let j = 0; j < rows; j++)
+    for (let i = 0; i < cols; i++) {
+      const n = j * cols + i,
+        x = xs[i],
+        z = zs[j],
+        y = heights[n] - waterLevel;
+      position.setXYZ(n, x - 136, y, z + 350);
+      const slope = Math.hypot(heights[n] - heights[i ? n - 1 : n], heights[n] - heights[j ? n - cols : n]);
+      let col = palette[paint[n]];
+      if (!paint[n]) {
+        if (y < 0.45) col = 0xb3a47e;
+        else if (slope > 1.05) col = 0x81796a;
+        else if (y > 9) col = 0x536e3d;
+      }
+      const shade = 0.91 + 0.105 * Math.sin(x * 0.31) * Math.cos(z * 0.27) + 0.14 * random();
+      const c = new T.Color(col).multiplyScalar(shade);
+      colors.setXYZ(n, c.r, c.g, c.b);
+      if (i < cols - 1 && j < rows - 1) {
+        const value = Math.round(255 * Math.exp(-Math.abs(y) * 0.6));
+        shoreCtx.fillStyle = 'rgb(' + value + ',0,0)';
+        shoreCtx.fillRect(x - xs[0], zs[rows - 1] - zs[j + 1], xs[i + 1] - x, zs[j + 1] - z);
+      }
+    }
+  ground.setAttribute('color', colors);
+  ground.computeVertexNormals();
+  const land = new T.Mesh(ground, new T.MeshStandardMaterial({ vertexColors: true, flatShading: true }));
+  land.receiveShadow = true;
+  world.add(land);
+  // Positions and species are saved. Crown shapes, trunk widths and rock outlines are illustrative.
+  for (const [id, x, y, z] of plants) {
+    const kind = kinds[id];
+    frame.makeTranslation(x - 136, y - waterLevel, z + 350);
+    const size = 0.82 + random() * 0.36;
+    if (kind.startsWith('Rock') || kind.startsWith('rock')) {
+      const r = { Rock_3: 1.75, Rock_4: 0.9, Rock_7: 3.1, rock4_coast: 4.2 }[kind] * size;
+      part(0x85877f, 0, 0, 0, r, r * 0.86, r * 1.23, 0.25, random(), 'rock');
+    } else if (kind.includes('Stub') || kind === 'stubbe') {
+      barrel(0x67452e, 0, 0.24, 0, 0.8, 0.68);
+    } else if (kind.includes('Bush') || kind === 'shrub_2') {
+      part(0x527037, 0, 0.55, 0, 2 * size, 1.9 * size, 1.8 * size, 0, 0.2, 'rock');
+    } else if (kind.startsWith('Fir') || kind.startsWith('Pine')) {
+      pine(0, -0.25, 0, (kind === 'FirTree_small' ? 4.5 : kind === 'FirTree' ? 16 : 21) * size);
+    } else {
+      const small = kind.includes('small'),
+        oakTree = kind === 'Oak1',
+        birch = kind.startsWith('Birch');
+      const h = (small ? 3.5 : oakTree ? 15 : birch ? 12 : 13) * size,
+        w = h * (oakTree ? 0.82 : birch ? 0.39 : 0.54);
+      barrel(
+        birch ? 0xd4cab0 : 0x604028,
+        0,
+        h * 0.3 - 0.22,
+        0,
+        h * (oakTree ? 0.098 : 0.044),
+        h * 0.67 + 0.5,
+      );
+      const leaf = birch ? 0x99a743 : oakTree ? 0x4c6c30 : 0x668233;
+      for (let j = 0; j < (small ? 1 : 4); j++) {
+        const a = j * 2.094 + x,
+          higher = j === 3 || small;
+        const r = higher ? 0 : w * 0.26;
+        part(
+          leaf,
+          r * Math.cos(a),
+          h * (higher ? 0.79 : 0.61),
+          r * Math.sin(a),
+          w * 0.88,
+          h * 0.52,
+          w * 0.93,
+          0.12,
+          a,
+          'rock',
+        );
+      }
     }
   }
+  frame.identity();
   function texture(size, paint) {
     const c = document.createElement('canvas');
     c.width = c.height = size;
@@ -453,7 +496,7 @@ window.createVillage = (T, canvas, { names, pieces }) => {
       mesh.setColorAt(i, col);
     });
     mesh.receiveShadow = true;
-    mesh.castShadow = layer !== 'land' && material !== 'light';
+    mesh.castShadow = material !== 'light';
     world.add(mesh);
     objects.push({ mesh, layer, fresh, area, original: mesh.instanceColor });
   }
@@ -498,15 +541,26 @@ window.createVillage = (T, canvas, { names, pieces }) => {
   const water = new T.Mesh(
     new T.PlaneGeometry(850, 850),
     new T.ShaderMaterial({
-      uniforms: { lake: { value: reflection.texture }, tint: { value: new T.Color() } },
+      uniforms: {
+        skyTint: { value: scene.fog.color },
+        shoreMap: { value: new T.CanvasTexture(shore) },
+        lake: { value: reflection.texture },
+        tint: { value: new T.Color() },
+      },
       vertexShader: `varying vec4 screen;varying vec2 p;
  void main(){p=position.xy;screen=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=screen;}`,
-      fragmentShader: `uniform sampler2D lake;uniform vec3 tint;varying vec4 screen;varying vec2 p;
+      fragmentShader: `uniform vec3 skyTint; uniform sampler2D shoreMap; uniform sampler2D lake;uniform vec3 tint;varying vec4 screen;varying vec2 p;
  void main(){
  vec2 uv=screen.xy/screen.w*.5+.5;
  float wave=sin(p.y*18.+sin(p.x*3.))+sin(p.y*9.+p.x)+.7*sin(p.y*28.-p.x*2.);
  vec3 reflected=texture2D(lake,vec2(uv.x,1.-uv.y+wave*.004)).rgb;
- gl_FragColor=vec4(mix(tint,reflected,.38)+tint*.45*smoothstep(1.7,2.7,wave),1.);
+ vec2 coord=vec2(296.-p.x,226.-p.y)/448.;
+ float shallow=texture2D(shoreMap,coord).r;
+ vec3 lakeColor=tint*(.85+shallow*1.12);
+ float reflectionStrength=mix(.37,.105,smoothstep(55.,185.,screen.w));
+ float horizon=smoothstep(180.,220.,max(abs(p.x-72.),abs(p.y-2.)));
+ vec3 surface=mix(lakeColor,reflected,reflectionStrength)+tint*.25*smoothstep(1.7,2.7,wave);
+ gl_FragColor=vec4(mix(surface,skyTint,horizon),1.);
  #include <colorspace_fragment>
  }`,
     }),
@@ -584,22 +638,22 @@ window.createVillage = (T, canvas, { names, pieces }) => {
           ? fit(28, 32)
           : fit(34, 40)
         : view === 0
-          ? fit(184, 310)
+          ? fit(208, 316)
           : view === 1
             ? inside
               ? fit(76, 91)
-              : fit(112, 183)
+              : fit(126, 183)
             : inside
               ? fit(31, 51)
               : fit(56, 76)) / zoom;
     const target =
       view === 3
-        ? new T.Vector3(102.83, inside ? 5 : 8, -66.63)
+        ? new T.Vector3(102.83, inside ? 3.5 : 6.5, -66.63)
         : view === 0
-          ? new T.Vector3(68, 4, -3)
+          ? new T.Vector3(68, 2.5, -12)
           : view === 1
-            ? new T.Vector3(101, inside ? 4 : 8, -30)
-            : new T.Vector3(inside ? -2 : 0, inside ? 4.1 : 7, inside ? -3.5 : 0);
+            ? new T.Vector3(101, inside ? 2.5 : 6.5, -31)
+            : new T.Vector3(inside ? -2 : 0, inside ? 2.6 : 5.5, inside ? -3.5 : 0);
     const theta = angle + [3.02, 3.8, -1.55, 1.25][view];
     camera.position
       .set(

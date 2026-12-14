@@ -305,6 +305,7 @@
     grad.addColorStop(1, '#0e1e28');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
+    if (map) window.villageTerrain.drawPlan(ctx, project, scale);
     function path(p) {
       ctx.beginPath();
       for (let i = 0; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]);
@@ -448,7 +449,7 @@
     panX = panY = 0;
     zoom = 1;
     angle = map ? 0 : view === 0 ? 0.12 : view === 2 ? 2.48 : -0.61;
-    pitch = map ? Math.PI / 2 : view === 2 ? 0.33 : 0.48;
+    pitch = map ? Math.PI / 2 : view === 2 ? 0.33 : view === 3 ? 0.48 : 0.69;
     canvas.setAttribute(
       'aria-label',
       (map ? 'Lageplan' : '3D-Modell') +
@@ -481,7 +482,7 @@
   $('inside').onclick = () => {
     inside = !inside;
     $('roof').checked = !inside;
-    pitch = inside ? 1.27 : view === 1 || view === 3 ? 0.48 : 0.33;
+    pitch = inside ? 1.27 : view === 1 ? 0.69 : view === 3 ? 0.48 : 0.33;
     angle = view === 1 || view === 3 ? -0.61 : inside ? 1.55 : 2.48;
     zoom = 1;
     build();
