@@ -217,6 +217,12 @@
       } else if (k.includes('throne')) {
         box(1.1, 0.8, 1, 'wood', 0, 0.4);
         box(1.1, 2, 0.2, 'chest', 0, 1, -0.5);
+      } else if (k === 'fire_pit_iron') {
+        cylinder(0.8, 0.5, 'metal');
+        cylinder(0.62, 0.2, 'fire', 0.5);
+      } else if (k === 'blackforge_ext4_gemcutter') {
+        box(1.3, 0.9, 0.7, 'metal', 0, 0.45);
+        cylinder(0.31, 0.15, 'stone', 0.9);
       } else if (k === 'hearth') {
         box(3, 0.35, 1.6, 'stone');
         box(2, 0.45, 1, 'fire', 0, 0.4);

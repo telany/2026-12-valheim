@@ -129,6 +129,14 @@ window.createVillage = (T, canvas, { names, pieces }) => {
       part(0xff6026, 0, 0.42, 0, 0.35, 0.58, 0.35, 0, 0, 'round', 'light');
       barrel(trim, 0, 0.75, 0, 0.42, 0.11);
       lights.push([new T.Vector3(0, 0.42, 0).applyMatrix4(frame), 1.3, layer]);
+    } else if (k === 'fire_pit_iron') {
+      barrel(iron, 0, 0.24, 0, 1.5, 0.48);
+      barrel(iron, 0, 0.49, 0, 1.65, 0.1);
+      glow(0, 0.66, 0, 1);
+    } else if (k === 'blackforge_ext4_gemcutter') {
+      part(iron, 0, 0.45, 0, 1.3, 0.9, 0.7);
+      barrel(gold, 0, 0.95, 0, 0.62, 0.1);
+      part(0x54a59c, 0, 1.14, 0, 0.28, 0.28, 0.28, Math.PI / 4);
     } else if (k === 'blackforge_ext3_metalcutter') {
       part(iron, 0, 0.48, 0, 1.4, 0.95, 0.76);
       part(0x899195, 0, 1, 0, 0.87, 0.12, 0.87, Math.PI / 2, 0, 'round');
