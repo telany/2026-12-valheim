@@ -16,11 +16,12 @@
   <script src="assets/atlas.js" defer></script>
   <script src="assets/settlement-data.js?v=2099" defer></script>
   <script src="assets/terrain-data.js?v=2099" defer></script>
-  <script src="assets/terrain.js" defer></script>
+  <script src="assets/terrain.js?v=2099-land" defer></script>
   <script src="assets/atmosphere.js?v=20261214" defer></script>
-  <script src="assets/village.js?v=2099" defer></script>
+  <script src="assets/village.js?v=2099-land" defer></script>
   <script src="assets/posten-data.js?v=2099" defer></script>
-  <script src="assets/posten.js?v=2099" defer></script>
+  <script src="assets/posten-terrain.js?v=2099" defer></script>
+  <script src="assets/posten.js?v=2099-land" defer></script>
   <script src="assets/settlement.js?v=2099" defer></script>
   <script src="assets/server-guide.js" defer></script>
   <script src="assets/session.js" defer></script>
@@ -140,6 +141,7 @@
                 <button data-shot="0" aria-pressed="true">Halle</button>
                 <button data-shot="1" aria-pressed="false">Erdgeschoss</button>
                 <button data-shot="2" aria-pressed="false">Truhenlager</button>
+                <button data-shot="4" aria-pressed="false">Insel</button>
                 <button data-shot="3" aria-pressed="false">Gesamtanlage</button>
               </div>
               <div role="group" aria-label="Kamera">
@@ -151,7 +153,7 @@
             </div>
             <canvas tabindex="0" aria-label="Drehbares 3D-Modell des Postens" aria-describedby="post-help"></canvas>
             <p id="post-help">Ziehen oder Pfeiltasten zum Drehen, + und − zum Zoomen. Die Ansichten von Erdgeschoss und Lager blenden obere Bauteile aus.</p>
-            <p class="post-note">4.272 Bauteile · 26. Dezember 2026, 19:52 Uhr · Vereinfachtes Architekturmodell ohne umliegendes Gelände.</p>
+            <p class="post-note">4.272 Bauteile · 26. Dezember 2026, 19:52 Uhr · Das Gelände folgt der Höhenkarte und den Bodenänderungen im Spielstand. Die Uferlinie ist angenähert. Bäume stehen an ihren gespeicherten Standorten und sind vereinfacht dargestellt.</p>
           </div>
           <a class="place-link" href="#settlements">Weiter zum Hauptdorf <span aria-hidden="true">↓</span></a>
         </article>

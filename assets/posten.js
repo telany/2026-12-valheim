@@ -11,9 +11,9 @@
   const root = document.querySelector('#posten');
   const canvas = root.querySelector('canvas');
   const buttons = root.querySelectorAll('[data-shot]');
-  function display({ T, renderer, scene, camera, world, batches, shapes }) {
-    scene.fog = null;
-    scene.background = new T.Color(0x10232f);
+  function display({ T, renderer, scene, camera, world, batches, shapes, ground }) {
+    scene.background = new T.Color(0xb9d7dc);
+    scene.fog = new T.FogExp2(0xb9d7dc, 0.002);
     const objects = [];
     for (const { shape, material, layer, area, parts } of batches.values()) {
       const luminous = material === 'portal' || material === 'light';
@@ -42,11 +42,31 @@
     const rim = new T.DirectionalLight(0xa3deff, 1.6);
     rim.position.set(-36, 24, -45);
     scene.add(sun, rim, new T.HemisphereLight(0xe4f6ff, 0xcbac99, 1.65));
-    const base = new T.Mesh(new T.PlaneGeometry(420, 420), new T.MeshStandardMaterial({ color: 0x142530 }));
-    base.rotation.x = -Math.PI / 2;
-    base.position.y = -5.8;
-    base.receiveShadow = true;
-    scene.add(base);
+    // Sample depth at each terrain vertex so shallow water follows the saved coastline.
+    const seaLevel = -1.47;
+    const sea = ground.clone();
+    const { position, color } = sea.attributes;
+    const deep = new T.Color(0x12435c), shoal = new T.Color(0x4ca49a);
+    const tint = new T.Color();
+    for (let i = 0; i < position.count; i++) {
+      const x = position.getX(i), z = position.getZ(i);
+      const depth = Math.max(0, seaLevel - position.getY(i));
+      const ripple = Math.sin(2.4 * x + 0.7 * z) * Math.cos(z * 1.4 - x * 0.63);
+      position.setY(i, seaLevel + 0.055 * ripple);
+      tint.copy(deep).lerp(shoal, Math.exp(-depth * 0.32)).multiplyScalar(0.9 + ripple * 0.14);
+      color.setXYZ(i, tint.r, tint.g, tint.b);
+    }
+    sea.computeVertexNormals();
+    const water = new T.Mesh(sea, new T.MeshStandardMaterial({
+      vertexColors: true, roughness: 0.36, metalness: 0.16, flatShading: true,
+    }));
+    water.receiveShadow = true;
+    world.add(water);
+    const horizon = new T.Mesh(new T.PlaneGeometry(1700, 1700),
+      new T.MeshStandardMaterial({ color: deep, roughness: 0.36, metalness: 0.16 }));
+    horizon.rotation.x = -Math.PI / 2;
+    horizon.position.y = seaLevel - 0.09;
+    scene.add(horizon);
     renderer.shadowMap.autoUpdate = false;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
 
@@ -55,7 +75,8 @@
       [0, 4, 0, 0.67, 0.52, 100],
       [0, 2, 0, -0.33, 1.12, 118],
       [9, 1.8, -18, -0.36, 0.86, 51],
-      [-52, 1, 48, 0.78, 1.03, 286],
+      [-52, 1, 48, 0.78, 1.03, 312],
+      [3, 0, 9, -0.74, 0.96, 224],
     ];
     let shot, yaw, pitch, zoom, drag, pending;
     const target = new T.Vector3();
@@ -66,6 +87,7 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       const distance = shots[shot][5] * Math.max(1, 1.28 / camera.aspect) / zoom;
+      scene.fog.density = 0.5 / (distance + 95);
       camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch),
         Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(distance).add(target);
       camera.lookAt(target);
@@ -85,7 +107,7 @@
       pitch = elevation;
       zoom = 1;
       for (const { mesh, layer, area } of objects)
-        mesh.visible = i === 3 || (!area && (i === 0 || layer === 'ground' || (i === 1 && layer === 'arches')));
+        mesh.visible = i >= 3 || (!area && (i === 0 || layer === 'ground' || (i === 1 && layer === 'arches')));
       buttons.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.shot) === i));
       renderer.shadowMap.needsUpdate = true;
       update();

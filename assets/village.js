@@ -428,12 +428,17 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
       if (gate) for (const b of [0.35, 2.6]) part(iron, 0, b, 0, w, 0.16, 0.23);
     } else furniture(k);
   }
-  if (postView) return postView({ T, renderer, scene, camera, world, batches, shapes });
   area = 0;
   frame.identity();
   layer = 'land';
   // Orient the terrain exactly like the construction pieces, including their mirrored X axis.
-  const { xs, zs, heights, paint, kinds, objects: plants } = window.villageTerrain;
+  const { xs, zs, heights, paint, kinds, objects: plants } = postView
+    ? window.decodeTerrain(window.POSTEN_TERRAIN)
+    : window.villageTerrain;
+  // Posten uses local building coordinates relative to the marble floor.
+  const originX = postView ? 0.33 : 136,
+    originZ = postView ? -0.09 : -350,
+    floor = postView ? 31.47 : waterLevel;
   const cols = xs.length,
     rows = zs.length;
   // Local contact shading under foliage, stone foundations and walls.
@@ -450,9 +455,9 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
         cover[n] = Math.max(cover[n], opacity * Math.max(0, 1 - Math.hypot(xs[i] - x, zs[j] - z) / r));
       }
   }
-  for (const [id, x, y, z] of plants) if (id < 9) shadeAt(x, z, kinds[id].includes('small') ? 2 : 5, 0.43);
+  for (const [id, x, y, z] of plants) if (id < 9 || kinds[id].endsWith('_aut')) shadeAt(x, z, kinds[id].includes('small') ? 2 : 5, 0.43);
   for (const [id, x, y, z] of pieces)
-    if (y < 33 && /floor|wall|pillar|pole|forge|stair/.test(names[id])) shadeAt(x, z, 3, 0.56);
+    if (y < (postView ? 1.53 : 33) && /floor|wall|pillar|pole|forge|stair/.test(names[id])) shadeAt(x, z, 3, 0.56);
   const ground = new T.PlaneGeometry(1, 1, cols - 1, rows - 1);
   const position = ground.attributes.position,
     colors = position.clone();
@@ -466,7 +471,7 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
         x = xs[i],
         z = zs[j],
         y = heights[n] - waterLevel;
-      position.setXYZ(n, x - 136, y, z + 350);
+      position.setXYZ(n, x - originX, heights[n] - floor, z - originZ);
       const slope = Math.hypot(heights[n] - heights[i ? n - 1 : n], heights[n] - heights[j ? n - cols : n]);
       let col = palette[paint[n]];
       if (!paint[n]) {
@@ -477,7 +482,7 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
       const shade = 0.91 + 0.105 * Math.sin(x * 0.31) * Math.cos(z * 0.27) + 0.14 * random();
       const c = new T.Color(col).multiplyScalar(shade * (1 - cover[n]));
       colors.setXYZ(n, c.r, c.g, c.b);
-      if (i < cols - 1 && j < rows - 1) {
+      if (!postView && i < cols - 1 && j < rows - 1) {
         const value = Math.round(255 * Math.exp(-Math.abs(y) * 0.6));
         shoreCtx.fillStyle = 'rgb(' + value + ',0,0)';
         shoreCtx.fillRect(x - xs[0], zs[rows - 1] - zs[j + 1], xs[i + 1] - x, zs[j + 1] - z);
@@ -501,27 +506,27 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
         cover[n] > 0.1 ||
         y < 0.45 ||
         y > 8 ||
-        Math.abs(x - 65) > 115 ||
-        Math.abs(z + 360) > 90 ||
+        Math.abs(x - (postView ? 35 : 65)) > 115 ||
+        Math.abs(z - (postView ? 40 : -360)) > 90 ||
         random() > 0.105
       )
         continue;
       const h = 0.14 + random() * 0.23;
       for (let k = -1; k <= 1; k++)
-        part(0x8caa4e, x - 136 + k * 0.1, y + h * 0.32, z + 350, 0.14, h, 0.11, 0.14, k * -0.48, 'cone');
+        part(0x8caa4e, x - originX + k * 0.1, heights[n] - floor + h * 0.32, z - originZ, 0.14, h, 0.11, 0.14, k * -0.48, 'cone');
       if (random() < 0.19)
-        part(random() < 0.5 ? 0xffcc45 : 0xfff0cf, x - 136, y + h, z + 350, 0.14, 0.12, 0.14, 0, 0, 'rock');
+        part(random() < 0.5 ? 0xffcc45 : 0xfff0cf, x - originX, heights[n] - floor + h, z - originZ, 0.14, 0.12, 0.14, 0, 0, 'rock');
     }
   for (const [id, x, y, z] of plants) {
     const kind = kinds[id];
-    frame.makeTranslation(x - 136, y - waterLevel, z + 350);
+    frame.makeTranslation(x - originX, y - floor, z - originZ);
     const size = 0.82 + random() * 0.36;
     if (kind.startsWith('Rock') || kind.startsWith('rock')) {
-      const r = { Rock_3: 1.75, Rock_4: 0.9, Rock_7: 3.1, rock4_coast: 4.2 }[kind] * size;
+      const r = { Rock_3: 1.75, Rock_4_plains: 1.1, Rock_4: 0.9, Rock_7: 3.1, rock4_coast: 4.2 }[kind] * size;
       part(0x85877f, 0, 0, 0, r, r * 0.86, r * 1.23, 0.25, random(), 'rock');
     } else if (kind.includes('Stub') || kind === 'stubbe') {
       barrel(0x67452e, 0, 0.24, 0, 0.8, 0.68);
-    } else if (kind.includes('Bush') || kind === 'shrub_2') {
+    } else if (kind.includes('Bush') || kind.startsWith('shrub_')) {
       part(0x527037, 0, 0.55, 0, 2 * size, 1.9 * size, 1.8 * size, 0, 0.2, 'rock');
     } else if (kind.startsWith('Fir') || kind.startsWith('Pine')) {
       pine(0, -0.25, 0, (kind === 'FirTree_small' ? 4.5 : kind === 'FirTree' ? 16 : 21) * size);
@@ -539,7 +544,7 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
         h * (oakTree ? 0.098 : 0.044),
         h * 0.67 + 0.5,
       );
-      const leaf = birch ? 0x99a743 : oakTree ? 0x4c6c30 : 0x668233;
+      const leaf = kind.endsWith('_aut') ? 0xda9534 : birch ? 0x99a743 : oakTree ? 0x4c6c30 : 0x668233;
       for (let j = 0; j < (small ? 1 : 4); j++) {
         const a = j * 2.094 + x,
           higher = j === 3 || small;
@@ -587,6 +592,7 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
       }
     }
   }
+  if (postView) return postView({ T, renderer, scene, camera, world, batches, shapes, ground });
   frame.identity();
   function texture(size, paint) {
     const c = document.createElement('canvas');

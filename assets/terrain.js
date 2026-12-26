@@ -1,7 +1,6 @@
 // Grid coordinates use the world's X/Z axes. One-metre spacing around the village,
 // two metres at the perimeter. Low 14 bits = centimetres above -32 m, high bits = ground paint.
-window.villageTerrain = (() => {
-  const { xs, zs, objects, kinds, surface } = window.VALHEIM_TERRAIN;
+window.decodeTerrain = ({ xs, zs, objects, kinds, surface }) => {
   const bytes = atob(surface);
   const width = xs.length,
     height = zs.length;
@@ -69,4 +68,5 @@ window.villageTerrain = (() => {
     ctx.drawImage(plan, x, y, size * scale, size * scale);
   }
   return { xs, zs, objects, kinds, heights, paint, waterLevel, drawPlan };
-})();
+};
+window.villageTerrain = window.decodeTerrain(window.VALHEIM_TERRAIN);
