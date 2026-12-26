@@ -10,7 +10,7 @@
   font-size: 14px;
 }
 
-#building-view canvas {
+#building-view canvas, .post-view canvas {
   display: block;
   width: 100%;
   height: clamp(310px, 55vw, 600px);
@@ -85,3 +85,10 @@
   .daylight [data-light] { font-size: 12px; padding: 5px 3px; }
   .daylight [data-light]::before { display:block; margin: 0 auto 5px; }
 }
+
+.post-view { margin: 0 clamp(12px, 2vw, 20px); font-size: 14px; }
+.post-view canvas:active { cursor: grabbing; }
+.post-view canvas:focus-visible { outline: 2px solid var(--accent); }
+#posten .place-body p, .post-view p { line-height: 1.65; font-size: 14px; }
+.post-view p { margin: 10px 0; }
+.post-view .post-note { color: #a9bac6; font-size: 13px; }

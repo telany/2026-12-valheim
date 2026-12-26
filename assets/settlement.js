@@ -20,19 +20,10 @@
     redraw();
   }
   function loadModel() {
-    const script = document.createElement('script');
-    script.src = 'assets/three-180.min.js';
-    script.onerror = fallback;
-    script.onload = () => {
-      try {
-        model = window.createVillage(window.TeaThree, gl, window.VALHEIM_BUILDINGS);
-        redraw();
-      } catch (error) {
-        console.warn(error);
-        fallback();
-      }
-    };
-    document.head.append(script);
+    window.loadThree().then((T) => {
+      model = window.createVillage(T, gl, window.VALHEIM_BUILDINGS);
+      redraw();
+    }).catch(fallback);
   }
   gl.addEventListener('webglcontextlost', fallback);
   let map = false;

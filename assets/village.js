@@ -1,5 +1,5 @@
 // Coordinates are in metres, relative to the lake surface and the tee house.
-window.createVillage = (T, canvas, { names, pieces }) => {
+window.createVillage = (T, canvas, { names, pieces }, postView) => {
   const { waterLevel } = window.villageTerrain;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false });
   renderer.shadowMap.enabled = true;
@@ -7,7 +7,7 @@ window.createVillage = (T, canvas, { names, pieces }) => {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(36, 1, 0.25, 850);
   scene.fog = new T.FogExp2(0xc0d9dc, 0.009);
-  const weather = window.createVillageWeather(T, scene);
+  const weather = !postView && window.createVillageWeather(T, scene);
   const chimneys = [],
     rotors = [];
   const world = new T.Group();
@@ -90,7 +90,18 @@ window.createVillage = (T, canvas, { names, pieces }) => {
   function villagePiece(k) {
     const grey = 0x938577,
       ash = 0x69352a;
-    if (k.startsWith('Piece_grausten_floor')) {
+    if (k === 'Piece_flametal_pillar' || k === 'Piece_flametal_beam') {
+      const beam = k.endsWith('beam');
+      part(iron, 0, 0, 0, beam ? 2 : 0.28, beam ? 0.28 : 2, 0.28);
+      for (const end of [-0.88, 0.88])
+        part(0xc06946, beam ? end : 0, beam ? 0 : end, 0, beam ? 0.14 : 0.36, beam ? 0.36 : 0.14, 0.36);
+    } else if (k === 'blackmarble_2x1x1') {
+      part(0x363344, 0, 0, 0, 1.99, 0.99, 0.99);
+    } else if (k === 'ashwood_pole_1m') {
+      wood(ash, 0, 0, 0, 0.24, 1, 0.24);
+    } else if (k === 'Piece_grausten_pillarbeam_small') {
+      part(grey, 0, 0, 0, 1, 0.35, 0.36);
+    } else if (k.startsWith('Piece_grausten_floor')) {
       const w = k.endsWith('4x4') ? 4 : 2;
       part(grey, 0, 0, 0, w - 0.01, 0.48, w - 0.01);
       for (let x = 0.5 - w / 2; x < w / 2; x++)
@@ -163,10 +174,11 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     } else if (k === 'stone_pillar' || k.includes('pillarbase')) {
       part(stone, 0, 0, 0, 1, 2, 1);
       for (const y of [-0.88, 0.88]) part(0xbab4ac, 0, y, 0, 1.16, 0.22, 1.16);
-    } else if (k === 'Piece_grausten_pillar_arch') {
+    } else if (k.startsWith('Piece_grausten_pillar_arch')) {
+      const scale = k.endsWith('small') ? 0.5 : 1;
       for (let j = 0; j < 8; j++) {
         const t = ((j + 0.5) * Math.PI) / 16;
-        part(grey, 1.8 * Math.cos(t) - 2, 1.8 * Math.sin(t) - 1, 0, 0.36, 0.46, 0.82, 0, t - Math.PI / 2);
+        part(grey, scale * (1.8 * Math.cos(t) - 2), scale * (1.8 * Math.sin(t) - 1), 0, 0.36 * scale, 0.46 * scale, 0.82 * scale, 0, t - Math.PI / 2);
       }
     } else if (k === 'stone_arch') {
       for (let j = 0; j < 6; j++) {
@@ -344,6 +356,11 @@ window.createVillage = (T, canvas, { names, pieces }) => {
     frame.makeRotationY((a * Math.PI) / 180).setPosition(x - 136, y - waterLevel, z + 350);
     layer = k.includes('wood_roof') || k.includes('wall_roof') || k.includes('beam_45') ? 'roof' : 'house';
     if (layer === 'house' && y >= 36.4) layer = 'upper';
+    if (postView) {
+      frame.setPosition(x, y, z);
+      area = Math.abs(x) > 35 || Math.abs(z) > 35 ? 1 : 0;
+      layer = y >= 5.9 ? 'upper' : y >= 2.85 ? 'arches' : 'ground';
+    }
     if (villagePiece(k)) continue;
     if (k.includes('wood_roof')) {
       roof(k);
@@ -411,6 +428,7 @@ window.createVillage = (T, canvas, { names, pieces }) => {
       if (gate) for (const b of [0.35, 2.6]) part(iron, 0, b, 0, w, 0.16, 0.23);
     } else furniture(k);
   }
+  if (postView) return postView({ T, renderer, scene, camera, world, batches, shapes });
   area = 0;
   frame.identity();
   layer = 'land';
