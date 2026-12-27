@@ -72,11 +72,12 @@
 
     // Targets use the same mirrored X axis as the village.
     const shots = [
-      [0, 4, 0, 0.67, 0.52, 100],
+      [0, 7, 0, 0.67, 0.52, 105],
       [0, 2, 0, -0.33, 1.12, 118],
       [9, 1.8, -18, -0.36, 0.86, 51],
       [-52, 1, 48, 0.78, 1.03, 312],
       [3, 0, 9, -0.74, 0.96, 224],
+      [-14, 8, 14, 2.36, 1.08, 34],
     ];
     let shot, yaw, pitch, zoom, drag, pending;
     const target = new T.Vector3();
@@ -107,7 +108,10 @@
       pitch = elevation;
       zoom = 1;
       for (const { mesh, layer, area } of objects)
-        mesh.visible = i >= 3 || (!area && (i === 0 || layer === 'ground' || (i === 1 && layer === 'arches')));
+        mesh.visible = i === 3 || i === 4 || (!area && (
+          i === 0 || layer === 'ground' || (i === 1 && layer === 'arches') ||
+          (i === 5 && layer !== 'roof' && layer !== 'land')
+        ));
       buttons.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.shot) === i));
       renderer.shadowMap.needsUpdate = true;
       update();

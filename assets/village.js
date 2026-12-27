@@ -359,10 +359,20 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
     if (postView) {
       frame.setPosition(x, y, z);
       area = Math.abs(x) > 35 || Math.abs(z) > 35 ? 1 : 0;
-      layer = y >= 5.9 ? 'upper' : y >= 2.85 ? 'arches' : 'ground';
+      layer = y >= 10 || k.includes('roof') ? 'roof' : y >= 5.9 ? 'upper' : y >= 2.85 ? 'arches' : 'ground';
     }
     if (villagePiece(k)) continue;
-    if (k.includes('wood_roof')) {
+    if (k.startsWith('darkwood_roof_top')) {
+      for (const side of [-1, 1]) wood(slate, 0, 0, side * 0.5, 2, 0.14, 1.44, side * Math.PI / 4);
+      wood(trim, 0, 0.5, 0, 2.04, 0.17, 0.2);
+    } else if (k === 'piece_brazierceiling01') {
+      barrel(iron, 0, -0.8, 0, 0.88, 0.22);
+      barrel(iron, 0, -0.4, 0, 0.05, 0.8);
+      glow(0, -0.54, 0, 1.2);
+    } else if (k === 'piece_gift2') {
+      part(0x9a3228, 0, 0.25, 0, 0.6, 0.5, 0.6);
+      part(gold, 0, 0.25, 0, 0.09, 0.52, 0.62);
+    } else if (k.includes('wood_roof')) {
       roof(k);
       if (x > 118 && y > 45 && a === 0) {
         wood(trim, 0, 1.22, -1, 2.05, 0.34, 0.45);
