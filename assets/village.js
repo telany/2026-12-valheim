@@ -95,6 +95,15 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
       part(iron, 0, 0, 0, beam ? 2 : 0.28, beam ? 0.28 : 2, 0.28);
       for (const end of [-0.88, 0.88])
         part(0xc06946, beam ? end : 0, beam ? 0 : end, 0, beam ? 0.14 : 0.36, beam ? 0.36 : 0.14, 0.36);
+    } else if (k === 'blackmarble_2x2x2') {
+      part(0x302e3a, 0, 0, 0, 1.99, 1.98, 1.99);
+      part(0x494654, 0, 0.99, 0, 1.97, 0.04, 1.97);
+    } else if (k === 'wood_stepladder') {
+      for (const x of [-0.46, 0.46]) wood(trim, x, 0, 0, 0.12, 2.83, 0.13, -Math.PI / 4);
+      for (let j = -2; j <= 2; j++) wood(oak, 0, j * 0.4, -j * 0.4, 1, 0.1, 0.34);
+    } else if (k === 'piece_banner01') {
+      wood(trim, 0, 0, 0, 1.4, 0.08, 0.08);
+      part(0x8c3328, 0, -1, 0, 1.19, 2, 0.045);
     } else if (k === 'blackmarble_2x1x1') {
       part(0x363344, 0, 0, 0, 1.99, 0.99, 0.99);
     } else if (k === 'ashwood_pole_1m') {
@@ -324,7 +333,7 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
       wood(trim, 0, 0.23, 0, 1.7, 0.45, 2.6);
       part(0xa44232, 0, 0.53, 0, 1.62, 0.24, 2.55);
       part(0xffe6c6, 0, 0.71, 0.88, 1.43, 0.2, 0.55);
-    } else if (k === 'rug_fur') part(0xbfa07a, 0, 0.045, 0, 2, 0.075, 2.6, 0, 0, 'rock');
+    } else if (k.startsWith('rug_')) part(0xbfa07a, 0, 0.045, 0, 2, 0.075, 2.6, 0, 0, 'rock');
     else if (k.includes('chest')) {
       if (k === 'piece_chest_blackmetal') {
         part(0x26373e, 0, 0.5, 0, 2.1, 1, 1);
@@ -358,7 +367,7 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
     if (layer === 'house' && y >= 36.4) layer = 'upper';
     if (postView) {
       frame.setPosition(x, y, z);
-      area = Math.abs(x) > 35 || Math.abs(z) > 35 ? 1 : 0;
+      area = Math.abs(x) > 51 || Math.abs(z) > 45 ? 1 : 0;
       layer = y >= 10 || k.includes('roof') ? 'roof' : y >= 5.9 ? 'upper' : y >= 2.85 ? 'arches' : 'ground';
     }
     if (villagePiece(k)) continue;
