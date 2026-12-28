@@ -11,17 +11,17 @@
   <link rel="stylesheet" href="assets/norse.css">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/progress.css">
-  <link rel="stylesheet" href="assets/settlement.css?v=2099">
+  <link rel="stylesheet" href="assets/settlement.css?v=2169-island">
   <link rel="stylesheet" href="assets/atlas.css">
   <script src="assets/atlas.js" defer></script>
   <script src="assets/settlement-data.js?v=2158" defer></script>
   <script src="assets/terrain-data.js?v=2158" defer></script>
   <script src="assets/terrain.js?v=2099-land" defer></script>
   <script src="assets/atmosphere.js?v=20261214" defer></script>
-  <script src="assets/village.js?v=2164" defer></script>
-  <script src="assets/posten-data.js?v=2164" defer></script>
-  <script src="assets/posten-terrain.js?v=2164" defer></script>
-  <script src="assets/posten.js?v=2164" defer></script>
+  <script src="assets/village.js?v=2169-island" defer></script>
+  <script src="assets/posten-data.js?v=2169-island" defer></script>
+  <script src="assets/posten-terrain.js?v=2169-island" defer></script>
+  <script src="assets/posten.js?v=2169-island" defer></script>
   <script src="assets/settlement.js?v=2099" defer></script>
   <script src="assets/server-guide.js" defer></script>
   <script src="assets/session.js" defer></script>
@@ -132,29 +132,37 @@
         <article class="place-panel settlement-card" id="posten" aria-labelledby="posten-title">
           <div class="place-kicker"><span>UNSERE ORTE · SÜDOSTEN</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#village"/></svg></div>
           <div class="place-body">
-            <h3 id="posten-title">Posten · Die Halle der Bögen</h3>
-            <p>Die Portale „Posten“ und „Acha2“ führen in die rund 54 Meter breite Halle aus Grausten, Schwarzmarmor und Eschenholz. Unter dem dunklen Schindeldach stehen fünf Lagerportale. Im Erdgeschoss stehen 120 Schwarzmetalltruhen und 92 Graustentruhen. Neben der Halle führen Bögen zu einer Plattform aus Schwarzmarmor.</p>
+            <h3 id="posten-title">Südosten · Die Insel des Postens</h3>
+            <p>Im Osten führen die Portale „Posten“ und „Acha2“ in die Halle der Bögen. Unter dem Schindeldach liegen fünf Lagerportale, im Erdgeschoss 120 Schwarzmetalltruhen und 92 Graustentruhen. Im Südwesten entsteht ein Rundbau aus Schwarzmarmor. Im Nordwesten stehen die Hütten des Goblindorfs rund um ein großes Feuer.</p>
           </div>
           <div class="post-view">
             <div class="building-toolbar">
               <div role="group" aria-label="Ansicht des Postens">
-                <button data-shot="0" aria-pressed="true">Halle</button>
+                <button data-shot="4" aria-pressed="true">Ganze Insel</button>
+                <button data-shot="6" aria-pressed="false">Rundbau</button>
+                <button data-shot="7" aria-pressed="false">Goblindorf</button>
+                <button data-shot="0" aria-pressed="false">Halle</button>
                 <button data-shot="5" aria-pressed="false">Lagerportale</button>
                 <button data-shot="1" aria-pressed="false">Erdgeschoss</button>
                 <button data-shot="2" aria-pressed="false">Truhenlager</button>
-                <button data-shot="4" aria-pressed="false">Insel</button>
-                <button data-shot="3" aria-pressed="false">Gesamtanlage</button>
+                <button data-shot="3" aria-pressed="false">Ostufer</button>
               </div>
               <div role="group" aria-label="Kamera">
+                <button data-pan aria-pressed="false">Verschieben</button>
                 <button data-action="left" aria-label="Nach links drehen">↶</button>
                 <button data-action="right" aria-label="Nach rechts drehen">↷</button>
                 <button data-action="out" aria-label="Verkleinern">−</button>
                 <button data-action="in" aria-label="Vergrößern">+</button>
               </div>
             </div>
-            <canvas tabindex="0" aria-label="Drehbares 3D-Modell des Postens" aria-describedby="post-help"></canvas>
-            <p id="post-help">Ziehen oder Pfeiltasten zum Drehen, + und − zum Zoomen. Die Ansicht der Lagerportale öffnet das Dach. Erdgeschoss und Truhenlager zeigen die unteren Ebenen.</p>
-            <p class="post-note">7.273 Bauteile · 28. Dezember 2026, 00:54 Uhr · Das Gelände folgt der Höhenkarte und den Bodenänderungen im Spielstand. Die Uferlinie ist angenähert. Bäume stehen an ihren gespeicherten Standorten und sind vereinfacht dargestellt.</p>
+            <div class="island-stage">
+              <canvas tabindex="0" aria-label="Drehbares 3D-Modell der Insel im Südosten" aria-describedby="post-help"></canvas>
+              <button data-pin="0" hidden>Halle</button>
+              <button data-pin="6" hidden>Rundbau</button>
+              <button data-pin="7" hidden>Goblindorf</button>
+            </div>
+            <p id="post-help">Ortsnamen auf der Insel öffnen die Detailansicht. Mit + und − zoomen. Ziehen oder Pfeiltasten drehen die Ansicht. Mit „Verschieben“ bewegt ihr den Ausschnitt über die Insel. Die Ansicht der Lagerportale öffnet das Dach. Erdgeschoss und Truhenlager zeigen die unteren Ebenen.</p>
+            <p class="post-note">7.776 Spielerbauteile · 28. Dezember 2026, 03:24 Uhr · Gelände und Baumstandorte folgen dem Spielstand und der Höhenkarte. Ufer und Goblinbauten sind vereinfacht dargestellt.</p>
           </div>
           <a class="place-link" href="#settlements">Weiter zum Hauptdorf <span aria-hidden="true">↓</span></a>
         </article>

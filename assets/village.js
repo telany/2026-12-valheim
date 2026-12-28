@@ -87,6 +87,61 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
     lights.push([p, size, layer]);
     part(0xffcc66, x, y, z, 0.27 * size, 0.44 * size, 0.27 * size, 0, 0, 'round', 'light');
   }
+  // The camp is made up of individual saved structures, including partial huts.
+  function campPiece(k) {
+    const hide = 0xb47c48, straw = 0xb49656, bone = 0xe2d2a3;
+    if (k.startsWith('goblin_roof')) {
+      if (k.endsWith('cap')) {
+        part(straw, 0, 0.45, 0, 3.2, 1.65, 3.2, 0, 0, 'cone');
+        barrel(trim, 0, 1.36, 0, 0.17, 0.8);
+      } else {
+        const corner = k.endsWith('corner');
+        for (let j = 0; j < 8; j++) {
+          const z = (j + 0.5) / 4 - 1;
+          const width = corner ? z + 1.05 : 2.12;
+          part(j % 3 ? straw : hide, (2.12 - width) / 2, -z, z, width, 0.19, 0.49, Math.PI / 4);
+          if (corner) part(straw, z, -z, (2.12 - width) / 2, 0.49, 0.19, width, 0, -Math.PI / 4);
+        }
+        wood(trim, 0, -0.96, 1, 2.2, 0.14, 0.16);
+      }
+    } else if (k.startsWith('goblin_woodwall')) {
+      const h = k.endsWith('1m') ? 1 : 2;
+      for (let j = 0; j < 7; j++)
+        wood(j % 2 ? timber : hide, (j - 3) * 0.285, 0, 0, 0.28, h, 0.16);
+      for (const sign of [-1, 1]) wood(trim, 0, sign * h * 0.34, 0, 2.1, 0.12, 0.25);
+      if (k.endsWith('ribs')) for (let i = -2; i <= 2; i++)
+        part(bone, i * 0.39, 0.2, 0.17, 0.09, 1.6, 0.09, 0, -i * 0.14, 'round');
+    } else if (k === 'goblin_fence' || k === 'piece_sharpstakes') {
+      for (let j = -2; j <= 2; j++) {
+        const h = 1.35 + random() * 0.55;
+        barrel(timber, j * 0.4, h / 2 - 0.18, 0, 0.24, h);
+        part(hide, j * 0.4, h, 0, 0.24, 0.43, 0.24, 0, 0, 'cone');
+      }
+      wood(trim, 0, 0.72, 0, 2.15, 0.14, 0.31);
+    } else if (k.startsWith('goblin_pole') || k === 'goblin_totempole') {
+      const h = k.endsWith('small') ? 2 : 4;
+      barrel(trim, 0, 0, 0, 0.25, h);
+      for (const y of [-0.38, 0.38]) barrel(hide, 0, h * y, 0, 0.31, 0.21);
+      if (k.endsWith('totempole')) {
+        part(bone, 0, 1.7, 0, 1.16, 1.22, 0.88, 0, 0, 'rock');
+        for (const side of [-1, 1]) part(bone, side * 0.7, 2.1, 0, 0.4, 1.2, 0.4, 0, -side, 'cone');
+      }
+    } else if (k === 'bonfire' || k === 'fire_pit') {
+      const r = k === 'bonfire' ? 1.65 : 0.68;
+      for (let j = 0; j < 10; j++) {
+        const a = j * Math.PI / 5;
+        part(stone, r * Math.cos(a), 0.12, r * Math.sin(a), r * 0.7, 0.45, r * 0.7, 0, a, 'rock');
+        part(timber, r * 0.36 * Math.sin(a), r * 0.62, r * 0.36 * Math.cos(a),
+          0.19, r * 1.65, 0.19, -0.55, 0, 'round', 'wood', a);
+      }
+      part(0xff9827, 0, r, 0, r, 1.92 * r, r, 0, 0, 'cone', 'light');
+    } else if (k === 'wood_wall_log') {
+      for (let j = -1; j <= 1; j++) part(timber, 0, j * 0.28, 0, 0.32, 2, 0.32, 0, Math.PI / 2, 'round');
+    } else if (k === 'Pickable_Barley_Wild') {
+      for (let j = -2; j <= 2; j++) part(0xd8b056, j * 0.12, 0.5, 0, 0.11, 1, 0.1, 0, -j * 0.15, 'cone');
+    } else return false;
+    return true;
+  }
   function villagePiece(k) {
     const grey = 0x938577,
       ash = 0x69352a;
@@ -95,13 +150,16 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
       part(iron, 0, 0, 0, beam ? 2 : 0.28, beam ? 0.28 : 2, 0.28);
       for (const end of [-0.88, 0.88])
         part(0xc06946, beam ? end : 0, beam ? 0 : end, 0, beam ? 0.14 : 0.36, beam ? 0.36 : 0.14, 0.36);
+    } else if (k === 'blackmarble_base_1') {
+      part(0x302e3a, 0, 0, 0, 1, 0.9, 1);
+      part(0x50495a, 0, 0.4, 0, 1.24, 0.18, 1.24);
     } else if (k === 'blackmarble_2x2x2') {
       part(0x302e3a, 0, 0, 0, 1.99, 1.98, 1.99);
       part(0x494654, 0, 0.99, 0, 1.97, 0.04, 1.97);
-    } else if (k === 'wood_stepladder') {
+    } else if (k === 'wood_stepladder' || k === 'goblin_stepladder') {
       for (const x of [-0.46, 0.46]) wood(trim, x, 0, 0, 0.12, 2.83, 0.13, -Math.PI / 4);
       for (let j = -2; j <= 2; j++) wood(oak, 0, j * 0.4, -j * 0.4, 1, 0.1, 0.34);
-    } else if (k === 'piece_banner01') {
+    } else if (k === 'piece_banner01' || k === 'goblin_banner') {
       wood(trim, 0, 0, 0, 1.4, 0.08, 0.08);
       part(0x8c3328, 0, -1, 0, 1.19, 2, 0.045);
     } else if (k === 'blackmarble_2x1x1') {
@@ -370,6 +428,7 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
       area = Math.abs(x) > 51 || Math.abs(z) > 45 ? 1 : 0;
       layer = y >= 10 || k.includes('roof') ? 'roof' : y >= 5.9 ? 'upper' : y >= 2.85 ? 'arches' : 'ground';
     }
+    if (postView && campPiece(k)) continue;
     if (villagePiece(k)) continue;
     if (k.startsWith('darkwood_roof_top')) {
       for (const side of [-1, 1]) wood(slate, 0, 0, side * 0.5, 2, 0.14, 1.44, side * Math.PI / 4);

@@ -92,3 +92,25 @@
 #posten .place-body p, .post-view p { line-height: 1.65; font-size: 14px; }
 .post-view p { margin: 10px 0; }
 .post-view .post-note { color: #a9bac6; font-size: 13px; }
+
+.island-stage { position: relative; overflow: hidden; }
+.island-stage [data-pin] {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  border: 1px solid #d5bd85;
+  border-radius: 4px;
+  color: #ffe8ad;
+  background: #101923ed;
+  padding: 6px 9px;
+  font-size: clamp(11px, 1.3vw, 14px);
+  box-shadow: 0 3px 9px #0007;
+}
+.island-stage [data-pin]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  border: 5px solid transparent;
+  border-top-color: #d5bd85;
+}
+.island-stage [data-pin]:is(:hover, :focus-visible) { background: #314755; color: white; }
