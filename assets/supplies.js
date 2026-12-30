@@ -12,10 +12,11 @@
     emptyCopy.textContent = 'Bitte versuche es spaeter noch einmal.';
     return;
   }
-  const items = data.items.filter(item => item.discovered !== false && (item.discovered === true || Number.isFinite(item.current)));
+  const catalog = data.items.filter(item => item.discovered !== false && (item.discovered === true || Number.isFinite(item.current)));
+  let items;
   const categories = data.categories;
   const byCategory = new Map(categories.map(category => [category.id, category]));
-  const state = { category: 'all', query: '', status: 'all', sort: 'name', limits: new Map() };
+  const state = { category: 'all', query: '', status: 'available', sort: 'name', limits: new Map() };
   const pageSize = 18;
   const categoryRoot = document.querySelector('#stock-categories');
   const search = document.querySelector('#stock-search');
@@ -46,6 +47,7 @@
   function matches(item) {
     if (state.category !== 'all' && item.category !== state.category) return false;
     if (state.query && !normalize(`${item.name} ${item.englishName || ''} ${item.id} ${item.subcategory || ''}`).includes(state.query)) return false;
+    if (state.status === 'available') return item.current > 0;
     if (state.status === 'short') return missing(item) > 0;
     if (state.status === 'empty') return hasAmount(item) && item.current === 0;
     if (state.status === 'ready') return hasAmount(item) && hasTarget(item) && item.current >= item.target;
@@ -61,7 +63,7 @@
   }
   function renderCategories() {
     categoryRoot.replaceChildren();
-    const visible = items;
+    const visible = state.status === 'available' ? items.filter(item => item.current > 0) : items;
     if (visible.length === 0) return;
     const available = categories.filter(category => visible.some(item => item.category === category.id));
     const choices = [{ id: 'all', label: 'Alle Vorraete', icon: 'chest' }, ...available];
@@ -182,12 +184,36 @@
     result.textContent = `${number(selection.length)} ${selection.length === 1 ? 'Gegenstandsart' : 'Gegenstandsarten'} in unserem Lager${state.query ? ' zur Suche' : ''} · ${number(listByCategory.size)} ${listByCategory.size === 1 ? 'Kategorie' : 'Kategorien'}`;
   }
   function reset() {
-    state.category = 'all'; state.query = ''; state.status = 'all'; state.sort = 'name'; state.limits.clear();
-    search.value = ''; statusSelect.value = 'all'; sortSelect.value = 'name'; render();
+    state.category = 'all'; state.query = ''; state.status = 'available'; state.sort = 'name'; state.limits.clear();
+    search.value = ''; statusSelect.value = 'available'; sortSelect.value = 'name'; render();
   }
-  document.querySelector('#known-count').textContent = number(items.length);
-  document.querySelector('#short-count').textContent = number(items.filter(item => missing(item) > 0).length);
-  document.querySelector('#ready-count').textContent = number(items.filter(item => hasAmount(item) && hasTarget(item) && item.current >= item.target).length);
+  const locations = document.querySelectorAll('[data-location]');
+  function selectLocation(location) {
+    const southeast = location === 'suedosten';
+    items = southeast
+      ? catalog.map(item => ({ ...item, current: data.southeast[item.id] ?? 0 }))
+      : catalog;
+    const link = document.querySelector('.stock-settlement-link');
+    link.textContent = southeast ? 'Südosten' : 'Zuhause';
+    link.href = southeast ? 'index.html#posten' : 'index.html#settlements';
+    locations.forEach(button => button.setAttribute('aria-pressed', button.dataset.location === location));
+    document.querySelector('#stock-source').textContent = southeast
+      ? '259 Truhen im Südosten, einschließlich Halle, Rundbau und Ostufer.'
+      : '138 Truhen in den Lager- und Werkstattbereichen von Zuhause.';
+    document.querySelector('#known-count').textContent = number(items.filter(item => item.current > 0).length);
+    document.querySelector('#short-count').textContent = number(items.filter(item => missing(item) > 0).length);
+    document.querySelector('#ready-count').textContent = number(items.filter(item => hasTarget(item) && item.current >= item.target).length);
+    state.category = 'all';
+    state.limits.clear();
+    render();
+  }
+  locations.forEach(button => button.addEventListener('click', () => {
+    const location = button.dataset.location;
+    const url = new URL(window.location.href);
+    url.searchParams.set('lager', location);
+    history.replaceState(null, '', url);
+    selectLocation(location);
+  }));
   search.addEventListener('input', () => { state.query = normalize(search.value.trim()); state.limits.clear(); render(); });
   statusSelect.addEventListener('change', () => { state.status = statusSelect.value; state.limits.clear(); render(); });
   sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; state.limits.clear(); render(); });
@@ -198,5 +224,5 @@
       event.preventDefault(); search.focus();
     }
   });
-  render();
+  selectLocation(new URLSearchParams(window.location.search).get('lager') === 'suedosten' ? 'suedosten' : 'zuhause');
 })();

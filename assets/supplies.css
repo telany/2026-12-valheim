@@ -177,3 +177,19 @@
   .supplies-page footer { font-size: 8px; gap: 15px; }
   .supplies-page footer > div { max-width: 240px; }
 }
+
+.stock-locations { display: flex; gap: 8px; margin-top: 16px; }
+.stock-locations button {
+  flex: 1;
+  padding: 12px;
+  color: #cbd6e4;
+  border: 1px solid #495e70;
+  border-radius: 4px;
+  background: #101923;
+}
+.stock-locations button[aria-pressed="true"] {
+  color: #ffe8ad;
+  border-color: #d5bd85;
+  background: #253441;
+}
+.stock-locations button:hover { border-color: #80c7f3; }

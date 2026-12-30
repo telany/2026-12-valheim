@@ -6,13 +6,13 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#07080a">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
-  <meta name="description" content="Unser Hauptlager auf dem Weg nach Norden: Vorraete, Sollmengen und fehlender Nachschub.">
-  <title>Valheim · Unser Hauptlager</title>
+  <meta name="description" content="Vorräte in Zuhause und im Südosten.">
+  <title>Valheim · Unsere Lager</title>
   <link rel="stylesheet" href="assets/norse.css">
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/supplies.css">
-  <script src="assets/supplies-data.js?v=2164" defer></script>
-  <script src="assets/supplies.js" defer></script>
+  <link rel="stylesheet" href="assets/supplies.css?v=2293">
+  <script src="assets/supplies-data.js?v=2293" defer></script>
+  <script src="assets/supplies.js?v=2293" defer></script>
 </head>
 <body class="supplies-page">
   <header class="site-header"><div class="header-inner">
@@ -29,24 +29,28 @@
   </div></header>
 
   <main id="supplies">
-    <div class="page-meta"><span>WAS UNS AUF DEM WEG BEGLEITET</span><span>EIN LAGER · UNSER VORRAT</span></div>
+    <div class="page-meta"><span>WAS UNS AUF DEM WEG BEGLEITET</span><span>ZWEI LAGER · UNSER VORRAT</span></div>
     <section class="stock-hero" aria-labelledby="stock-title">
       <img src="assets/winter-longhouse.png" width="1536" height="1024" alt="" fetchpriority="high">
-      <div class="stock-hero-copy"><div class="eyebrow"><span></span> GUT GERUESTET FUER DEN NORDEN</div><h1 id="stock-title">Unser Hauptlager.</h1><p>Vorräte in <a class="stock-settlement-link" href="index.html#settlements">Zuhause</a>.<br><time datetime="2026-12-28T00:54:00+01:00">Spielstand vom 28. Dezember 2026, 00:54 Uhr</time></p></div>
+      <div class="stock-hero-copy"><div class="eyebrow"><span></span> GUT GERUESTET FUER DEN NORDEN</div><h1 id="stock-title">Unsere Lager.</h1><p>Standort · <a class="stock-settlement-link" href="index.html#settlements">Zuhause</a>.<br><time datetime="2026-12-30T16:01:00+01:00">Spielstand vom 30. Dezember 2026, 16:01 Uhr</time></p></div>
     </section>
 
+    <div class="stock-locations" role="group" aria-label="Lager auswählen">
+      <button type="button" data-location="zuhause" aria-pressed="true">Zuhause</button>
+      <button type="button" data-location="suedosten" aria-pressed="false">Südosten</button>
+    </div>
     <section class="stock-overview" aria-label="Lageruebersicht">
-      <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><div><strong id="known-count">0</strong><span>erfasste Gegenstandsarten</span></div></div>
+      <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><div><strong id="known-count">0</strong><span>Gegenstandsarten auf Lager</span></div></div>
       <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flag"/></svg><div><strong id="short-count">0</strong><span>brauchen Nachschub</span></div></div>
       <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg><div><strong id="ready-count">0</strong><span>haben ihr Soll erreicht</span></div></div>
-      <p>Erfasst sind 138 Truhen in den Lager- und Werkstattbereichen von Zuhause. Sollmengen sind noch offen.</p>
+      <p id="stock-source"></p>
     </section>
 
     <section class="stock-catalog" aria-labelledby="catalog-title">
       <div class="section-heading"><div><div class="eyebrow">ORDNUNG IN UNSEREN TRUHEN</div><h2 id="catalog-title">Unsere Vorraete</h2></div></div>
       <div class="stock-controls" hidden>
         <label class="stock-search"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg><span class="stock-sr-only">Gegenstaende suchen</span><input id="stock-search" type="search" placeholder="In unseren Vorraeten suchen …" autocomplete="off"><kbd>/</kbd></label>
-        <label class="stock-state"><span>Bestand</span><select id="stock-state"><option value="all">Alle Bestaende</option><option value="short">Unter Soll</option><option value="empty">Leer</option><option value="ready">Soll erreicht</option><option value="unplanned">Ohne Sollmenge</option></select></label>
+        <label class="stock-state"><span>Bestand</span><select id="stock-state"><option value="available">Auf Lager</option><option value="all">Alle Bestände</option><option value="short">Unter Soll</option><option value="empty">Leer</option><option value="ready">Soll erreicht</option><option value="unplanned">Ohne Sollmenge</option></select></label>
         <label class="stock-sort"><span>Sortierung</span><select id="stock-sort"><option value="name">Name A–Z</option><option value="missing">Fehlmenge zuerst</option><option value="amount">Bestand absteigend</option></select></label>
       </div>
       <div class="stock-categories" id="stock-categories" role="group" aria-label="Kategorie waehlen" hidden></div>

@@ -474,7 +474,7 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
         0,
         0,
         0,
-        k.endsWith('4') ? 4 : k.endsWith('_1') ? 1 : (slope === 2 ? 1 : 2) * Math.hypot(1, slope),
+        k.endsWith('4') ? 4 : (k.endsWith('_1') || k === 'ashwood_beam_1m') ? 1 : (slope === 2 ? 1 : 2) * Math.hypot(1, slope),
         0.33,
         0.33,
         0,
