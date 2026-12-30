@@ -102,7 +102,14 @@
       else if (isReady) { statusText = 'Soll erreicht'; statusClass = 'ready'; }
       else statusText = 'Ohne festgelegte Sollmenge';
     }
-    text.append(element('span', `stock-item-status ${statusClass}`.trim(), statusText));
+    if (item.home !== undefined) {
+      const split = element('div', 'stock-split');
+      split.append(element('span', '', `Zuhause ${number(item.home)}`),
+        element('span', '', `Südosten ${number(item.island)}`));
+      text.append(split);
+    }
+    if (item.home === undefined || isEmpty || hasTarget(item))
+      text.append(element('span', `stock-item-status ${statusClass}`.trim(), statusText));
     const quantity = element('div', 'stock-item-quantity');
     if (isRecorded) {
       const amount = element('strong', '', number(item.current));
@@ -119,7 +126,7 @@
         const fill = element('span');
         fill.style.setProperty('--stock-fill', `${Math.min(100, item.current / item.target * 100)}%`);
         meter.append(fill); quantity.append(meter);
-      } else quantity.append(element('small', '', 'Bestand'));
+      } else quantity.append(element('small', '', item.home === undefined ? 'Bestand' : 'Gesamt'));
     } else quantity.append(element('span', 'stock-unrecorded', 'Noch nicht erfasst'));
     row.append(image, text, quantity);
     return row;
@@ -189,20 +196,24 @@
   }
   const locations = document.querySelectorAll('[data-location]');
   function selectLocation(location) {
+    const combined = location === 'gesamt';
     const southeast = location === 'suedosten';
-    items = southeast
-      ? catalog.map(item => ({ ...item, current: data.southeast[item.id] ?? 0 }))
-      : catalog;
+    items = catalog.map(item => {
+      const home = item.current ?? 0;
+      const island = data.southeast[item.id] ?? 0;
+      if (combined) return { ...item, current: home + island, home, island };
+      return southeast ? { ...item, current: island } : item;
+    });
     const link = document.querySelector('.stock-settlement-link');
-    link.textContent = southeast ? 'Südosten' : 'Zuhause';
-    link.href = southeast ? 'index.html#posten' : 'index.html#settlements';
+    link.textContent = combined ? 'Beide Lager' : southeast ? 'Südosten' : 'Zuhause';
+    link.href = combined ? 'index.html#inventory' : southeast ? 'index.html#posten' : 'index.html#settlements';
     locations.forEach(button => button.setAttribute('aria-pressed', button.dataset.location === location));
-    document.querySelector('#stock-source').textContent = southeast
-      ? '259 Truhen im Südosten, einschließlich Halle, Rundbau und Ostufer.'
-      : '138 Truhen in den Lager- und Werkstattbereichen von Zuhause.';
+    document.querySelector('#stock-source').textContent = combined
+      ? 'Die Mengen beider Lager sind addiert. Jede Gegenstandsart zählt nur einmal.'
+      : southeast ? 'Halle, Rundbau und Ostufer im Südosten.' : 'Lager und Werkstätten in Zuhause.';
     document.querySelector('#known-count').textContent = number(items.filter(item => item.current > 0).length);
-    document.querySelector('#short-count').textContent = number(items.filter(item => missing(item) > 0).length);
-    document.querySelector('#ready-count').textContent = number(items.filter(item => hasTarget(item) && item.current >= item.target).length);
+    document.querySelector('#unit-count').textContent = number(items.reduce((sum, item) => sum + (item.current ?? 0), 0));
+    document.querySelector('#chest-count').textContent = number(combined ? 138 + 259 : southeast ? 259 : 138);
     state.category = 'all';
     state.limits.clear();
     render();
@@ -224,5 +235,6 @@
       event.preventDefault(); search.focus();
     }
   });
-  selectLocation(new URLSearchParams(window.location.search).get('lager') === 'suedosten' ? 'suedosten' : 'zuhause');
+  const initial = new URLSearchParams(window.location.search).get('lager');
+  selectLocation(['zuhause', 'suedosten'].includes(initial) ? initial : 'gesamt');
 })();

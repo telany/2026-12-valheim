@@ -10,9 +10,9 @@
   <title>Valheim · Unsere Lager</title>
   <link rel="stylesheet" href="assets/norse.css">
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/supplies.css?v=2293">
+  <link rel="stylesheet" href="assets/supplies.css?v=2293-total">
   <script src="assets/supplies-data.js?v=2293" defer></script>
-  <script src="assets/supplies.js?v=2293" defer></script>
+  <script src="assets/supplies.js?v=2293-total" defer></script>
 </head>
 <body class="supplies-page">
   <header class="site-header"><div class="header-inner">
@@ -32,17 +32,18 @@
     <div class="page-meta"><span>WAS UNS AUF DEM WEG BEGLEITET</span><span>ZWEI LAGER · UNSER VORRAT</span></div>
     <section class="stock-hero" aria-labelledby="stock-title">
       <img src="assets/winter-longhouse.png" width="1536" height="1024" alt="" fetchpriority="high">
-      <div class="stock-hero-copy"><div class="eyebrow"><span></span> GUT GERUESTET FUER DEN NORDEN</div><h1 id="stock-title">Unsere Lager.</h1><p>Standort · <a class="stock-settlement-link" href="index.html#settlements">Zuhause</a>.<br><time datetime="2026-12-30T16:01:00+01:00">Spielstand vom 30. Dezember 2026, 16:01 Uhr</time></p></div>
+      <div class="stock-hero-copy"><div class="eyebrow"><span></span> GUT GERUESTET FUER DEN NORDEN</div><h1 id="stock-title">Unsere Lager.</h1><p><a class="stock-settlement-link" href="index.html#inventory">Beide Lager</a><br><time datetime="2026-12-30T16:01:00+01:00">Spielstand vom 30. Dezember 2026, 16:01 Uhr</time></p></div>
     </section>
 
     <div class="stock-locations" role="group" aria-label="Lager auswählen">
-      <button type="button" data-location="zuhause" aria-pressed="true">Zuhause</button>
+      <button type="button" data-location="gesamt" aria-pressed="true">Gesamt</button>
+      <button type="button" data-location="zuhause" aria-pressed="false">Zuhause</button>
       <button type="button" data-location="suedosten" aria-pressed="false">Südosten</button>
     </div>
     <section class="stock-overview" aria-label="Lageruebersicht">
       <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chest"/></svg><div><strong id="known-count">0</strong><span>Gegenstandsarten auf Lager</span></div></div>
-      <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flag"/></svg><div><strong id="short-count">0</strong><span>brauchen Nachschub</span></div></div>
-      <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg><div><strong id="ready-count">0</strong><span>haben ihr Soll erreicht</span></div></div>
+      <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flag"/></svg><div><strong id="unit-count">0</strong><span>Stück insgesamt</span></div></div>
+      <div class="stock-fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg><div><strong id="chest-count">0</strong><span>erfasste Truhen</span></div></div>
       <p id="stock-source"></p>
     </section>
 

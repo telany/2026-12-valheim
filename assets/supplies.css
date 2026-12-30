@@ -193,3 +193,18 @@
   background: #253441;
 }
 .stock-locations button:hover { border-color: #80c7f3; }
+
+.stock-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin-top: 6px;
+  color: #b6ccdf;
+  font: 12px/1.45 "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.stock-split span { white-space: nowrap; }
+@media (max-width: 420px) {
+  .stock-locations button { padding: 11px 3px; font-size: 13px; }
+  .stock-split { font-size: 11px; }
+}
