@@ -83,6 +83,7 @@
       [-14, 8, 14, 2.36, 1.08, 34],
       [162, 2, -61, 2.55, 0.89, 84],
       [213, 3, 77, 3.55, 0.84, 121],
+      [0, 8, 22, Math.PI, 0.99, 22],
     ];
     let shot, yaw, pitch, zoom, drag, pending, distance;
     const pan = root.querySelector('[data-pan]');
@@ -144,9 +145,9 @@
       pitch = elevation;
       zoom = 1;
       for (const { mesh, layer, area } of objects)
-        mesh.visible = ![1, 2, 5].includes(i) || (!area && (
+        mesh.visible = ![1, 2, 5, 8].includes(i) || (!area && (
           layer === 'ground' || (i === 1 && layer === 'arches') ||
-          (i === 5 && layer !== 'roof' && layer !== 'land')
+          ((i === 5 || i === 8) && layer !== 'roof' && layer !== 'land')
         ));
       buttons.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.shot) === i));
       const radius = i === 4 ? 205 : i === 3 ? 140 : 54;

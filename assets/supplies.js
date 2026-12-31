@@ -213,7 +213,8 @@
       : southeast ? 'Halle, Rundbau und Ostufer im Südosten.' : 'Lager und Werkstätten in Zuhause.';
     document.querySelector('#known-count').textContent = number(items.filter(item => item.current > 0).length);
     document.querySelector('#unit-count').textContent = number(items.reduce((sum, item) => sum + (item.current ?? 0), 0));
-    document.querySelector('#chest-count').textContent = number(combined ? 138 + 259 : southeast ? 259 : 138);
+    const { home, southeast: island } = data.chests;
+    document.querySelector('#chest-count').textContent = number(combined ? home + island : southeast ? island : home);
     state.category = 'all';
     state.limits.clear();
     render();

@@ -191,6 +191,22 @@ window.createVillage = (T, canvas, { names, pieces }, postView) => {
       part(0xbab0a6, 0, 0.44, 0, width + 0.1, 0.12, width + 0.1);
     } else if (k === 'ashwood_stair') {
       for (let j = 0; j < 6; j++) wood(ash, 0, j / 6 - 0.4, 0.83 - j / 3, 1, 0.18, 0.36);
+    } else if (k === 'ashwood_floor_1x1') {
+      for (let j = -1; j <= 1; j++) wood(ash, 0, 0, j / 3, 1, 0.14, 0.326);
+    } else if (k === 'piece_cauldron' || k === 'piece_MeadCauldron') {
+      barrel(iron, 0, 0.28, 0, 0.94, 0.56);
+      barrel(k === 'piece_cauldron' ? 0x98472a : gold, 0, 0.56, 0, 0.83, 0.03);
+      for (const x of [-0.55, 0.55]) barrel(trim, x, 0.64, 0, 0.08, 1.28);
+      wood(trim, 0, 1.26, 0, 1.22, 0.1, 0.1);
+    } else if (k === 'treasure_stack' || k === 'treasure_pile') {
+      for (let j = 0; j < 4; j++) barrel(gold, 0, j * 0.09, 0, 0.83 - j * 0.16, 0.12);
+    } else if (k === 'crystal_wall_1x1' || k === 'Piece_grausten_window_2x2') {
+      const size = k.startsWith('crystal') ? 1 : 2;
+      for (const side of [-1, 1]) {
+        part(grey, side * (size - 0.1) / 2, 0, 0, 0.1, size, 0.16);
+        part(grey, 0, side * (size - 0.1) / 2, 0, size, 0.1, 0.16);
+      }
+      part(0x82bdcc, 0, 0, 0, 0.06, size, 0.06, 0, 0.65);
     } else if (k === 'ashwood_floor_2x2') {
       for (let j = -2; j <= 2; j++) wood(ash, 0, 0, j * 0.4, 2, 0.14, 0.394);
     } else if (k === 'ashwood_arch_big') {
